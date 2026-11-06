@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Frequently asked questions",
+    "description": "Answers about facial paralysis, the Palsya programme, the facial scanner, consultations, pricing and your privacy."
+  },
+  "hero": {
+    "eyebrow": "Help centre",
+    "title": "Frequently asked questions",
+    "intro": "Answers about facial paralysis, the Palsya programme, pricing and your privacy. Can’t find what you’re looking for? <contact>Contact us</contact>."
+  },
+  "topics": "Topics",
+  "count": "{n, plural, one {# question} other {# questions}}",
+  "sections": {
+    "condition": {
+      "title": "About the condition",
+      "items": {
+        "whatIsPfp": {
+          "q": "What is peripheral facial paralysis?",
+          "a1": "Peripheral facial paralysis (PFP) is when the nerve that controls the muscles of the face isn’t working properly. It always affects the whole of one side of the face, both the upper and the lower part.",
+          "a2": "On the affected side you may:",
+          "list": {
+            "l1": "be unable to raise your eyebrow",
+            "l2": "be unable to close your eye fully",
+            "l3": "be unable to smile or show your teeth",
+            "l4": "lose some or all of your sense of taste on the tongue",
+            "l5": "have a dry eye and a dry mouth, because fewer tears and less saliva are produced",
+            "l6": "be very sensitive to sound, mostly high tones"
+          }
+        },
+        "recoveryTime": {
+          "q": "How long will my recovery take?",
+          "a1": "Most patients recover within 4 to 12 weeks, and full recovery within 3 months is common. Some patients with more severe nerve damage take longer. Starting treatment early is linked to better outcomes."
+        },
+        "fullRecovery": {
+          "q": "Will I recover fully?",
+          "a1": "Most people with PFP recover full or near-full facial movement. Recovery is less complete after severe initial paralysis, delayed treatment, or Ramsay Hunt syndrome. Starting the right support early makes a real difference."
+        },
+        "synkinesis": {
+          "q": "What is synkinesis, and do I have it?",
+          "a1": "Synkinesis can develop in some people whose recovery is delayed or incomplete. It happens when regrowing nerve fibres reconnect to the wrong muscles, which causes involuntary facial movements.",
+          "a2": "Signs include:",
+          "list": {
+            "l1": "the corner of your mouth or your cheek moves when you close your eye",
+            "l2": "your eye closes when you smile",
+            "l3": "tightness or stiffness in the cheek or face on the affected side",
+            "l4": "the affected eye looks smaller because the muscles are tense",
+            "l5": "discomfort in the face, headaches or neck pain"
+          }
+        },
+        "noPhysio": {
+          "q": "My doctor said I don’t need physiotherapy. Should I still use Palsya?",
+          "a1": "Many people with facial paralysis are never referred for physiotherapy, even though research shows that structured rehabilitation can improve recovery. Palsya makes that support easy to get, with guided facial exercises you do at home.",
+          "a2": "Use Palsya alongside the treatment your doctor prescribes, including medication and eye care."
+        }
+      }
+    },
+    "palsya": {
+      "title": "About Palsya",
+      "items": {
+        "whoFor": {
+          "q": "Who is Palsya for?",
+          "a1": "Adults who can consent to their own treatment and have been diagnosed with peripheral facial paralysis of any cause, in the flaccid or paretic stage. You need to be able to follow instructions on your own and use a web browser in one of our {count} languages."
+        },
+        "notFor": {
+          "q": "Who is Palsya not suitable for?",
+          "a1": "Palsya isn’t suitable if you:",
+          "list": {
+            "l1": "are in the synkinetic stage of recovery and have used Palsya before",
+            "l2": "have facial weakness caused by a stroke or another problem in the brain (a central lesion), rather than the facial nerve",
+            "l3": "have a significant cognitive impairment that makes it hard to follow guided instructions on your own"
+          },
+          "a2": "If you’re unsure about your diagnosis or whether the programme suits you, talk to your doctor before you sign up."
+        },
+        "replaceDoctor": {
+          "q": "Does Palsya replace my doctor or physiotherapist?",
+          "a1": "No. Palsya is a structured home rehabilitation programme that works alongside your medical treatment and clinical care. Keep going to all your medical appointments and follow your prescriptions."
+        },
+        "whoCreated": {
+          "q": "Who created the Palsya programme?",
+          "a1": "The exercise and taping protocols were developed by a clinical team with expertise in facial nerve rehabilitation, led by our founder. <about>Meet the team</about>."
+        },
+        "devices": {
+          "q": "Does Palsya work on my device?",
+          "a1": "Yes, if it has a web browser and a camera. Palsya is a web app that runs in Chrome, Safari, Firefox and Edge on smartphones, tablets, laptops and desktop computers. There’s nothing to install and no app store download."
+        },
+        "languages": {
+          "q": "Which languages is Palsya available in?",
+          "a1": "Palsya is available in {count} languages: {languages}.",
+          "a2": "The whole programme is translated, not only the menus: every exercise, taping guide, daily routine and the facial scanner. You can switch language at any time from the language menu."
+        },
+        "vsVideos": {
+          "q": "How is Palsya different from facial exercise videos online?",
+          "a1": "Palsya is a clinically structured programme that adapts to your stage of recovery, which a collection of general videos can’t do. The facial scanner tracks your progress objectively, consultations give you direct access to a clinician, and specialists review the content as the evidence develops.",
+          "a2": "Just as important, the programme knows what not to do. Exercising too hard makes outcomes worse, and Palsya’s stage-based programme prevents that."
+        }
+      }
+    },
+    "start": {
+      "title": "Getting started",
+      "items": {
+        "whenStart": {
+          "q": "When should I start using Palsya?",
+          "a1": "As soon as possible after the first 3 days from onset. The earlier in the recovery window you start, the better. If you were diagnosed in the last few days, <signup>sign up now</signup>.",
+          "a2": "If you’re further into your recovery and haven’t started structured rehabilitation yet, you can still start now. Within the supported window it isn’t too late, and late is better than never."
+        },
+        "over90": {
+          "q": "I was diagnosed more than 90 days ago. Can I still use Palsya?",
+          "a1": "The core programme covers the first 90 days from onset. After that you’re in a different clinical situation, very likely the synkinetic stage, which needs an individual assessment before a structured programme can be safely recommended.",
+          "a2": "Talk to your clinician before you sign up. We’re developing guidance for this group."
+        },
+        "whatNeed": {
+          "q": "What do I need to get started?",
+          "list": {
+            "l1": "a device with a web browser and a camera",
+            "l2": "an email address for your account",
+            "l3": "ideally, the date your paralysis started, for the assessment"
+          },
+          "a1": "For the taping module you’ll need micropore tape from a pharmacy, but you don’t need it to begin. You can start the exercises and the scanner straight away."
+        },
+        "assessment": {
+          "q": "How long does the first assessment take?",
+          "a1": "About five minutes. It asks when your paralysis started, how severe it is, your current symptoms and your language. Your answers place you in the right recovery phase and build your first week of sessions."
+        },
+        "referral": {
+          "q": "Do I need a referral from my doctor?",
+          "a1": "No. Anyone who meets the criteria can sign up directly. If your doctor or physiotherapist referred you, enter their referral code when you sign up to get {discount} off."
+        }
+      }
+    },
+    "programme": {
+      "title": "The programme",
+      "items": {
+        "dailyTime": {
+          "q": "How much time does the daily programme take?",
+          "a1": "For most people, 10 to 20 minutes a day, depending on your recovery stage and the exercises assigned to you."
+        },
+        "missDay": {
+          "q": "What happens if I miss a day?",
+          "a1": "Nothing drastic. You don’t need to restart or catch up: just carry on with the next session. Regular practice works better than intense but irregular effort, and your session log helps you keep track without feeling guilty about the odd missed day."
+        },
+        "doMore": {
+          "q": "Can I do more exercises than the programme recommends?",
+          "a1": "We don’t recommend it. The programme is calibrated to the right amount of exercise for each recovery stage. Extra repetitions, extra sessions or exercises from a later stage can do more harm than good, especially early in recovery.",
+          "a2": "If you feel you want to do more, discuss it with your clinician at your next consultation."
+        },
+        "redo": {
+          "q": "Can I go back and redo earlier sessions?",
+          "a1": "Yes. All completed sessions and exercises stay available in the reference section. You can review a technique, rewatch a demonstration or repeat a session whenever you like."
+        },
+        "tooEasy": {
+          "q": "What if the programme feels too easy or too hard?",
+          "a1": "Book a consultation instead of changing it yourself. The assessment sets your starting point, but everyone is different, and a clinician can adjust the programme to the right pace for you."
+        }
+      }
+    },
+    "scanner": {
+      "title": "The facial scanner",
+      "items": {
+        "how": {
+          "q": "How does the facial scanner work?",
+          "a1": "You take a guided photo with your device’s front camera, following on-screen cues so every scan is taken the same way. The scanner finds key points on your face, such as the corners of your eyes and mouth, your eyebrows and your nose, and measures how symmetrical the two sides are.",
+          "a2": "The result is a symmetry score that’s added to your timeline, so you can compare scans over time."
+        },
+        "accurate": {
+          "q": "Is the facial scanner medically accurate?",
+          "a1": "It gives an objective measure of facial symmetry that matches the scales clinicians use in facial palsy research (<research>read the research</research>). It isn’t a diagnostic tool and doesn’t replace a clinical assessment.",
+          "a2": "Its value is in tracking your own change over time, showing whether your symmetry is improving, stable or getting worse, rather than giving an absolute clinical grade."
+        },
+        "photosStored": {
+          "q": "Are my scan photos stored?",
+          "a1": "Only if you give explicit consent, separately and specifically for this. Facial images are biometric data under the GDPR and get the highest level of protection. Where possible, your face is analysed on your own device, so the photo never leaves it.",
+          "a2": "If you don’t consent to storing photos, you can still use the scanner, but your photo timeline won’t be kept between sessions."
+        },
+        "share": {
+          "q": "Can I share my scan results with my clinician?",
+          "a1": "Yes. You can share your symmetry scores and timeline with your Palsya clinician before a video consultation, so they have objective data for the session. Your photos are only shared if you’ve specifically consented to that."
+        },
+        "required": {
+          "q": "Do I have to use the facial scanner?",
+          "a1": "No. The scanner is optional. If you’re uncomfortable using the camera, don’t consent to the processing, or simply prefer not to, you can follow the full exercise and taping programme without it."
+        }
+      }
+    },
+    "consultations": {
+      "title": "Consultations",
+      "items": {
+        "what": {
+          "q": "What happens in a video consultation?",
+          "a1": "A scheduled 30-minute video call with a qualified physiotherapist or clinician with facial palsy expertise, held in Palsya itself, so you don’t need any other software. They review your progress, can watch your exercise and taping technique, answer your questions and adjust your programme if needed.",
+          "a2": "Afterwards you receive a written summary of the call in the app."
+        },
+        "howQuick": {
+          "q": "How quickly can I get a consultation?",
+          "a1": "You book consultations in the app, and availability depends on your clinician. In most cases there’s an appointment within 48 to 72 hours. The plan with 6 consultations has priority scheduling."
+        },
+        "chooseClinician": {
+          "q": "Can I choose my clinician?",
+          "a1": "For now, clinicians are matched to you by language, availability and expertise for your recovery stage. We’ll add the option to choose as Palsya grows. If you have a specific clinical concern, such as significant synkinesis that needs specialist input, you can ask to be reassigned in the app."
+        },
+        "more": {
+          "q": "What if I want more consultations than my plan includes?",
+          "a1": "You can buy extra consultations in the app for {consultPrice} each. On the app-only plan you can buy single consultations without upgrading your plan."
+        },
+        "ownDoctor": {
+          "q": "Can my own doctor or physiotherapist see my progress?",
+          "a1": "Not directly: the clinician portal is only for Palsya’s own clinical team. You can download a progress report from your session log at any time and share it with your own healthcare providers. We’re exploring links with European electronic health record systems for the future."
+        }
+      }
+    },
+    "pricing": {
+      "title": "Pricing and payment",
+      "items": {
+        "trial": {
+          "q": "Is there a free trial?",
+          "a1": "Yes. All three plans start with a 7-day free trial with full access to that plan. Nothing is charged until day 8. To cancel before then, it’s one click in your account settings: no phone call, no form, no waiting period. <pricing>Compare the plans</pricing>."
+        },
+        "afterPlan": {
+          "q": "What happens when my 3-month plan ends?",
+          "a1": "You can continue month by month for {monthlyPrice} a month, with full access to the exercise and taping library, the facial scanner and session tracking. Consultations aren’t included in the monthly extension, but you can buy them separately.",
+          "a2": "If your recovery is slower, discuss with your clinician whether to continue beyond 3 months."
+        },
+        "upgrade": {
+          "q": "Can I upgrade my plan after I’ve started?",
+          "a1": "Yes. You can move from the app-only plan to a plan with consultations at any time. You only pay the difference for the time left in your 3 months."
+        },
+        "refund": {
+          "q": "Can I get a refund if I recover quickly?",
+          "a1": "The 7-day free trial lets you see whether the programme is right for you before you pay. After payment we don’t refund for recovering early: recovery is the goal of the programme, and if you recover in week 4 the programme has worked for you.",
+          "a2": "Exceptional cases, such as a medical reason not to use Palsya found after purchase or a technical problem that stops you using it, are handled individually by our support team."
+        },
+        "secure": {
+          "q": "Is my payment information secure?",
+          "a1": "Yes. Payments are processed by Stripe, one of Europe’s most widely used and rigorously audited payment providers, certified to PCI DSS Level 1, the highest level of payment security. Palsya never stores your card details, and payments are encrypted end to end."
+        },
+        "insurance": {
+          "q": "Is Palsya covered by health insurance?",
+          "a1": "In most EU countries Palsya isn’t reimbursed by health insurance yet, but this is changing as countries adopt digital health reimbursement. In Germany we’re pursuing DiGA certification, which would let doctors prescribe Palsya and statutory health insurers reimburse it.",
+          "a2": "Elsewhere, it’s worth sending your receipt to your insurer: some supplementary and private policies cover digital health tools. Results vary by insurer and policy."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy and data",
+      "items": {
+        "collect": {
+          "q": "What personal data does Palsya collect?",
+          "a1": "Your name, email address, the date your paralysis started, your language, your session data, your facial scanner symmetry scores and, only with separate explicit consent, your scan photos.",
+          "a2": "We never sell your data and never use it for advertising. Read the full details in our <privacy>privacy policy</privacy>."
+        },
+        "gdpr": {
+          "q": "Is Palsya GDPR compliant?",
+          "a1": "Yes. Health data is special category data under the GDPR and gets the highest level of protection: it’s encrypted at rest and in transit, stored on servers in the EU, and subject to strict access controls. You can access, correct and delete your data at any time in your account settings."
+        },
+        "delete": {
+          "q": "How do I delete my account and data?",
+          "a1": "In one step in your account settings. All your personal data is permanently deleted within 30 days. Anonymised data you agreed to contribute to research is kept in line with the consent you gave at the time."
+        },
+        "cookies": {
+          "q": "Does Palsya use cookies?",
+          "a1": "Only essential cookies that the app needs to work and, if you agree, analytics cookies that help us improve Palsya. We never use advertising cookies. You can change your cookie choices at any time from the footer of every page."
+        }
+      }
+    },
+    "clinicians": {
+      "title": "For clinicians",
+      "items": {
+        "recommend": {
+          "q": "Can I recommend Palsya to my patients?",
+          "a1": "Yes. Request a clinician referral code through our <contact>contact page</contact>. Patients who sign up with your code get {discount} off any plan, and, with their consent, you get a simple overview of the progress of the patients you referred."
+        },
+        "guidelines": {
+          "q": "Is the Palsya protocol consistent with current European guidelines?",
+          "a1": "Yes. The exercise and taping protocols are designed to be consistent with the European Academy of Neurology guidelines on facial palsy, the Dutch physiotherapy guidelines on facial rehabilitation and the German S2k guideline on peripheral facial palsy. A full summary of the clinical protocol and the evidence is available on request through our <contact>contact page</contact>."
+        },
+        "integrate": {
+          "q": "Can Palsya integrate with our hospital’s patient management system?",
+          "a1": "Not yet. We’re building integrations for future versions. To discuss an institutional partnership or your integration needs, <contact>contact the Palsya team</contact>."
+        },
+        "diga": {
+          "q": "Is Palsya seeking DiGA certification in Germany?",
+          "a1": "Yes. We’re actively pursuing DiGA certification, which would let doctors prescribe Palsya and statutory health insurers reimburse it. Clinicians and hospital procurement teams who want to discuss this or contribute to our clinical evidence programme are welcome to <contact>contact us</contact>."
+        }
+      }
+    },
+    "help": {
+      "title": "Getting help",
+      "items": {
+        "technical": {
+          "q": "What should I do if I have a technical problem?",
+          "a1": "Use the support chat in the app or email our support team. We reply within 24 hours on working days. You can also reach us through our <contact>contact page</contact>."
+        },
+        "clinical": {
+          "q": "What if I have a clinical question the app can’t answer?",
+          "a1": "Book a consultation. If it’s urgent, such as eye pain, a clear worsening or new symptoms, contact your own doctor or emergency services instead of waiting for a Palsya consultation."
+        },
+        "worse": {
+          "q": "What should I do if my condition is getting worse?",
+          "a1": "Contact your doctor promptly if, after the first two weeks, your symptoms are clearly getting worse instead of better, or if you get new symptoms such as:",
+          "list": {
+            "l1": "severe ear pain",
+            "l2": "hearing loss",
+            "l3": "dizziness",
+            "l4": "changes in your vision"
+          },
+          "a2": "Getting worse after first improving can sometimes point to a different cause that needs to be investigated. Palsya supports recovery from PFP, but it isn’t a diagnostic or emergency service."
+        },
+        "suggestion": {
+          "q": "I have an idea to improve Palsya. How do I share it?",
+          "a1": "We’d love to hear it. Use the feedback option in your account settings or our <contact>contact page</contact>. Our clinical and product team reads every suggestion, and patient feedback directly shapes how Palsya develops."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Still have a question?",
+    "body": "Our team is happy to help. Or try the programme free for 7 days.",
+    "contact": "Contact us"
+  }
+}

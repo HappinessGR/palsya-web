@@ -15,6 +15,7 @@ export type AuditAction =
   | "clinician_note_added"
   | "password_reset_requested"
   | "password_reset_completed"
+  | "password_reset_sent"
   | "user_demoted_self_registered"
   | "site_text_draft_saved"
   | "site_text_published"

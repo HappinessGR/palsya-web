@@ -39,6 +39,7 @@ export const namespaces = [
   "landing",
   "howItWorks",
   "guides",
+  "faq",
   "stories",
   "pricing",
   "about",

@@ -24,11 +24,11 @@
     "ignore": "Verwachtte u deze uitnodiging niet? Dan kunt u deze e-mail negeren."
   },
   "contact": {
-    "subject": "Contactformulier: {topic}",
+    "subject": "Contactformulier: bericht van {name}",
     "heading": "Nieuw bericht via het contactformulier",
     "from": "Van: {name} <{email}>",
-    "topic": "Onderwerp: {topic}",
     "replyIn": "Antwoorden in: {language}",
-    "replyHint": "Beantwoord deze e-mail om {name} rechtstreeks te antwoorden."
+    "replyHint": "Beantwoord deze e-mail om {name} rechtstreeks te antwoorden.",
+    "phone": "Telefoon: {phone}"
   }
 }

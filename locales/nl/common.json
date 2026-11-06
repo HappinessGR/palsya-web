@@ -17,16 +17,18 @@
     "guides": "Gidsen",
     "stories": "Verhalen",
     "pricing": "Prijzen",
+    "faq": "Veelgestelde vragen",
     "about": "Over ons",
     "logIn": "Inloggen",
     "startTrial": "Probeer 7 dagen gratis",
     "myDashboard": "Mijn dashboard",
     "logOut": "Uitloggen",
-    "signedInAs": "Ingelogd als {name}"
+    "signedInAs": "Ingelogd als {name}",
+    "contact": "Contact"
   },
   "footer": {
     "tagline": "Begeleide revalidatie bij perifere aangezichtsverlamming. Ontwikkeld en begeleid door behandelaars die dit werk ook in de praktijk doen.",
-    "location": "Lissabon en Amsterdam · Opgericht in {year}",
+    "location": "Amsterdam",
     "product": "Product",
     "guides": "Gidsen",
     "company": "Bedrijf",
@@ -34,10 +36,11 @@
       "howItWorks": "Hoe het werkt",
       "pricing": "Prijzen",
       "stories": "Herstelverhalen",
+      "faq": "Veelgestelde vragen",
       "startFree": "Gratis beginnen",
       "signIn": "Inloggen",
       "about": "Over ons",
-      "team": "Klinisch team",
+      "team": "Onze artsen",
       "contact": "Contact en ondersteuning",
       "privacy": "Privacyverklaring",
       "terms": "Voorwaarden",
@@ -50,6 +53,11 @@
       "eu": "Servers in de EU",
       "languages": "{count} talen",
       "stripe": "Betalingen via Stripe"
+    },
+    "clinic": {
+      "phone": "Telefoon",
+      "hours": "Openingstijden",
+      "day": "{day}: {opens} – {closes}"
     }
   },
   "medicalDisclaimer": "Palsya is een programma ter ondersteuning van revalidatie. Het stelt geen diagnose en vervangt geen medische zorg. Laat altijd eerst een arts een diagnose stellen voordat u begint, en neem bij oogpijn, roodheid of veranderingen in uw zicht dezelfde dag contact op met een arts.",
@@ -62,5 +70,20 @@
     "retry": "Opnieuw proberen",
     "signOut": "Uitloggen",
     "loading": "Laden…"
+  },
+  "previewGate": {
+    "meta": {
+      "title": "Preview",
+      "description": "Palsya is nog niet openbaar. Voer het previewwachtwoord in om verder te gaan."
+    },
+    "eyebrow": "Preview",
+    "title": "Palsya is nog niet openbaar",
+    "body": "Voer het previewwachtwoord in dat je hebt gekregen om verder te gaan.",
+    "password": "Wachtwoord",
+    "submit": "Doorgaan",
+    "errors": {
+      "wrong": "Dat wachtwoord klopt niet. Probeer het opnieuw.",
+      "rateLimited": "Te veel pogingen. Wacht 15 minuten en probeer het opnieuw."
+    }
   }
 }

@@ -5,6 +5,7 @@ import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { db } from "../db";
 import { passwordResetAttempts, passwordResetTokens } from "../db/schema/password-reset";
 import { logAction } from "./audit";
+import type { Actor } from "./authz";
 import { isPasswordTooLong, isStrongPassword } from "./password-policy";
 import { passwordChangedEmail, passwordResetEmail } from "../../lib/email/templates";
 import { sendEmail } from "../../lib/email/mailer";
@@ -66,14 +67,23 @@ export async function requestPasswordReset(rawEmail: string, ip: string, locale:
   const row = await db.query.users.findFirst({ where: { clerkUserId: clerkUser.id } });
   if (row && (row.status === "suspended" || row.deletedAt)) return;
 
+  await issueResetLink(clerkUser.id, email, locale);
+  await logAction(row?.id ?? null, "password_reset_requested", row ? { type: "user", id: row.id } : null, { ip });
+}
+
+/**
+ * Issues a one-time reset link and emails it. Older unused links for the
+ * account stop working. Callers decide who may trigger it and log it.
+ */
+async function issueResetLink(clerkUserId: string, email: string, locale: string): Promise<void> {
   const token = crypto.randomBytes(32).toString("base64url");
   // Older unused links stop working the moment a new one is issued.
   await db
     .update(passwordResetTokens)
     .set({ usedAt: new Date() })
-    .where(and(eq(passwordResetTokens.clerkUserId, clerkUser.id), isNull(passwordResetTokens.usedAt)));
+    .where(and(eq(passwordResetTokens.clerkUserId, clerkUserId), isNull(passwordResetTokens.usedAt)));
   await db.insert(passwordResetTokens).values({
-    clerkUserId: clerkUser.id,
+    clerkUserId,
     tokenHash: sha256(token),
     expiresAt: new Date(Date.now() + TOKEN_TTL_MINUTES * 60_000),
     locale,
@@ -82,7 +92,43 @@ export async function requestPasswordReset(rawEmail: string, ip: string, locale:
   // i18n-ignore -- URL, not UI copy
   const link = `${appUrl()}/reset-password?token=${encodeURIComponent(token)}`;
   await sendEmail(await passwordResetEmail(email, locale, link, TOKEN_TTL_MINUTES));
-  await logAction(row?.id ?? null, "password_reset_requested", row ? { type: "user", id: row.id } : null, { ip });
+}
+
+export type AdminResetError = "not_found" | "suspended" | "no_password" | "failed";
+
+/**
+ * An admin sends a user the same one-time reset link as "Forgot password".
+ * The admin never sees or sets the password. Caller must have checked
+ * users:password_reset with authorizeAction.
+ */
+export async function adminSendPasswordReset(
+  actor: Actor,
+  userId: string,
+  locale: string,
+): Promise<{ ok: true } | { ok: false; error: AdminResetError }> {
+  const row = await db.query.users.findFirst({ where: { id: userId } });
+  if (!row || row.deletedAt) return { ok: false, error: "not_found" };
+  if (row.status === "suspended") return { ok: false, error: "suspended" };
+
+  const client = await clerkClient();
+  let clerkUser;
+  try {
+    clerkUser = await client.users.getUser(row.clerkUserId);
+  } catch {
+    return { ok: false, error: "not_found" };
+  }
+  if (clerkUser.banned) return { ok: false, error: "suspended" };
+  if (!clerkUser.passwordEnabled) return { ok: false, error: "no_password" };
+  const email = (clerkUser.primaryEmailAddress?.emailAddress ?? row.email).trim().toLowerCase();
+
+  try {
+    await issueResetLink(clerkUser.id, email, locale);
+  } catch (e) {
+    console.error("[password-reset] admin send failed", e);
+    return { ok: false, error: "failed" };
+  }
+  await logAction(actor.userId, "password_reset_sent", { type: "user", id: row.id }, { locale });
+  return { ok: true };
 }
 
 export type TokenState = "valid" | "invalid" | "expired" | "used";

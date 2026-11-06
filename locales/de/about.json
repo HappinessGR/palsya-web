@@ -1,55 +1,33 @@
 {
   "meta": {
-    "title": "Über Palsya",
-    "description": "Warum es Palsya gibt, was es ist und was nicht, wie es finanziert wird – und was wir nicht entwickeln werden."
+    "title": "Über uns | Palsya",
+    "description": "Palsya bietet begleitete Genesung bei Gesichtslähmung. Gegründet wurde Palsya von Dr Margarita Petrova, Ärztin und Expertin für die Behandlung der Bell-Lähmung. Lesen Sie unsere Geschichte und lernen Sie unsere Ärztinnen und Ärzte kennen."
   },
   "hero": {
-    "eyebrow": "Über uns",
-    "title": "Wir haben angefangen, weil ein Merkblatt kein Programm ist"
+    "eyebrow": "Über Palsya",
+    "title": "Über uns",
+    "intro": "Begleitete Genesung bei Gesichtslähmung, aufgebaut auf jahrelanger praktischer klinischer Arbeit."
   },
   "story": {
-    "p1": "2019 wachte unser Produktleiter auf und konnte sein linkes Auge nicht mehr schließen. Noch am selben Tag wurde eine Fazialisparese (Bell-Lähmung) diagnostiziert. Er bekam Kortison und wurde mit einem kopierten Blatt mit neun Gesichtsübungen nach Hause geschickt – ohne Nachsorge, vier Monate lang.",
-    "p2": "Er machte die Übungen. Kräftig, zweimal täglich, mit maximaler Anstrengung, elf Wochen lang – ziemlich genau das Schlechteste, was er hätte tun können. Niemand sagte ihm etwas anderes, bis er im vierten Monat privat eine spezialisierte Physiotherapeutin fand. Da hatten sich die Synkinesien bereits verfestigt, und es brauchte weitere sechs Monate Koordinationsarbeit, um sie zu verringern.",
-    "p3": "Das Wissen, das seine Genesung verändert hätte, gab es. In der Physiotherapie-Ausbildung, in Spezialkliniken, in Fachzeitschriften. Nur nicht in seinen Händen, in seiner Sprache, an dem Tag, an dem er es brauchte."
+    "title": "Unsere Geschichte",
+    "p1": "Palsya wurde von Dr Margarita Petrova gegründet, einer Ärztin, die einen Großteil ihrer beruflichen Laufbahn damit verbracht hat, Menschen bei der Genesung von einer Gesichtslähmung zu helfen.",
+    "p2": "Sie arbeitete 17 Jahre lang in einem regionalen Rehabilitationszentrum, wo sie zur Expertin für die Behandlung der Bell-Lähmung wurde. Seit {year} führt sie ihre eigene Praxis im Zentrum von Amsterdam.",
+    "p3": "Palsya bringt diese Erfahrung zu den Menschen, wo auch immer sie sind: ein strukturiertes tägliches Programm aus Taping, Übungen und Augenpflege, abgestimmt auf die Phase, in der sich Ihre Genesung befindet.",
+    "p4": "Viele ihrer Patientinnen und Patienten sagen, dass ihnen am meisten geholfen hat, aktiv an ihrer Genesung arbeiten zu können, statt einfach nur abzuwarten. <link>Lesen Sie ihre Erfahrungen</link>."
   },
-  "whatWeAre": {
-    "title": "Was wir sind",
-    "body": "Ein Rehabilitationsprogramm bei peripherer Fazialisparese, im Browser nutzbar, entwickelt und betreut von Fachkräften, die diese Arbeit auch persönlich machen. Gegründet 2023, mit Sitz in Lissabon und Amsterdam, derzeit genutzt von rund vierzehntausend Menschen in zweiundzwanzig Ländern."
+  "founder": {
+    "eyebrow": "Lernen Sie die Gründerin kennen"
   },
-  "whatWeAreNot": {
-    "title": "Was wir nicht sind",
-    "body": "Wir sind kein Diagnosedienst, kein Ersatz für ärztliche Behandlung und kein Wellnessprodukt. Wir behandeln eine Gesichtslähmung nicht als Frage der Einstellung. Wir werden Ihnen nicht erzählen, dass Ihre Genesung von Ihrer inneren Haltung abhängt."
+  "clinicians": {
+    "title": "Unsere Ärztinnen und Ärzte",
+    "lead": "Die Ärztinnen und Ärzte hinter Palsya.",
+    "readMore": "Mehr erfahren",
+    "readMoreLabel": "Mehr über {name} erfahren"
   },
-  "funding": {
-    "title": "Wie wir uns finanzieren",
-    "body": "Ausschließlich über Abonnements. Keine Werbung, kein Datenverkauf, keine Partnerschaften mit Versicherern, die jemand anderem ein Interesse daran geben würden, was Ihr Gesicht tut. Wir haben eine einzige Seed-Finanzierungsrunde aufgenommen, und unsere Investoren haben keinen Zugriff auf Patientendaten."
-  },
-  "refuse": {
-    "title": "Was wir nicht entwickeln werden",
-    "body": "Genesungsprognosen. Serien-Mechaniken. Ranglisten von Patienten. Push-Benachrichtigungen, die andeuten, Sie hätten jemanden enttäuscht. Countdown-Timer bei den Preisen. Eine Kündigung mit mehr als zwei Klicks. Diese Ideen kommen in Produktbesprechungen auf, und die Antwort war jedes Mal Nein."
-  },
-  "stats": {
-    "people": {
-      "value": "{n, number}+",
-      "label": "Menschen in Genesung",
-      "detail": "In {count, number} Ländern"
-    },
-    "founded": {
-      "label": "Gegründet",
-      "detail": "Lissabon und Amsterdam"
-    },
-    "languages": {
-      "label": "Sprachen",
-      "detail": "Komplette App und Wissensdatenbank"
-    },
-    "dataSold": {
-      "label": "Verkaufte Datensätze",
-      "detail": "An niemanden, niemals"
-    }
-  },
-  "team": {
-    "title": "Die Menschen dahinter",
-    "lead": "Mit Registrierungsnummern, denn Sie sollten das überprüfen können.",
-    "cta": "Klinisches Team kennenlernen"
+  "cta": {
+    "title": "Beginnen Sie Ihre Genesung mit Palsya",
+    "body": "Testen Sie das Programm 7 Tage lang kostenlos, oder kontaktieren Sie uns, wenn Sie Fragen haben.",
+    "contact": "Kontakt aufnehmen",
+    "start": "7 Tage kostenlos testen"
   }
 }

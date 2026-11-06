@@ -1,92 +1,72 @@
 {
   "meta": {
-    "title": "Contact and support — Palsya",
-    "description": "Ask Palsya anything. Support answers in your language, usually within one working day."
+    "title": "Contact | Palsya",
+    "description": "Contact Palsya: the phone number, address and opening hours of our practice in central Amsterdam, and a contact form."
   },
   "hero": {
-    "title": "Ask us anything",
-    "lead": "Support answers in your language. If you have a plan with consultations, clinical questions are better on a call than in an email — book one instead.",
-    "subtitle": "Support by email in your language, consultations by video",
-    "lead2": "You do not have to work through recovery on your own. Help is a message away."
+    "eyebrow": "Contact",
+    "intro": "Palsya is based in central Amsterdam, at the practice of our founder, Dr Margarita Petrova.",
+    "help": "Questions about facial paralysis, the programme or an appointment? Call us or send us a message."
+  },
+  "social": {
+    "title": "Follow us",
+    "instagram": "Palsya on Instagram (opens in a new tab)",
+    "facebook": "Palsya on Facebook (opens in a new tab)",
+    "linkedin": "Dr Margarita Petrova on LinkedIn (opens in a new tab)"
   },
   "urgent": {
     "strong": "Do not use this form for anything urgent.",
-    "body": "Eye pain, redness, or changed vision needs a doctor today. Facial weakness with limb weakness, confusion, or trouble speaking is an emergency — call your local emergency number."
+    "body": "In a medical emergency, call 112."
   },
-  "emails": {
-    "hello": "One working day. Four hours on plans with consultations.",
-    "privacy": "Data access, export, deletion. Our DPO reads this.",
-    "clinicians": "Referrals, protocol questions, research requests."
-  },
-  "answered": "Answered already",
-  "topics": {
-    "camera": {
-      "t": "The camera will not start",
-      "b": "Scans need a secure connection and camera permission. Check the padlock in your address bar, then your browser's camera setting for this site. On iPhone, Safari is the most reliable choice."
+  "cards": {
+    "title": "Contact details",
+    "phone": {
+      "title": "Phone",
+      "hint": "Call to ask a question or make an appointment.",
+      "call": "Call {phone}"
     },
-    "tape": {
-      "t": "Tape is not sticking",
-      "b": "Almost always skin preparation. No moisturiser, sunscreen, or make-up underneath, skin fully dry, and rub the strip for ten seconds after applying to activate the adhesive."
+    "address": {
+      "title": "Address",
+      "open": "Open in Google Maps (opens in a new tab)"
     },
-    "plan": {
-      "t": "I want to change or cancel my plan",
-      "b": "Settings → Subscription. Cancelling takes two clicks and there is no retention call. Cancelling during the free trial means no charge at all."
-    },
-    "data": {
-      "t": "I need my data, or I want it deleted",
-      "b": "Settings → Privacy and data. Export gives you everything in a portable format. Deletion is permanent and clears your images within 30 days."
-    },
-    "worried": {
-      "t": "Something about my recovery worries me",
-      "b": "If it is your eye — pain, redness, or changed vision — see a doctor today, not us. For anything else, book a consultation or message your clinician."
+    "hours": {
+      "title": "Opening hours",
+      "closed": "Closed",
+      "range": "{opens} – {closes}",
+      "today": "Today"
     }
+  },
+  "map": {
+    "title": "How to find us",
+    "consent": "The map is provided by Google. Loading it sends data such as your IP address to Google.",
+    "show": "Show map",
+    "open": "Open in Google Maps",
+    "frameTitle": "Map showing Palsya at {address}"
   },
   "form": {
     "title": "Send us a message",
-    "firstName": "First name",
-    "lastName": "Last name",
+    "name": "Name",
     "email": "Email address",
-    "topic": "What is this about?",
-    "topics": {
-      "before": "A question before signing up",
-      "broken": "Something is not working",
-      "billing": "Billing or my subscription",
-      "privacy": "My data or privacy",
-      "clinician": "I am a clinician",
-      "feedback": "Feedback or a complaint",
-      "other": "Something else"
-    },
-    "replyIn": "Reply in",
+    "phone": "Phone number",
+    "optional": "optional",
     "message": "Your message",
-    "messageHint": "The more specific, the more useful our answer will be.",
+    "messageHint": "Please do not include medical details you would rather discuss in person.",
+    "consent": "I agree that my details are used to answer my message, as described in the <link>privacy notice</link>.",
     "submit": "Send message",
     "sending": "Sending…",
-    "note": "We use what you send only to answer you. Nothing here is added to a marketing list.",
-    "respond": "We reply within one working day."
+    "note": "We use what you send only to answer you. Nothing here is added to a marketing list."
   },
   "errors": {
-    "fill": "Please fill in your name, email, and message.",
+    "fill": "Please fill in your name, email address and message.",
     "email": "That email address does not look right.",
+    "phone": "That phone number does not look right.",
+    "consent": "Please tick the box to agree to how we use your details.",
     "tooLong": "Your message is too long. Please keep it under {max, number} characters.",
-    "rateLimited": "You have sent several messages in a short time. Please wait a while and try again, or email us directly.",
-    "failed": "Your message could not be sent. Please try again, or email us directly."
+    "rateLimited": "You have sent several messages in a short time. Please wait a while and try again, or call us.",
+    "failed": "Your message could not be sent. Please try again, or call us."
   },
   "sent": {
     "title": "Message sent",
-    "body": "Thank you. A person will reply in {language}, usually within one working day."
-  },
-  "info": {
-    "title": "Contact info"
-  },
-  "testimonial": {
-    "title": "What people are saying"
-  },
-  "cta": {
-    "title": "Get guided support for facial paralysis and take the next step in your recovery.",
-    "lead": "Seven days free. Nothing to install, and you can cancel in two clicks."
-  },
-  "location": "Based in Lisbon and Amsterdam, supporting people across Europe.",
-  "banner": {
-    "alt": "Three faces showing facial symmetry returning over time"
+    "body": "Thank you. We will get back to you as soon as possible."
   }
 }

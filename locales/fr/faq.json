@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Questions fréquentes",
+    "description": "Réponses sur la paralysie faciale, le programme Palsya, le scanner facial, les consultations, les tarifs et la protection de vos données."
+  },
+  "hero": {
+    "eyebrow": "Centre d’aide",
+    "title": "Questions fréquentes",
+    "intro": "Réponses sur la paralysie faciale, le programme Palsya, les tarifs et la protection de vos données. Vous ne trouvez pas ce que vous cherchez ? <contact>Contactez-nous</contact>."
+  },
+  "topics": "Thèmes",
+  "count": "{n, plural, one {# question} other {# questions}}",
+  "sections": {
+    "condition": {
+      "title": "La maladie",
+      "items": {
+        "whatIsPfp": {
+          "q": "Qu’est-ce que la paralysie faciale périphérique ?",
+          "a1": "La paralysie faciale périphérique (PFP) survient lorsque le nerf qui commande les muscles du visage ne fonctionne pas correctement. Elle touche toujours tout un côté du visage, la partie haute comme la partie basse.",
+          "a2": "Du côté atteint, il se peut que vous :",
+          "list": {
+            "l1": "ne puissiez pas lever le sourcil",
+            "l2": "ne puissiez pas fermer complètement l’œil",
+            "l3": "ne puissiez pas sourire ni montrer les dents",
+            "l4": "perdiez tout ou partie du goût sur la langue",
+            "l5": "ayez l’œil sec et la bouche sèche, car vous produisez moins de larmes et de salive",
+            "l6": "soyez très sensible aux sons, surtout aux sons aigus"
+          }
+        },
+        "recoveryTime": {
+          "q": "Combien de temps va durer ma récupération ?",
+          "a1": "La plupart des patients récupèrent en 4 à 12 semaines, et une récupération complète en 3 mois est fréquente. Chez certains patients dont le nerf est plus gravement atteint, cela prend plus longtemps. Commencer le traitement tôt est associé à de meilleurs résultats."
+        },
+        "fullRecovery": {
+          "q": "Vais-je récupérer complètement ?",
+          "a1": "La plupart des personnes atteintes de PFP retrouvent une mobilité faciale complète ou presque complète. La récupération est moins complète après une paralysie initiale sévère, un traitement tardif ou un syndrome de Ramsay Hunt. Bénéficier tôt d’un accompagnement adapté fait une vraie différence."
+        },
+        "synkinesis": {
+          "q": "Qu’est-ce que la syncinésie, et en ai-je une ?",
+          "a1": "Une syncinésie peut apparaître chez certaines personnes dont la récupération est tardive ou incomplète. Elle se produit lorsque les fibres nerveuses qui repoussent se reconnectent aux mauvais muscles, ce qui provoque des mouvements involontaires du visage.",
+          "a2": "Les signes sont notamment :",
+          "list": {
+            "l1": "le coin de la bouche ou la joue bouge quand vous fermez l’œil",
+            "l2": "l’œil se ferme quand vous souriez",
+            "l3": "une sensation de tension ou de raideur dans la joue ou le visage du côté atteint",
+            "l4": "l’œil atteint paraît plus petit parce que les muscles sont tendus",
+            "l5": "une gêne dans le visage, des maux de tête ou des douleurs au cou"
+          }
+        },
+        "noPhysio": {
+          "q": "Mon médecin m’a dit que je n’avais pas besoin de kinésithérapie. Dois-je quand même utiliser Palsya ?",
+          "a1": "Beaucoup de personnes atteintes de paralysie faciale ne sont jamais orientées vers la kinésithérapie, alors que la recherche montre qu’une rééducation structurée peut améliorer la récupération. Palsya rend cet accompagnement facile d’accès, avec des exercices faciaux guidés à faire chez vous.",
+          "a2": "Utilisez Palsya en complément du traitement prescrit par votre médecin, y compris les médicaments et les soins des yeux."
+        }
+      }
+    },
+    "palsya": {
+      "title": "À propos de Palsya",
+      "items": {
+        "whoFor": {
+          "q": "À qui s’adresse Palsya ?",
+          "a1": "Aux adultes en mesure de consentir à leur propre traitement, chez qui une paralysie faciale périphérique a été diagnostiquée, quelle qu’en soit la cause, en phase flasque ou parétique. Vous devez pouvoir suivre des instructions de façon autonome et utiliser un navigateur web dans l’une de nos {count} langues."
+        },
+        "notFor": {
+          "q": "À qui Palsya ne convient-il pas ?",
+          "a1": "Palsya ne convient pas si vous :",
+          "list": {
+            "l1": "êtes en phase syncinétique de la récupération et avez déjà utilisé Palsya",
+            "l2": "avez une faiblesse faciale due à un AVC ou à un autre problème au niveau du cerveau (une lésion centrale), et non du nerf facial",
+            "l3": "avez un trouble cognitif important qui rend difficile de suivre des instructions guidées de façon autonome"
+          },
+          "a2": "En cas de doute sur votre diagnostic ou sur l’adéquation du programme, parlez-en à votre médecin avant de vous inscrire."
+        },
+        "replaceDoctor": {
+          "q": "Palsya remplace-t-il mon médecin ou mon kinésithérapeute ?",
+          "a1": "Non. Palsya est un programme structuré de rééducation à domicile qui complète votre traitement médical et votre suivi clinique. Continuez à vous rendre à tous vos rendez-vous médicaux et à suivre vos prescriptions."
+        },
+        "whoCreated": {
+          "q": "Qui a créé le programme Palsya ?",
+          "a1": "Les protocoles d’exercices et de taping ont été élaborés par une équipe clinique spécialisée dans la rééducation du nerf facial, dirigée par notre fondatrice. <about>Découvrez l’équipe</about>."
+        },
+        "devices": {
+          "q": "Palsya fonctionne-t-il sur mon appareil ?",
+          "a1": "Oui, s’il dispose d’un navigateur web et d’une caméra. Palsya est une application web qui fonctionne dans Chrome, Safari, Firefox et Edge, sur smartphone, tablette, ordinateur portable et ordinateur de bureau. Rien à installer, aucun téléchargement depuis une boutique d’applications."
+        },
+        "languages": {
+          "q": "Dans quelles langues Palsya est-il disponible ?",
+          "a1": "Palsya est disponible en {count} langues : {languages}.",
+          "a2": "Tout le programme est traduit, pas seulement les menus : chaque exercice, chaque guide de taping, chaque routine quotidienne et le scanner facial. Vous pouvez changer de langue à tout moment depuis le menu des langues."
+        },
+        "vsVideos": {
+          "q": "En quoi Palsya diffère-t-il des vidéos d’exercices faciaux en ligne ?",
+          "a1": "Palsya est un programme cliniquement structuré qui s’adapte à votre phase de récupération, ce qu’une collection de vidéos générales ne peut pas faire. Le scanner facial suit vos progrès de façon objective, les consultations vous donnent un accès direct à un clinicien, et des spécialistes révisent le contenu à mesure que les connaissances évoluent.",
+          "a2": "Tout aussi important, le programme sait ce qu’il ne faut pas faire. Trop forcer sur les exercices aggrave les résultats, et le programme par phases de Palsya l’évite."
+        }
+      }
+    },
+    "start": {
+      "title": "Pour commencer",
+      "items": {
+        "whenStart": {
+          "q": "Quand dois-je commencer à utiliser Palsya ?",
+          "a1": "Le plus tôt possible après les 3 premiers jours suivant l’apparition. Plus vous commencez tôt dans la période de récupération, mieux c’est. Si votre diagnostic date de quelques jours, <signup>inscrivez-vous maintenant</signup>.",
+          "a2": "Si votre récupération est déjà plus avancée et que vous n’avez pas encore commencé de rééducation structurée, vous pouvez quand même commencer maintenant. Dans la période prise en charge, il n’est pas trop tard, et mieux vaut tard que jamais."
+        },
+        "over90": {
+          "q": "Mon diagnostic date de plus de 90 jours. Puis-je quand même utiliser Palsya ?",
+          "a1": "Le programme de base couvre les 90 premiers jours suivant l’apparition. Au-delà, la situation clinique est différente, très probablement la phase syncinétique, qui nécessite une évaluation individuelle avant de pouvoir recommander en toute sécurité un programme structuré.",
+          "a2": "Parlez-en à votre clinicien avant de vous inscrire. Nous élaborons actuellement des recommandations pour ce groupe."
+        },
+        "whatNeed": {
+          "q": "De quoi ai-je besoin pour commencer ?",
+          "list": {
+            "l1": "un appareil avec un navigateur web et une caméra",
+            "l2": "une adresse e-mail pour votre compte",
+            "l3": "idéalement, la date de début de votre paralysie, pour l’évaluation"
+          },
+          "a1": "Pour le module de taping, il vous faudra du sparadrap micropore, disponible en pharmacie, mais vous n’en avez pas besoin pour commencer. Vous pouvez démarrer tout de suite les exercices et le scanner."
+        },
+        "assessment": {
+          "q": "Combien de temps dure la première évaluation ?",
+          "a1": "Environ cinq minutes. Elle vous demande quand votre paralysie a commencé, sa sévérité, vos symptômes actuels et votre langue. Vos réponses vous placent dans la bonne phase de récupération et construisent votre première semaine de séances."
+        },
+        "referral": {
+          "q": "Ai-je besoin d’une orientation de mon médecin ?",
+          "a1": "Non. Toute personne qui remplit les critères peut s’inscrire directement. Si votre médecin ou votre kinésithérapeute vous a recommandé Palsya, saisissez son code de parrainage lors de l’inscription pour bénéficier de {discount} de réduction."
+        }
+      }
+    },
+    "programme": {
+      "title": "Le programme",
+      "items": {
+        "dailyTime": {
+          "q": "Combien de temps prend le programme quotidien ?",
+          "a1": "Pour la plupart des gens, 10 à 20 minutes par jour, selon votre phase de récupération et les exercices qui vous sont attribués."
+        },
+        "missDay": {
+          "q": "Que se passe-t-il si je saute un jour ?",
+          "a1": "Rien de grave. Inutile de recommencer ou de rattraper : poursuivez simplement avec la séance suivante. Une pratique régulière fonctionne mieux qu’un effort intense mais irrégulier, et votre journal de séances vous aide à suivre votre rythme sans culpabiliser pour un jour manqué de temps en temps."
+        },
+        "doMore": {
+          "q": "Puis-je faire plus d’exercices que ce que recommande le programme ?",
+          "a1": "Nous le déconseillons. Le programme est calibré pour la juste quantité d’exercice à chaque phase de récupération. Des répétitions en plus, des séances en plus ou des exercices d’une phase ultérieure peuvent faire plus de mal que de bien, surtout au début de la récupération.",
+          "a2": "Si vous avez envie d’en faire plus, parlez-en à votre clinicien lors de votre prochaine consultation."
+        },
+        "redo": {
+          "q": "Puis-je revenir en arrière et refaire des séances précédentes ?",
+          "a1": "Oui. Toutes les séances et tous les exercices terminés restent disponibles dans la section de référence. Vous pouvez revoir une technique, regarder à nouveau une démonstration ou refaire une séance quand vous le souhaitez."
+        },
+        "tooEasy": {
+          "q": "Et si le programme me semble trop facile ou trop difficile ?",
+          "a1": "Prenez rendez-vous pour une consultation plutôt que de le modifier vous-même. L’évaluation fixe votre point de départ, mais chaque personne est différente, et un clinicien peut ajuster le programme au rythme qui vous convient."
+        }
+      }
+    },
+    "scanner": {
+      "title": "Le scanner facial",
+      "items": {
+        "how": {
+          "q": "Comment fonctionne le scanner facial ?",
+          "a1": "Vous prenez une photo guidée avec la caméra frontale de votre appareil, en suivant des indications à l’écran pour que chaque scan soit réalisé de la même façon. Le scanner repère des points clés de votre visage, comme les coins des yeux et de la bouche, les sourcils et le nez, et mesure la symétrie entre les deux côtés.",
+          "a2": "Le résultat est un score de symétrie ajouté à votre historique, ce qui vous permet de comparer vos scans au fil du temps."
+        },
+        "accurate": {
+          "q": "Le scanner facial est-il précis sur le plan médical ?",
+          "a1": "Il fournit une mesure objective de la symétrie faciale qui concorde avec les échelles utilisées par les cliniciens dans la recherche sur la paralysie faciale (<research>lire la recherche</research>). Ce n’est pas un outil de diagnostic et il ne remplace pas une évaluation clinique.",
+          "a2": "Son intérêt est de suivre votre propre évolution dans le temps, en montrant si votre symétrie s’améliore, reste stable ou se dégrade, plutôt que de donner un grade clinique absolu."
+        },
+        "photosStored": {
+          "q": "Mes photos de scan sont-elles conservées ?",
+          "a1": "Uniquement si vous y consentez explicitement, de façon distincte et spécifique. Les images du visage sont des données biométriques au sens du RGPD et bénéficient du plus haut niveau de protection. Dans la mesure du possible, votre visage est analysé sur votre propre appareil, et la photo ne le quitte donc jamais.",
+          "a2": "Si vous ne consentez pas à la conservation des photos, vous pouvez quand même utiliser le scanner, mais votre historique de photos ne sera pas conservé d’une séance à l’autre."
+        },
+        "share": {
+          "q": "Puis-je partager mes résultats de scan avec mon clinicien ?",
+          "a1": "Oui. Vous pouvez partager vos scores de symétrie et votre historique avec votre clinicien Palsya avant une consultation vidéo, afin qu’il dispose de données objectives pour la séance. Vos photos ne sont partagées que si vous y avez spécifiquement consenti."
+        },
+        "required": {
+          "q": "L’utilisation du scanner facial est-elle obligatoire ?",
+          "a1": "Non. Le scanner est facultatif. Si l’utilisation de la caméra vous met mal à l’aise, si vous ne consentez pas au traitement ou si vous préférez simplement ne pas l’utiliser, vous pouvez suivre l’intégralité du programme d’exercices et de taping sans lui."
+        }
+      }
+    },
+    "consultations": {
+      "title": "Consultations",
+      "items": {
+        "what": {
+          "q": "Comment se déroule une consultation vidéo ?",
+          "a1": "Un appel vidéo programmé de 30 minutes avec un kinésithérapeute ou un clinicien qualifié et expérimenté en paralysie faciale, directement dans Palsya : aucun autre logiciel n’est nécessaire. Il fait le point sur vos progrès, peut observer votre technique d’exercice et de taping, répond à vos questions et ajuste votre programme si besoin.",
+          "a2": "Ensuite, vous recevez un résumé écrit de l’appel dans l’application."
+        },
+        "howQuick": {
+          "q": "En combien de temps puis-je obtenir une consultation ?",
+          "a1": "Vous réservez vos consultations dans l’application, et les disponibilités dépendent de votre clinicien. Dans la plupart des cas, un rendez-vous est disponible sous 48 à 72 heures. La formule avec 6 consultations bénéficie d’une planification prioritaire."
+        },
+        "chooseClinician": {
+          "q": "Puis-je choisir mon clinicien ?",
+          "a1": "Pour l’instant, les cliniciens vous sont attribués selon la langue, les disponibilités et l’expertise adaptée à votre phase de récupération. Nous ajouterons la possibilité de choisir à mesure que Palsya se développe. Si vous avez une préoccupation clinique particulière, par exemple une syncinésie importante qui nécessite l’avis d’un spécialiste, vous pouvez demander un changement de clinicien dans l’application."
+        },
+        "more": {
+          "q": "Et si je veux plus de consultations que ma formule n’en comprend ?",
+          "a1": "Vous pouvez acheter des consultations supplémentaires dans l’application, au prix de {consultPrice} chacune. Avec la formule application seule, vous pouvez acheter des consultations à l’unité sans changer de formule."
+        },
+        "ownDoctor": {
+          "q": "Mon propre médecin ou kinésithérapeute peut-il voir mes progrès ?",
+          "a1": "Pas directement : l’espace clinicien est réservé à l’équipe clinique de Palsya. Vous pouvez à tout moment télécharger un rapport de progression depuis votre journal de séances et le partager avec vos propres professionnels de santé. Nous étudions des connexions avec les systèmes européens de dossier médical électronique pour l’avenir."
+        }
+      }
+    },
+    "pricing": {
+      "title": "Tarifs et paiement",
+      "items": {
+        "trial": {
+          "q": "Y a-t-il un essai gratuit ?",
+          "a1": "Oui. Les trois formules commencent par un essai gratuit de 7 jours avec un accès complet à la formule choisie. Rien n’est débité avant le 8e jour. Pour annuler avant, il suffit d’un clic dans les paramètres de votre compte : pas d’appel, pas de formulaire, pas de délai d’attente. <pricing>Comparer les formules</pricing>."
+        },
+        "afterPlan": {
+          "q": "Que se passe-t-il à la fin de ma formule de 3 mois ?",
+          "a1": "Vous pouvez continuer mois par mois pour {monthlyPrice} par mois, avec un accès complet à la bibliothèque d’exercices et de taping, au scanner facial et au suivi des séances. Les consultations ne sont pas incluses dans la prolongation mensuelle, mais vous pouvez les acheter séparément.",
+          "a2": "Si votre récupération est plus lente, voyez avec votre clinicien s’il faut continuer au-delà de 3 mois."
+        },
+        "upgrade": {
+          "q": "Puis-je passer à une formule supérieure après avoir commencé ?",
+          "a1": "Oui. Vous pouvez passer à tout moment de la formule application seule à une formule avec consultations. Vous ne payez que la différence pour le temps restant sur vos 3 mois."
+        },
+        "refund": {
+          "q": "Puis-je obtenir un remboursement si je récupère rapidement ?",
+          "a1": "L’essai gratuit de 7 jours vous permet de voir si le programme vous convient avant de payer. Après le paiement, nous ne remboursons pas en cas de récupération précoce : la récupération est l’objectif du programme, et si vous récupérez en 4e semaine, c’est que le programme a fonctionné pour vous.",
+          "a2": "Les cas exceptionnels, comme une raison médicale de ne pas utiliser Palsya découverte après l’achat ou un problème technique qui vous empêche de l’utiliser, sont traités individuellement par notre équipe d’assistance."
+        },
+        "secure": {
+          "q": "Mes informations de paiement sont-elles sécurisées ?",
+          "a1": "Oui. Les paiements sont traités par Stripe, l’un des prestataires de paiement les plus utilisés et les plus rigoureusement audités en Europe, certifié PCI DSS niveau 1, le plus haut niveau de sécurité des paiements. Palsya ne conserve jamais les données de votre carte, et les paiements sont chiffrés de bout en bout."
+        },
+        "insurance": {
+          "q": "Palsya est-il pris en charge par l’assurance maladie ?",
+          "a1": "Dans la plupart des pays de l’UE, Palsya n’est pas encore remboursé par l’assurance maladie, mais cela évolue à mesure que les pays mettent en place le remboursement de la santé numérique. En Allemagne, nous visons la certification DiGA, qui permettrait aux médecins de prescrire Palsya et aux caisses d’assurance maladie obligatoire de le rembourser.",
+          "a2": "Ailleurs, il vaut la peine d’envoyer votre reçu à votre assureur : certaines complémentaires et assurances privées couvrent les outils de santé numérique. Cela varie selon l’assureur et le contrat."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Confidentialité et données",
+      "items": {
+        "collect": {
+          "q": "Quelles données personnelles Palsya collecte-t-il ?",
+          "a1": "Votre nom, votre adresse e-mail, la date de début de votre paralysie, votre langue, vos données de séances, vos scores de symétrie du scanner facial et, uniquement avec un consentement explicite distinct, vos photos de scan.",
+          "a2": "Nous ne vendons jamais vos données et ne les utilisons jamais à des fins publicitaires. Tous les détails figurent dans notre <privacy>politique de confidentialité</privacy>."
+        },
+        "gdpr": {
+          "q": "Palsya est-il conforme au RGPD ?",
+          "a1": "Oui. Les données de santé sont des données de catégorie particulière au sens du RGPD et bénéficient du plus haut niveau de protection : elles sont chiffrées au repos et en transit, stockées sur des serveurs situés dans l’UE et soumises à des contrôles d’accès stricts. Vous pouvez consulter, corriger et supprimer vos données à tout moment dans les paramètres de votre compte."
+        },
+        "delete": {
+          "q": "Comment supprimer mon compte et mes données ?",
+          "a1": "En une seule étape, dans les paramètres de votre compte. Toutes vos données personnelles sont définitivement supprimées sous 30 jours. Les données anonymisées que vous avez accepté de confier à la recherche sont conservées conformément au consentement donné à ce moment-là."
+        },
+        "cookies": {
+          "q": "Palsya utilise-t-il des cookies ?",
+          "a1": "Uniquement les cookies essentiels au fonctionnement de l’application et, si vous l’acceptez, des cookies d’analyse qui nous aident à améliorer Palsya. Nous n’utilisons jamais de cookies publicitaires. Vous pouvez modifier vos choix de cookies à tout moment depuis le pied de chaque page."
+        }
+      }
+    },
+    "clinicians": {
+      "title": "Pour les cliniciens",
+      "items": {
+        "recommend": {
+          "q": "Puis-je recommander Palsya à mes patients ?",
+          "a1": "Oui. Demandez un code de parrainage clinicien via notre <contact>page de contact</contact>. Les patients qui s’inscrivent avec votre code bénéficient de {discount} de réduction sur toutes les formules et, avec leur consentement, vous obtenez une vue d’ensemble simple des progrès des patients que vous avez orientés."
+        },
+        "guidelines": {
+          "q": "Le protocole Palsya est-il conforme aux recommandations européennes actuelles ?",
+          "a1": "Oui. Les protocoles d’exercices et de taping sont conçus pour être conformes aux recommandations de l’European Academy of Neurology sur la paralysie faciale, aux recommandations néerlandaises de kinésithérapie sur la rééducation faciale et à la recommandation allemande S2k sur la paralysie faciale périphérique. Un résumé complet du protocole clinique et des données probantes est disponible sur demande via notre <contact>page de contact</contact>."
+        },
+        "integrate": {
+          "q": "Palsya peut-il s’intégrer au système de gestion des patients de notre hôpital ?",
+          "a1": "Pas encore. Nous développons des intégrations pour les versions futures. Pour discuter d’un partenariat institutionnel ou de vos besoins d’intégration, <contact>contactez l’équipe Palsya</contact>."
+        },
+        "diga": {
+          "q": "Palsya vise-t-il la certification DiGA en Allemagne ?",
+          "a1": "Oui. Nous travaillons activement à la certification DiGA, qui permettrait aux médecins de prescrire Palsya et aux caisses d’assurance maladie obligatoire de le rembourser. Les cliniciens et les services achats hospitaliers qui souhaitent en discuter ou contribuer à notre programme de preuves cliniques sont invités à <contact>nous contacter</contact>."
+        }
+      }
+    },
+    "help": {
+      "title": "Obtenir de l’aide",
+      "items": {
+        "technical": {
+          "q": "Que faire en cas de problème technique ?",
+          "a1": "Utilisez le chat d’assistance dans l’application ou écrivez à notre équipe d’assistance. Nous répondons sous 24 heures les jours ouvrés. Vous pouvez aussi nous joindre via notre <contact>page de contact</contact>."
+        },
+        "clinical": {
+          "q": "Et si j’ai une question clinique à laquelle l’application ne peut pas répondre ?",
+          "a1": "Prenez rendez-vous pour une consultation. En cas d’urgence, comme une douleur à l’œil, une nette aggravation ou de nouveaux symptômes, contactez votre propre médecin ou les services d’urgence au lieu d’attendre une consultation Palsya."
+        },
+        "worse": {
+          "q": "Que faire si mon état s’aggrave ?",
+          "a1": "Contactez rapidement votre médecin si, après les deux premières semaines, vos symptômes s’aggravent nettement au lieu de s’améliorer, ou si de nouveaux symptômes apparaissent, par exemple :",
+          "list": {
+            "l1": "une forte douleur à l’oreille",
+            "l2": "une perte d’audition",
+            "l3": "des vertiges",
+            "l4": "des troubles de la vision"
+          },
+          "a2": "Une aggravation après une première amélioration peut parfois révéler une autre cause qui doit être recherchée. Palsya accompagne la récupération de la PFP, mais ce n’est ni un service de diagnostic ni un service d’urgence."
+        },
+        "suggestion": {
+          "q": "J’ai une idée pour améliorer Palsya. Comment la partager ?",
+          "a1": "Nous serions ravis de la connaître. Utilisez l’option de commentaires dans les paramètres de votre compte ou notre <contact>page de contact</contact>. Notre équipe clinique et produit lit chaque suggestion, et les retours des patients influencent directement l’évolution de Palsya."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Vous avez encore une question ?",
+    "body": "Notre équipe se fera un plaisir de vous aider. Ou essayez le programme gratuitement pendant 7 jours.",
+    "contact": "Contactez-nous"
+  }
+}

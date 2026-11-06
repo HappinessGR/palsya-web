@@ -59,6 +59,8 @@
       "role": "Rolle",
       "status": "Status",
       "created": "Erstellt",
+      "signIn": "Anmeldung",
+      "password": "Passwort",
       "clinician": "Zugewiesene Fachkraft",
       "actions": "Aktionen"
     },
@@ -72,10 +74,32 @@
     "clinicianSelect": "Fachkraft für {name}",
     "unassigned": "Nicht zugewiesen",
     "assign": "Zuweisen",
+    "signIn": {
+      "password": "Passwort",
+      "google": "Google",
+      "none": "Kein Passwort",
+      "last": "Letzte Anmeldung: {date}",
+      "never": "Noch nie angemeldet"
+    },
+    "password": {
+      "demo": "Demokonto",
+      "protected": "Geschützt",
+      "protectedHint": "Vom Anmeldedienst verschlüsselt gespeichert. Niemand kann es sehen; nutzen Sie „Link zum Zurücksetzen senden“."
+    },
+    "demoLogins": {
+      "invalid_json": "DEMO_LOGINS auf Railway hat nicht das richtige Format, daher werden keine Demo-Passwörter angezeigt. Verwenden Sie {\"email\":\"passwort\", …} mit geraden doppelten Anführungszeichen.",
+      "curly_quotes": "DEMO_LOGINS auf Railway enthält typografische Anführungszeichen („ “ ”). Ersetzen Sie sie durch gerade doppelte Anführungszeichen (\").",
+      "not_object": "DEMO_LOGINS auf Railway muss ein einzelnes Objekt {\"email\":\"passwort\", …} sein, keine Liste.",
+      "empty": "DEMO_LOGINS auf Railway enthält keine E-Mail-Adresse mit Passwort.",
+      "unmatched": "Diese E-Mail-Adressen in DEMO_LOGINS gehören zu keinem Konto: {emails}"
+    },
+    "sendReset": "Link zum Zurücksetzen senden",
+    "sendResetLabel": "{name} einen Link zum Zurücksetzen des Passworts senden",
     "result": {
       "role_changed": "Rolle aktualisiert.",
       "status_changed": "Kontostatus aktualisiert.",
-      "assigned": "Zuweisung zur Fachkraft aktualisiert."
+      "assigned": "Zuweisung zur Fachkraft aktualisiert.",
+      "reset_sent": "Link zum Zurücksetzen gesendet. Er funktioniert einmal, 30 Minuten lang."
     }
   },
   "invite": {
@@ -101,11 +125,14 @@
       "email": "E-Mail",
       "role": "Rolle",
       "sent": "Gesendet",
+      "resend": "Erneut senden",
+      "resendLabel": "Einladung an {email} erneut senden",
       "revoke": "Widerrufen",
       "revokeLabel": "Einladung für {email} widerrufen"
     },
     "result": {
       "invited": "Einladung gesendet.",
+      "resent": "Einladung erneut gesendet. Der alte Link funktioniert nicht mehr.",
       "revoked": "Einladung widerrufen."
     }
   },
@@ -144,6 +171,7 @@
       "clinician_note_added": "Notiz einer Fachkraft hinzugefügt",
       "password_reset_requested": "Passwort-Zurücksetzung angefordert",
       "password_reset_completed": "Passwort zurückgesetzt",
+      "password_reset_sent": "Link zum Zurücksetzen des Passworts gesendet",
       "user_demoted_self_registered": "Selbst registrierte Fachkraft herabgestuft",
       "site_text_draft_saved": "Entwurf eines Website-Texts gespeichert",
       "site_text_published": "Website-Text veröffentlicht",
@@ -163,6 +191,9 @@
     "not_a_clinician": "Wählen Sie eine aktive Fachkraft.",
     "invalid_email": "Geben Sie eine gültige E-Mail-Adresse ein.",
     "already_exists": "Für diese E-Mail-Adresse gibt es bereits ein Konto oder eine Einladung.",
-    "invite_failed": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+    "invite_failed": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "suspended": "Dieses Konto ist deaktiviert. Aktivieren Sie es zuerst wieder.",
+    "no_password": "Dieses Konto hat kein Passwort (Anmeldung mit Google), daher gibt es nichts zurückzusetzen.",
+    "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
   }
 }

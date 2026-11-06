@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { authorizeAction } from "../../../src/lib/authz";
+import { adminSendPasswordReset } from "../../../src/lib/password-reset";
 import { isAppRole } from "../../../src/lib/permissions";
 import { assignClinician, changeRole, setStatus } from "../../../src/lib/user-admin";
 import { isUuid } from "../shared";
@@ -48,6 +50,18 @@ export async function setStatusAction(form: FormData): Promise<void> {
   const res = await setStatus(auth.actor, userId, status);
   revalidatePath("/admin", "layout");
   back(form, res.ok ? { result: "status_changed" } : { error: res.error });
+}
+
+/** Emails the user a one-time password reset link. The admin never sees the password. */
+export async function sendResetAction(form: FormData): Promise<void> {
+  const auth = await authorizeAction("users:password_reset");
+  if (!auth.ok) back(form, { error: auth.error });
+
+  const userId = form.get("userId");
+  if (!isUuid(userId)) back(form, { error: "invalid_input" });
+
+  const res = await adminSendPasswordReset(auth.actor, userId, await getLocale());
+  back(form, res.ok ? { result: "reset_sent" } : { error: res.error });
 }
 
 export async function assignClinicianAction(form: FormData): Promise<void> {

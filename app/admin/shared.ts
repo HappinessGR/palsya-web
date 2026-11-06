@@ -28,6 +28,9 @@ export const ADMIN_ERROR_CODES = [
   "invalid_email",
   "already_exists",
   "invite_failed",
+  "suspended",
+  "no_password",
+  "failed",
 ] as const;
 export type AdminErrorCode = (typeof ADMIN_ERROR_CODES)[number];
 
@@ -65,4 +68,7 @@ export const ADMIN_ERROR_STATUS: Record<string, number> = {
   cannot_change_self_status: 409,
   already_exists: 409,
   invite_failed: 502,
+  suspended: 409,
+  no_password: 409,
+  failed: 502,
 };

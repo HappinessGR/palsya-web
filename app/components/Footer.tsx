@@ -1,20 +1,22 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon } from "./Icon";
 import { BrandMark } from "./BrandMark";
 import { locales } from "../../i18n/config";
+import { clinic, clinicAddressLine, dateForTime, dateForWeekday, isOpen } from "../lib/clinic";
 
 const PRODUCT_LINKS = [
   { key: "howItWorks", href: "/how-it-works" },
   { key: "pricing", href: "/pricing" },
   { key: "stories", href: "/stories" },
+  { key: "faq", href: "/faq" },
   { key: "startFree", href: "/sign-up" },
   { key: "signIn", href: "/sign-in" },
 ] as const;
 
 const COMPANY_LINKS = [
   { key: "about", href: "/about" },
-  { key: "team", href: "/team" },
+  { key: "team", href: "/about#clinicians" },
   { key: "contact", href: "/contact" },
   { key: "privacy", href: "/legal/privacy" },
   { key: "terms", href: "/legal/terms" },
@@ -23,6 +25,9 @@ const COMPANY_LINKS = [
 
 export async function Footer() {
   const t = await getTranslations("common");
+  const format = await getFormatter();
+  const time = (hhmm: string) =>
+    format.dateTime(dateForTime(hhmm), { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
   return (
     <footer className="foot">
@@ -37,7 +42,7 @@ export async function Footer() {
               {t("footer.tagline")}
             </p>
             <p className="small muted" style={{ marginTop: 14 }}>
-              {t("footer.location", { year: 2023 })}
+              {t("footer.location")}
             </p>
           </div>
 
@@ -52,6 +57,35 @@ export async function Footer() {
             </ul>
           </div>
 
+
+          <div>
+            <h5>{clinic.name}</h5>
+            <ul>
+              <li>
+                <a href={`tel:${clinic.phone.tel}`}>
+                  <span className="sr-only">{t("footer.clinic.phone")}: </span>
+                  {clinic.phone.display}
+                </a>
+              </li>
+              <li>
+                <a href={clinic.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  {clinicAddressLine}
+                </a>
+              </li>
+            </ul>
+            <p className="small strong foot-hours-title">{t("footer.clinic.hours")}</p>
+            <ul className="small">
+              {clinic.hours.filter(isOpen).map((d) => (
+                <li key={d.day}>
+                  {t("footer.clinic.day", {
+                    day: format.dateTime(dateForWeekday(d.day), { weekday: "long", timeZone: "UTC" }),
+                    opens: time(d.opens),
+                    closes: time(d.closes),
+                  })}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div>
             <h5>{t("footer.company")}</h5>

@@ -59,6 +59,8 @@
       "role": "Rol",
       "status": "Status",
       "created": "Aangemaakt",
+      "signIn": "Inloggen",
+      "password": "Wachtwoord",
       "clinician": "Toegewezen behandelaar",
       "actions": "Acties"
     },
@@ -72,10 +74,32 @@
     "clinicianSelect": "Behandelaar voor {name}",
     "unassigned": "Niet toegewezen",
     "assign": "Toewijzen",
+    "signIn": {
+      "password": "Wachtwoord",
+      "google": "Google",
+      "none": "Geen wachtwoord",
+      "last": "Laatst ingelogd: {date}",
+      "never": "Nooit ingelogd"
+    },
+    "password": {
+      "demo": "Demo-account",
+      "protected": "Beveiligd",
+      "protectedHint": "Versleuteld opgeslagen door de inlogdienst. Niemand kan het zien; gebruik “Resetlink sturen”."
+    },
+    "demoLogins": {
+      "invalid_json": "DEMO_LOGINS op Railway heeft niet de juiste opmaak, dus er worden geen demowachtwoorden getoond. Gebruik {\"email\":\"wachtwoord\", …} met rechte dubbele aanhalingstekens.",
+      "curly_quotes": "DEMO_LOGINS op Railway gebruikt gekrulde aanhalingstekens (“ ”). Vervang ze door rechte dubbele aanhalingstekens (\").",
+      "not_object": "DEMO_LOGINS op Railway moet één object {\"email\":\"wachtwoord\", …} zijn, geen lijst.",
+      "empty": "DEMO_LOGINS op Railway bevat geen e-mailadres met een wachtwoord.",
+      "unmatched": "Deze e-mailadressen in DEMO_LOGINS horen bij geen enkel account: {emails}"
+    },
+    "sendReset": "Resetlink sturen",
+    "sendResetLabel": "Stuur {name} een link om het wachtwoord opnieuw in te stellen",
     "result": {
       "role_changed": "Rol bijgewerkt.",
       "status_changed": "Accountstatus bijgewerkt.",
-      "assigned": "Toewijzing aan behandelaar bijgewerkt."
+      "assigned": "Toewijzing aan behandelaar bijgewerkt.",
+      "reset_sent": "Resetlink verstuurd. De link werkt één keer, 30 minuten lang."
     }
   },
   "invite": {
@@ -101,11 +125,14 @@
       "email": "E-mail",
       "role": "Rol",
       "sent": "Verstuurd",
+      "resend": "Opnieuw versturen",
+      "resendLabel": "Uitnodiging opnieuw versturen naar {email}",
       "revoke": "Intrekken",
       "revokeLabel": "Uitnodiging voor {email} intrekken"
     },
     "result": {
       "invited": "Uitnodiging verstuurd.",
+      "resent": "Uitnodiging opnieuw verstuurd. De oude link werkt niet meer.",
       "revoked": "Uitnodiging ingetrokken."
     }
   },
@@ -144,6 +171,7 @@
       "clinician_note_added": "Notitie van behandelaar toegevoegd",
       "password_reset_requested": "Wachtwoordherstel aangevraagd",
       "password_reset_completed": "Wachtwoordherstel voltooid",
+      "password_reset_sent": "Link voor wachtwoordherstel verstuurd",
       "user_demoted_self_registered": "Zelf geregistreerde behandelaar teruggezet",
       "site_text_draft_saved": "Concept van websitetekst opgeslagen",
       "site_text_published": "Websitetekst gepubliceerd",
@@ -163,6 +191,9 @@
     "not_a_clinician": "Kies een actieve behandelaar.",
     "invalid_email": "Voer een geldig e-mailadres in.",
     "already_exists": "Er bestaat al een account of uitnodiging voor dat e-mailadres.",
-    "invite_failed": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw."
+    "invite_failed": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw.",
+    "suspended": "Dit account is gedeactiveerd. Activeer het eerst opnieuw.",
+    "no_password": "Dit account heeft geen wachtwoord (het logt in met Google), dus er is niets om opnieuw in te stellen.",
+    "failed": "Er ging iets mis. Probeer het opnieuw."
   }
 }

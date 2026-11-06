@@ -164,12 +164,25 @@ export async function inviteUser(
 
   if (await db.query.users.findFirst({ where: { email } })) return { ok: false, error: "already_exists" };
 
+  return createAndSendInvitation(actor, email, role, locale, appUrl);
+}
+
+/** Creates the Clerk invitation, emails the link through our mailer and logs it. */
+async function createAndSendInvitation(
+  actor: Actor,
+  email: string,
+  role: "clinician" | "admin",
+  locale: string,
+  appUrl: string,
+  resentFrom?: string,
+): Promise<AdminResult<{ invitationId: string }>> {
   const client = await clerkClient();
   let invitation;
   try {
     invitation = await client.invitations.createInvitation({
       emailAddress: email,
-      publicMetadata: { role, invitedVia: "invitation", invitedBy: actor.userId },
+      // locale is remembered so a resend goes out in the same language.
+      publicMetadata: { role, invitedVia: "invitation", invitedBy: actor.userId, locale },
       redirectUrl: `${appUrl}/accept-invite`,
       notify: false,
       ignoreExisting: true,
@@ -186,8 +199,48 @@ export async function inviteUser(
     email,
     role,
     locale,
+    ...(resentFrom ? { resentFrom } : {}),
   });
   return { ok: true, value: { invitationId: invitation.id } };
+}
+
+/**
+ * Sends a pending invitation again: issues a fresh invitation (new link) with
+ * the same email and role, emails it, then revokes the old one so only the new
+ * link works. The role is taken from the existing invitation, which only our
+ * server writes; it is re-checked against INVITABLE_ROLES.
+ */
+export async function resendInvitation(
+  actor: Actor,
+  invitationId: string,
+  appUrl: string,
+  defaultLocale: string,
+): Promise<AdminResult<{ invitationId: string }>> {
+  const pending = await listPendingInvitations();
+  const old = pending.find((i) => i.id === invitationId);
+  if (!old) return { ok: false, error: "not_found" };
+  if (!isAppRole(old.role) || !INVITABLE_ROLES.includes(old.role)) return { ok: false, error: "invalid_role" };
+  const email = old.email.trim().toLowerCase();
+  if (await db.query.users.findFirst({ where: { email } })) return { ok: false, error: "already_exists" };
+
+  const res = await createAndSendInvitation(
+    actor,
+    email,
+    old.role as "clinician" | "admin",
+    old.locale ?? defaultLocale,
+    appUrl,
+    invitationId,
+  );
+  if (!res.ok) return res;
+
+  const client = await clerkClient();
+  try {
+    await client.invitations.revokeInvitation(invitationId);
+    await logAction(actor.userId, "invitation_revoked", { type: "invitation" }, { invitationId, email, replacedBy: res.value.invitationId });
+  } catch {
+    // The new invitation already went out; an old link that still works is harmless.
+  }
+  return res;
 }
 
 export async function revokeInvitation(actor: Actor, invitationId: string): Promise<AdminResult> {
@@ -213,6 +266,7 @@ export async function listPendingInvitations() {
       id: i.id,
       email: i.emailAddress,
       role: (i.publicMetadata as { role?: string }).role ?? "clinician",
+      locale: (i.publicMetadata as { locale?: string }).locale,
       createdAt: new Date(i.createdAt),
     }));
 }
@@ -224,6 +278,36 @@ export async function listUsers() {
     with: { patientProfile: true },
     orderBy: { createdAt: "desc" },
   });
+}
+
+export type SignInInfo = { method: "password" | "google" | "none"; lastSignInAt: Date | null };
+
+/**
+ * How each account signs in, from Clerk: password set, Google only, or neither
+ * yet, plus the last sign-in time. Passwords themselves are never available
+ * (Clerk stores only a hash). Returns null if Clerk can't be reached.
+ */
+export async function signInInfo(clerkUserIds: string[]): Promise<Map<string, SignInInfo> | null> {
+  const out = new Map<string, SignInInfo>();
+  if (clerkUserIds.length === 0) return out;
+  try {
+    const client = await clerkClient();
+    for (let i = 0; i < clerkUserIds.length; i += 100) {
+      const ids = clerkUserIds.slice(i, i + 100);
+      const { data } = await client.users.getUserList({ userId: ids, limit: 100 });
+      for (const u of data) {
+        const google = u.externalAccounts.some((a) => a.provider.includes("google"));
+        out.set(u.id, {
+          method: u.passwordEnabled ? "password" : google ? "google" : "none",
+          lastSignInAt: u.lastSignInAt ? new Date(u.lastSignInAt) : null,
+        });
+      }
+    }
+    return out;
+  } catch (e) {
+    console.error("signInInfo failed", e);
+    return null;
+  }
 }
 
 async function ensureProfileFor(userId: string, role: AppRole) {

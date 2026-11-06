@@ -17,16 +17,18 @@
     "guides": "Ratgeber",
     "stories": "Erfahrungen",
     "pricing": "Preise",
+    "faq": "FAQ",
     "about": "Über uns",
     "logIn": "Anmelden",
     "startTrial": "7 Tage kostenlos testen",
     "myDashboard": "Mein Dashboard",
     "logOut": "Abmelden",
-    "signedInAs": "Angemeldet als {name}"
+    "signedInAs": "Angemeldet als {name}",
+    "contact": "Kontakt"
   },
   "footer": {
     "tagline": "Begleitete Rehabilitation bei peripherer Fazialisparese. Entwickelt und betreut von Fachkräften, die diese Arbeit auch persönlich mit Patienten machen.",
-    "location": "Lissabon und Amsterdam · Gegründet {year}",
+    "location": "Amsterdam",
     "product": "Produkt",
     "guides": "Ratgeber",
     "company": "Unternehmen",
@@ -34,10 +36,11 @@
       "howItWorks": "So funktioniert’s",
       "pricing": "Preise",
       "stories": "Genesungsberichte",
+      "faq": "FAQ",
       "startFree": "Kostenlos starten",
       "signIn": "Anmelden",
       "about": "Über uns",
-      "team": "Klinisches Team",
+      "team": "Unsere Ärztinnen und Ärzte",
       "contact": "Kontakt und Hilfe",
       "privacy": "Datenschutzhinweis",
       "terms": "AGB",
@@ -50,6 +53,11 @@
       "eu": "Server in der EU",
       "languages": "{count} Sprachen",
       "stripe": "Zahlung über Stripe"
+    },
+    "clinic": {
+      "phone": "Telefon",
+      "hours": "Öffnungszeiten",
+      "day": "{day}: {opens} – {closes}"
     }
   },
   "medicalDisclaimer": "Palsya ist ein Programm zur Unterstützung der Rehabilitation. Es stellt keine Diagnosen und ersetzt keine ärztliche Behandlung. Lassen Sie sich vor dem Start immer ärztlich untersuchen und wenden Sie sich bei Augenschmerzen, Rötung oder Sehveränderungen noch am selben Tag an eine Ärztin oder einen Arzt.",
@@ -62,5 +70,20 @@
     "retry": "Erneut versuchen",
     "signOut": "Abmelden",
     "loading": "Wird geladen …"
+  },
+  "previewGate": {
+    "meta": {
+      "title": "Vorschau",
+      "description": "Palsya ist noch nicht öffentlich. Geben Sie das Vorschau-Passwort ein, um fortzufahren."
+    },
+    "eyebrow": "Vorschau",
+    "title": "Palsya ist noch nicht öffentlich",
+    "body": "Geben Sie das Vorschau-Passwort ein, das Sie erhalten haben, um fortzufahren.",
+    "password": "Passwort",
+    "submit": "Weiter",
+    "errors": {
+      "wrong": "Das Passwort ist nicht richtig. Bitte versuchen Sie es erneut.",
+      "rateLimited": "Zu viele Versuche. Bitte warten Sie 15 Minuten und versuchen Sie es dann erneut."
+    }
   }
 }

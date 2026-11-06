@@ -6,13 +6,13 @@ import { INVITABLE_ROLES, isAppRole } from "../../../src/lib/permissions";
 import { listPendingInvitations } from "../../../src/lib/user-admin";
 import { Flash } from "../Flash";
 import { param } from "../shared";
-import { inviteAction, revokeAction } from "./actions";
+import { inviteAction, resendAction, revokeAction } from "./actions";
 
 export async function generateMetadata() {
   return pageMetadata("admin.invite.meta");
 }
 
-const RESULT_CODES = ["invited", "revoked"] as const;
+const RESULT_CODES = ["invited", "resent", "revoked"] as const;
 
 export default async function AdminInvitePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requirePagePermission("users:invite");
@@ -120,6 +120,17 @@ export default async function AdminInvitePage({ searchParams }: { searchParams: 
                         {format.dateTime(inv.createdAt, { dateStyle: "medium", timeStyle: "short" })}
                       </td>
                       <td className="tr">
+                        <div className="row" style={{ gap: 8, justifyContent: "flex-end" }}>
+                        <form action={resendAction}>
+                          <input type="hidden" name="invitationId" value={inv.id} />
+                          <button
+                            type="submit"
+                            className="btn btn-sm btn-ghost"
+                            aria-label={t("invite.pending.resendLabel", { email: inv.email })}
+                          >
+                            {t("invite.pending.resend")}
+                          </button>
+                        </form>
                         <form action={revokeAction}>
                           <input type="hidden" name="invitationId" value={inv.id} />
                           <button
@@ -130,6 +141,7 @@ export default async function AdminInvitePage({ searchParams }: { searchParams: 
                             {t("invite.pending.revoke")}
                           </button>
                         </form>
+                        </div>
                       </td>
                     </tr>
                   ))}

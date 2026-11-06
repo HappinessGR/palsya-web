@@ -1,54 +1,26 @@
 {
   "meta": {
-    "title": "Equipo clínico — Palsya",
-    "description": "Los clínicos que redactan los protocolos de Palsya y atienden las consultas, con sus números de colegiación y los idiomas en los que atienden."
+    "title": "{name} | Palsya",
+    "description": "{name}: {bio}"
   },
-  "hero": {
-    "eyebrow": "Equipo clínico",
-    "title": "Quién redacta los protocolos y atiende las consultas",
-    "lead": "Todos los clínicos de esta página tienen una colegiación vigente ante un organismo regulador de la UE o del Reino Unido, y figura su número para que pueda comprobarlo. Las consultas son con las personas de esta página, no con un centro de llamadas."
-  },
-  "registration": "Colegiación",
-  "consultLangs": "Idiomas de consulta",
-  "members": {
-    "reis": {
-      "role": "Directora clínica",
-      "cred": "Médica, especialista en Medicina Física y Rehabilitación",
-      "regulator": "Orden de Médicos de Portugal",
-      "bio": "Quince años en rehabilitación facial, la mayor parte en una consulta hospitalaria de Lisboa. Establece los protocolos clínicos de cada fase y revisa todas las asignaciones de fase del algoritmo marcadas como dudosas."
-    },
-    "vogt": {
-      "role": "Responsable de evidencia clínica",
-      "cred": "Médico, doctor (PhD), Neurología",
-      "regulator": "Autoridad Danesa de Seguridad del Paciente",
-      "bio": "Investiga la regeneración nerviosa y la medición de resultados. Responde de lo que afirmamos, y de cómo redactamos lo que nos negamos a afirmar."
-    },
-    "brandt": {
-      "role": "Fisioterapeuta jefa",
-      "cred": "Máster en Fisioterapia, terapeuta certificada en rehabilitación facial",
-      "regulator": "CIBG BIG register",
-      "bio": "Redactó los protocolos de ejercicios y de vendaje. Atiende consultas y forma a los clínicos que se incorporan al programa."
-    },
-    "okonjo": {
-      "role": "Fisioterapeuta consultora",
-      "cred": "Doctora en Fisioterapia (DPT), Rehabilitación Neurológica",
-      "regulator": "HCPC",
-      "bio": "Especializada en el manejo de la sincinesia y en pacientes que llegan más tarde del plazo habitual."
-    },
-    "moreau": {
-      "role": "Médica consultora",
-      "cred": "Médica, Otorrinolaringología",
-      "regulator": "Conseil National de l'Ordre des Médecins",
-      "bio": "Se ocupa de las lesiones del nervio facial tras una cirugía o un traumatismo, y de las decisiones sobre protección ocular que requieren a un médico."
-    },
-    "weber": {
-      "role": "Responsable de producto",
-      "bio": "Tuvo parálisis de Bell en 2019 y pasó cuatro meses con una hoja de ejercicios fotocopiada sin saber si algo de aquello estaba funcionando. Ahí empezó Palsya."
+  "back": "Sobre nosotros",
+  "languages": "Idiomas",
+  "registration": "Registro BIG",
+  "people": {
+    "margaritaPetrova": {
+      "title": "Fundadora de Palsya",
+      "credentials": "Médica estética (KNMG)",
+      "photoAlt": "Dr Margarita Petrova, fundadora de Palsya",
+      "shortBio": "Médica con 17 años de experiencia en un centro de rehabilitación y experta en el tratamiento de la parálisis de Bell (parálisis facial).",
+      "fullBio": {
+        "p1": "La Dr Margarita Petrova trabajó durante 17 años como médica en un centro de rehabilitación regional, donde se convirtió en experta en el tratamiento de la parálisis de Bell (parálisis facial).",
+        "p2": "Estudió medicina, con especialización en pediatría, en Rostov-on-Don (Rusia).",
+        "p3": "En 2008 se trasladó a los Países Bajos, aprendió neerlandés y superó el procedimiento de evaluación para médicos formados en el extranjero.",
+        "p4": "Más tarde se especializó también en medicina estética y, desde 2010, dirige su propia consulta en el centro de Ámsterdam.",
+        "p5": "Ayudar a las personas a recuperarse de la parálisis facial es el centro de su trabajo, y es la base sobre la que se ha creado Palsya.",
+        "p6": "Es conocida por su destreza y su trato atento y cercano."
+      }
     }
   },
-  "clinician": {
-    "title": "¿Es usted clínico?",
-    "body": "Si trata la parálisis facial y quiere derivar pacientes, recibirá un código de derivación que les da un {pct, number, percent} de descuento y que, con su consentimiento por separado, le permite leer sus informes de progreso.",
-    "link": "Póngase en contacto"
-  }
+  "social": "{name} en {network} (se abre en una pestaña nueva)"
 }

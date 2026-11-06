@@ -20,16 +20,6 @@
     "note": "'assessment reviews' = beoordelingen van intakes; 'phase' = fase."
   },
   {
-    "key": "about.story.p1",
-    "reason": "clinical",
-    "note": "Steroids rendered as corticosteroïden."
-  },
-  {
-    "key": "about.story.p2",
-    "reason": "clinical",
-    "note": "Synkinesis = synkinesie; describes harm of max-effort exercise."
-  },
-  {
     "key": "assessment.questions.diagnosis.options.bells.t",
     "reason": "terminology",
     "note": "Diagnosis wording: Bell's parese, syndroom van Ramsay Hunt, varicella-zostervirus, ziekte van Lyme."
@@ -2230,11 +2220,6 @@
     "note": "AVG; on-device analysis claim."
   },
   {
-    "key": "about.refuse.body",
-    "reason": "tone",
-    "note": "'Streak mechanics' = 'Reeksen die u niet mag onderbreken'."
-  },
-  {
     "key": "auth.clerkErrors.form_password_pwned",
     "reason": "tone",
     "note": "Data breach = datalek."
@@ -2558,105 +2543,5 @@
     "key": "legal.cookies.s3.p",
     "reason": "legal",
     "note": "Legal text; check wording."
-  },
-  {
-    "key": "contact.urgent.body",
-    "reason": "clinical",
-    "note": "Emergency red flags; \"bel het lokale alarmnummer\" (112 not named)."
-  },
-  {
-    "key": "contact.topics.worried.b",
-    "reason": "clinical",
-    "note": "Same-day doctor for eye symptoms."
-  },
-  {
-    "key": "contact.emails.privacy",
-    "reason": "terminology",
-    "note": "DPO = \"functionaris gegevensbescherming\" (AVG term)."
-  },
-  {
-    "key": "contact.sent.body",
-    "reason": "tone",
-    "note": "\"in het {language}\" assumes language name is a noun like \"Nederlands\"; check rendering."
-  },
-  {
-    "key": "team.members.reis.cred",
-    "reason": "clinical",
-    "note": "Specialist in Physical and Rehabilitation Medicine = \"specialist in revalidatiegeneeskunde\" (Dutch title \"revalidatiearts\")."
-  },
-  {
-    "key": "team.members.reis.bio",
-    "reason": "clinical",
-    "note": "\"algoritmische fase-indeling\" for algorithmic phase assignment."
-  },
-  {
-    "key": "team.members.vogt.cred",
-    "reason": "terminology",
-    "note": "MD rendered \"Arts\"."
-  },
-  {
-    "key": "team.members.vogt.bio",
-    "reason": "clinical",
-    "note": "\"klinisch bewijs\" for clinical evidence."
-  },
-  {
-    "key": "team.members.brandt.cred",
-    "reason": "clinical",
-    "note": "Certified Facial Rehabilitation Therapist rendered descriptively; NL has \"facial therapeut\" as a recognised specialisation."
-  },
-  {
-    "key": "team.members.brandt.bio",
-    "reason": "clinical",
-    "note": "Exercise/taping protocols wording."
-  },
-  {
-    "key": "team.members.okonjo.cred",
-    "reason": "terminology",
-    "note": "DPT kept as-is (no Dutch equivalent)."
-  },
-  {
-    "key": "team.members.okonjo.bio",
-    "reason": "clinical",
-    "note": "\"synkinesie\"; late-arriving patients phrased \"later instromen\"."
-  },
-  {
-    "key": "team.members.moreau.cred",
-    "reason": "clinical",
-    "note": "Otolaryngology = \"keel-, neus- en oorheelkunde\" (KNO)."
-  },
-  {
-    "key": "team.members.moreau.bio",
-    "reason": "clinical",
-    "note": "\"aangezichtszenuwletsel\"; eye protection decisions."
-  },
-  {
-    "key": "team.members.reis.regulator",
-    "reason": "terminology",
-    "note": "Portuguese Medical Council = \"Portugese Orde van Artsen (Ordem dos Médicos)\"."
-  },
-  {
-    "key": "team.members.vogt.regulator",
-    "reason": "terminology",
-    "note": "Danish Patient Safety Authority = \"Deense Autoriteit voor Patiëntveiligheid\" (Styrelsen for Patientsikkerhed)."
-  },
-  {
-    "key": "contact.hero.subtitle",
-    "reason": "tone",
-    "note": "Added in the /contact redesign; check it reads naturally."
-  },
-  {
-    "key": "contact.hero.lead2",
-    "reason": "tone",
-    "note": "Added in the /contact redesign; check it reads naturally."
-  },
-  {
-    "key": "contact.cta.title",
-    "reason": "tone",
-    "note": "Added in the /contact redesign; check it reads naturally."
-  },
-  {
-    "key": "contact.location",
-    "reason": "tone",
-    "note": "Added in the /contact redesign; check it reads naturally."
   }
 ]

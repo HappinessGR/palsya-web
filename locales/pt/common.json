@@ -17,16 +17,18 @@
     "guides": "Guias",
     "stories": "Histórias",
     "pricing": "Preços",
+    "faq": "Perguntas frequentes",
     "about": "Sobre nós",
     "logIn": "Entrar",
     "startTrial": "Comece os 7 dias grátis",
     "myDashboard": "O meu painel",
     "logOut": "Terminar sessão",
-    "signedInAs": "Sessão iniciada como {name}"
+    "signedInAs": "Sessão iniciada como {name}",
+    "contact": "Contacto"
   },
   "footer": {
     "tagline": "Reabilitação guiada para a paralisia facial periférica. Criada e supervisionada por clínicos que fazem este trabalho presencialmente.",
-    "location": "Lisboa e Amesterdão · Fundada em {year}",
+    "location": "Amesterdão",
     "product": "Produto",
     "guides": "Guias",
     "company": "Empresa",
@@ -34,10 +36,11 @@
       "howItWorks": "Como funciona",
       "pricing": "Preços",
       "stories": "Histórias de recuperação",
+      "faq": "Perguntas frequentes",
       "startFree": "Comece grátis",
       "signIn": "Entrar",
       "about": "Sobre nós",
-      "team": "Equipa clínica",
+      "team": "Os nossos médicos",
       "contact": "Contacto e apoio",
       "privacy": "Aviso de privacidade",
       "terms": "Termos",
@@ -50,6 +53,11 @@
       "eu": "Servidores na UE",
       "languages": "{count} idiomas",
       "stripe": "Pagamentos via Stripe"
+    },
+    "clinic": {
+      "phone": "Telefone",
+      "hours": "Horário de funcionamento",
+      "day": "{day}: {opens} – {closes}"
     }
   },
   "medicalDisclaimer": "A Palsya é um programa de apoio à reabilitação. Não faz diagnósticos e não substitui os cuidados médicos. Obtenha sempre um diagnóstico de um médico antes de começar e contacte um médico no próprio dia se tiver dor, vermelhidão ou alterações da visão num olho.",
@@ -62,5 +70,20 @@
     "retry": "Tentar novamente",
     "signOut": "Terminar sessão",
     "loading": "A carregar…"
+  },
+  "previewGate": {
+    "meta": {
+      "title": "Pré-visualização",
+      "description": "A Palsya ainda não é pública. Introduza a palavra-passe de pré-visualização para continuar."
+    },
+    "eyebrow": "Pré-visualização",
+    "title": "A Palsya ainda não é pública",
+    "body": "Introduza a palavra-passe de pré-visualização que recebeu para continuar.",
+    "password": "Palavra-passe",
+    "submit": "Continuar",
+    "errors": {
+      "wrong": "A palavra-passe não está correta. Tente novamente.",
+      "rateLimited": "Demasiadas tentativas. Aguarde 15 minutos e tente novamente."
+    }
   }
 }

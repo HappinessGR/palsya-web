@@ -1,29 +1,27 @@
 "use server";
 
 import { headers } from "next/headers";
-import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { sendEmail } from "../../lib/email/mailer";
 import { contactMessageEmail } from "../../lib/email/templates";
 import { clientIp } from "../../src/lib/password-reset";
-import { defaultLocale, isLocale, localeNames, locales } from "../../i18n/config";
-import { CONTACT_TOPICS, MESSAGE_MAX } from "./shared";
+import { defaultLocale, isLocale, localeNames } from "../../i18n/config";
+import { isValidPhone, MESSAGE_MAX, NAME_MAX } from "./shared";
 
-
-export type ContactValues = { firstName: string; lastName: string; email: string; topic: string; lang: string; msg: string };
-export type ContactError = "fill" | "email" | "tooLong" | "rateLimited" | "failed";
+export type ContactValues = { name: string; email: string; phone: string; msg: string; consent: boolean };
+export type ContactError = "fill" | "email" | "phone" | "consent" | "tooLong" | "rateLimited" | "failed";
 export type ContactState =
   | { status: "idle" }
   | { status: "error"; error: ContactError; values: ContactValues }
-  | { status: "sent"; lang: string };
+  | { status: "sent" };
+
+// No line breaks in single-line fields: they are shown in the email header lines.
+const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
 
 const schema = z.object({
-  // No line breaks in names: they are shown in the email to support.
-  firstName: z.string().trim().min(1).max(80).transform((s) => s.replace(/[\r\n]+/g, " ")),
-  lastName: z.string().trim().max(80).transform((s) => s.replace(/[\r\n]+/g, " ")),
+  name: z.string().trim().min(1).max(NAME_MAX).transform(oneLine),
   email: z.string().trim().min(1).max(254),
-  topic: z.enum(CONTACT_TOPICS),
-  lang: z.enum(locales),
+  phone: z.string().trim().transform(oneLine),
   msg: z.string().trim().min(1),
 });
 
@@ -46,50 +44,55 @@ function rateLimited(ip: string): boolean {
   return false;
 }
 
-/** Public (signed-out) action behind the /contact form. Sends the message to the support inbox. */
+/**
+ * Public (signed-out) action behind the /contact form. Emails the message to
+ * the support inbox (SUPPORT_EMAIL), with the visitor's address as Reply-To.
+ * TODO(content): the clinic has no email address yet. Set SUPPORT_EMAIL to the
+ * clinic's inbox once it exists; until then messages go to the Palsya inbox.
+ */
 export async function sendContactAction(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const str = (k: string) => {
     const v = formData.get(k);
     return typeof v === "string" ? v : "";
   };
   const values: ContactValues = {
-    firstName: str("firstName"),
-    lastName: str("lastName"),
+    name: str("name"),
     email: str("email"),
-    topic: str("topic"),
-    lang: isLocale(str("lang")) ? str("lang") : defaultLocale,
+    phone: str("phone"),
     msg: str("msg"),
+    consent: str("consent") === "yes",
   };
+  const lang = isLocale(str("lang")) ? str("lang") : defaultLocale;
   const fail = (error: ContactError): ContactState => ({ status: "error", error, values });
 
   // Honeypot: real visitors never see or fill this field. Pretend it worked.
-  if (str("website")) return { status: "sent", lang: values.lang };
+  if (str("website")) return { status: "sent" };
 
   const parsed = schema.safeParse(values);
   if (!parsed.success) return fail("fill");
   const data = parsed.data;
   if (data.msg.length > MESSAGE_MAX) return fail("tooLong");
   if (!z.string().email().safeParse(data.email).success) return fail("email");
+  if (data.phone && !isValidPhone(data.phone)) return fail("phone");
+  if (!values.consent) return fail("consent");
 
   if (rateLimited(clientIp(await headers()))) return fail("rateLimited");
 
-  // Support reads English: send the topic label in English, the language by name.
-  const tEn = await getTranslations({ locale: defaultLocale, namespace: "contact" });
   try {
     await sendEmail(
       await contactMessageEmail({
-        name: [data.firstName, data.lastName].filter(Boolean).join(" "),
+        name: data.name,
         email: data.email,
-        topic: tEn(`form.topics.${data.topic}`),
-        language: localeNames[data.lang],
+        phone: data.phone || null,
+        language: localeNames[lang as keyof typeof localeNames],
         message: data.msg,
       }),
     );
   } catch {
-    // Never log the visitor's address or message.
+    // Never log the visitor's details or message.
     console.error("[contact] sending the message failed");
     return fail("failed");
   }
 
-  return { status: "sent", lang: data.lang };
+  return { status: "sent" };
 }

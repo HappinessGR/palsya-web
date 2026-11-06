@@ -121,16 +121,16 @@ export async function invitationEmail(
  * A /contact form message, sent to the support inbox (SUPPORT_EMAIL) in
  * English for staff. Replies go straight to the visitor via Reply-To.
  */
-export async function contactMessageEmail(m: { name: string; email: string; topic: string; language: string; message: string }) {
+export async function contactMessageEmail(m: { name: string; email: string; phone: string | null; language: string; message: string }) {
   const t = await translatorFor(defaultLocale);
   const lines = m.message.split(/\r?\n/).filter((l) => l.trim() !== "");
-  const email = render(support(), t("contact.subject", { topic: m.topic }), {
+  const email = render(support(), t("contact.subject", { name: m.name }), {
     locale: defaultLocale,
     preheader: lines[0]?.slice(0, 120) ?? "",
     heading: t("contact.heading"),
     paragraphs: [
       t("contact.from", { name: m.name, email: m.email }),
-      t("contact.topic", { topic: m.topic }),
+      ...(m.phone ? [t("contact.phone", { phone: m.phone })] : []),
       t("contact.replyIn", { language: m.language }),
       ...lines,
     ],

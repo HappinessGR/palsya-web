@@ -59,6 +59,8 @@
       "role": "Rol",
       "status": "Status",
       "created": "Geskep",
+      "signIn": "Aanmelding",
+      "password": "Wagwoord",
       "clinician": "Toegewese klinikus",
       "actions": "Aksies"
     },
@@ -72,10 +74,32 @@
     "clinicianSelect": "Klinikus vir {name}",
     "unassigned": "Nie toegewys nie",
     "assign": "Ken toe",
+    "signIn": {
+      "password": "Wagwoord",
+      "google": "Google",
+      "none": "Geen wagwoord",
+      "last": "Laaste aanmelding: {date}",
+      "never": "Nog nooit aangemeld"
+    },
+    "password": {
+      "demo": "Demorekening",
+      "protected": "Beskerm",
+      "protectedHint": "Deur die aanmelddiens geënkripteer gestoor. Niemand kan dit sien nie; gebruik “Stuur herstelskakel”."
+    },
+    "demoLogins": {
+      "invalid_json": "DEMO_LOGINS op Railway is nie in die regte formaat nie, so geen demowagwoorde word gewys nie. Gebruik {\"email\":\"wagwoord\", …} met reguit dubbele aanhalingstekens.",
+      "curly_quotes": "DEMO_LOGINS op Railway gebruik krul-aanhalingstekens (“ ”). Vervang hulle met reguit dubbele aanhalingstekens (\").",
+      "not_object": "DEMO_LOGINS op Railway moet een enkele {\"email\":\"wagwoord\", …}-objek wees, nie ’n lys nie.",
+      "empty": "DEMO_LOGINS op Railway bevat geen e-posadres met ’n wagwoord nie.",
+      "unmatched": "Hierdie DEMO_LOGINS-e-posadresse pas by geen rekening nie: {emails}"
+    },
+    "sendReset": "Stuur herstelskakel",
+    "sendResetLabel": "Stuur vir {name} ’n skakel om die wagwoord te herstel",
     "result": {
       "role_changed": "Rol bygewerk.",
       "status_changed": "Rekeningstatus bygewerk.",
-      "assigned": "Klinikustoewysing bygewerk."
+      "assigned": "Klinikustoewysing bygewerk.",
+      "reset_sent": "Herstelskakel gestuur. Dit werk een keer, vir 30 minute."
     }
   },
   "invite": {
@@ -101,11 +125,14 @@
       "email": "E-pos",
       "role": "Rol",
       "sent": "Gestuur",
+      "resend": "Stuur weer",
+      "resendLabel": "Stuur die uitnodiging weer na {email}",
       "revoke": "Trek terug",
       "revokeLabel": "Trek uitnodiging vir {email} terug"
     },
     "result": {
       "invited": "Uitnodiging gestuur.",
+      "resent": "Uitnodiging weer gestuur. Die ou skakel werk nie meer nie.",
       "revoked": "Uitnodiging teruggetrek."
     }
   },
@@ -144,6 +171,7 @@
       "clinician_note_added": "Klinikusnota bygevoeg",
       "password_reset_requested": "Wagwoordherstel aangevra",
       "password_reset_completed": "Wagwoordherstel voltooi",
+      "password_reset_sent": "Wagwoordherstelskakel gestuur",
       "user_demoted_self_registered": "Selfgeregistreerde klinikus afgegradeer",
       "site_text_draft_saved": "Konsep van webwerfteks gestoor",
       "site_text_published": "Webwerfteks gepubliseer",
@@ -163,6 +191,9 @@
     "not_a_clinician": "Kies 'n aktiewe klinikus.",
     "invalid_email": "Voer 'n geldige e-posadres in.",
     "already_exists": "'n Rekening of uitnodiging bestaan reeds vir daardie e-posadres.",
-    "invite_failed": "Die uitnodiging kon nie gestuur word nie. Probeer asseblief weer."
+    "invite_failed": "Die uitnodiging kon nie gestuur word nie. Probeer asseblief weer.",
+    "suspended": "Hierdie rekening is gedeaktiveer. Heraktiveer dit eers.",
+    "no_password": "Hierdie rekening het geen wagwoord nie (dit meld aan met Google), so daar is niks om te herstel nie.",
+    "failed": "Iets het verkeerd geloop. Probeer asseblief weer."
   }
 }

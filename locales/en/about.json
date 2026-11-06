@@ -1,42 +1,33 @@
 {
   "meta": {
-    "title": "About Palsya",
-    "description": "Why Palsya exists, what it is and is not, how it is funded, and the things we refuse to build."
+    "title": "About Us | Palsya",
+    "description": "Palsya offers guided recovery for facial paralysis. It was founded by Dr Margarita Petrova, a doctor and expert in treating Bell’s palsy. Read our story and meet our clinicians."
   },
   "hero": {
-    "eyebrow": "About",
-    "title": "We started because a leaflet is not a programme"
+    "eyebrow": "About Palsya",
+    "title": "About Us",
+    "intro": "Guided recovery for facial paralysis, built on years of hands-on clinical work."
   },
   "story": {
-    "p1": "In 2019 our head of product woke up unable to close his left eye. He was diagnosed with Bell's palsy the same day, given steroids, and sent home with a photocopied sheet of nine facial exercises and no follow-up for four months.",
-    "p2": "He did the exercises. Hard, twice a day, at maximum effort, for eleven weeks — which is close to the worst thing he could have done, and nobody told him otherwise until he found a specialist physiotherapist privately in month four. By then the synkinesis was established and it took another six months of coordination work to reduce it.",
-    "p3": "The information that would have changed his recovery existed. It was in physiotherapy training, in specialist clinics, in journals. It was not in his hands, in his language, on the day he needed it."
+    "title": "Our story",
+    "p1": "Palsya was founded by Dr Margarita Petrova, a doctor who has spent much of her career helping people recover from facial paralysis.",
+    "p2": "She worked for 17 years at a regional rehabilitation centre, where she became an expert in treating Bell’s palsy. Since {year} she has run her own practice in central Amsterdam.",
+    "p3": "Palsya brings that experience to people wherever they are: a structured daily programme of taping, exercises and eye care, matched to the stage your recovery is in.",
+    "p4": "Many of her patients say that what helped most was being able to work actively on their recovery instead of simply waiting. <link>Read their stories</link>."
   },
-  "whatWeAre": {
-    "title": "What we are",
-    "body": "A rehabilitation programme for peripheral facial paralysis, delivered in a browser, built and supervised by clinicians who do this work in person. Founded in 2023, based in Lisbon and Amsterdam, currently used by around fourteen thousand people across twenty-two countries."
+  "founder": {
+    "eyebrow": "Meet the founder"
   },
-  "whatWeAreNot": {
-    "title": "What we are not",
-    "body": "We are not a diagnostic service, we are not a replacement for medical care, and we are not a wellness product. We do not treat facial paralysis as a mindset problem. We will not tell you that your recovery depends on your attitude."
+  "clinicians": {
+    "title": "Our clinicians",
+    "lead": "The clinicians behind Palsya.",
+    "readMore": "Read more",
+    "readMoreLabel": "Read more about {name}"
   },
-  "funding": {
-    "title": "How we are funded",
-    "body": "Entirely by subscriptions. No advertising, no data sales, no insurer partnerships that would give someone else an interest in what your face is doing. We have taken a single seed investment round and our investors have no access to patient data."
-  },
-  "refuse": {
-    "title": "The things we refuse to build",
-    "body": "Recovery predictions. Streak mechanics. Patient leaderboards. Push notifications that imply you have let someone down. Countdown timers on pricing. A cancellation flow with more than two clicks in it. These come up in product meetings and the answer has been no every time."
-  },
-  "stats": {
-    "people": { "value": "{n, number}+", "label": "People in recovery", "detail": "Across {count, number} countries" },
-    "founded": { "label": "Founded", "detail": "Lisbon and Amsterdam" },
-    "languages": { "label": "Languages", "detail": "Full app and knowledge base" },
-    "dataSold": { "label": "Rows of data sold", "detail": "Not to anyone, ever" }
-  },
-  "team": {
-    "title": "The people behind it",
-    "lead": "Registration numbers included, because you should be able to check.",
-    "cta": "Meet the clinical team"
+  "cta": {
+    "title": "Start your recovery with Palsya",
+    "body": "Try the programme free for 7 days, or contact us if you have any questions.",
+    "contact": "Contact us",
+    "start": "Start your free 7 days"
   }
 }

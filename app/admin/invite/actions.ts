@@ -6,7 +6,7 @@ import { getLocale } from "next-intl/server";
 import { isLocale } from "../../../i18n/config";
 import { authorizeAction } from "../../../src/lib/authz";
 import { appUrl } from "../../../src/lib/password-reset";
-import { inviteUser, revokeInvitation } from "../../../src/lib/user-admin";
+import { inviteUser, resendInvitation, revokeInvitation } from "../../../src/lib/user-admin";
 import { isInvitationId } from "../shared";
 
 function back(outcome: { result: string } | { error: string }): never {
@@ -30,6 +30,19 @@ export async function inviteAction(form: FormData): Promise<void> {
   );
   revalidatePath("/admin", "layout");
   back(res.ok ? { result: "invited" } : { error: res.error });
+}
+
+/** Sends a pending invitation again with a fresh link; the old link stops working. */
+export async function resendAction(form: FormData): Promise<void> {
+  const auth = await authorizeAction("users:invite");
+  if (!auth.ok) back({ error: auth.error });
+
+  const id = form.get("invitationId");
+  if (!isInvitationId(id)) back({ error: "invalid_input" });
+
+  const res = await resendInvitation(auth.actor, id, appUrl(), await getLocale());
+  revalidatePath("/admin", "layout");
+  back(res.ok ? { result: "resent" } : { error: res.error });
 }
 
 export async function revokeAction(form: FormData): Promise<void> {

@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Häufige Fragen",
+    "description": "Antworten zu Gesichtslähmung, dem Palsya-Programm, dem Gesichtsscanner, Sprechstunden, Preisen und Ihrem Datenschutz."
+  },
+  "hero": {
+    "eyebrow": "Hilfe-Center",
+    "title": "Häufige Fragen",
+    "intro": "Antworten zu Gesichtslähmung, dem Palsya-Programm, Preisen und Ihrem Datenschutz. Nicht gefunden, wonach Sie suchen? <contact>Kontaktieren Sie uns</contact>."
+  },
+  "topics": "Themen",
+  "count": "{n, plural, one {# Frage} other {# Fragen}}",
+  "sections": {
+    "condition": {
+      "title": "Über die Erkrankung",
+      "items": {
+        "whatIsPfp": {
+          "q": "Was ist eine periphere Fazialisparese?",
+          "a1": "Bei einer peripheren Fazialisparese (PFP) funktioniert der Nerv, der die Gesichtsmuskeln steuert, nicht richtig. Sie betrifft immer die gesamte Gesichtshälfte, also den oberen und den unteren Teil.",
+          "a2": "Auf der betroffenen Seite kann es sein, dass Sie:",
+          "list": {
+            "l1": "die Augenbraue nicht heben können",
+            "l2": "das Auge nicht vollständig schließen können",
+            "l3": "nicht lächeln oder die Zähne zeigen können",
+            "l4": "den Geschmackssinn auf der Zunge teilweise oder ganz verlieren",
+            "l5": "ein trockenes Auge und einen trockenen Mund haben, weil weniger Tränen und Speichel gebildet werden",
+            "l6": "sehr geräuschempfindlich sind, vor allem bei hohen Tönen"
+          }
+        },
+        "recoveryTime": {
+          "q": "Wie lange dauert meine Genesung?",
+          "a1": "Die meisten Betroffenen erholen sich innerhalb von 4 bis 12 Wochen, eine vollständige Genesung innerhalb von 3 Monaten ist häufig. Bei stärkerer Nervenschädigung dauert es manchmal länger. Ein früher Behandlungsbeginn hängt mit besseren Ergebnissen zusammen."
+        },
+        "fullRecovery": {
+          "q": "Werde ich mich vollständig erholen?",
+          "a1": "Die meisten Menschen mit PFP gewinnen die Beweglichkeit im Gesicht ganz oder fast ganz zurück. Weniger vollständig ist die Genesung nach einer anfangs schweren Lähmung, einer verzögerten Behandlung oder beim Ramsay-Hunt-Syndrom. Frühzeitig die richtige Unterstützung zu bekommen, macht einen echten Unterschied."
+        },
+        "synkinesis": {
+          "q": "Was ist eine Synkinesie, und habe ich eine?",
+          "a1": "Bei manchen Menschen, deren Genesung verzögert oder unvollständig verläuft, kann sich eine Synkinesie entwickeln. Dabei verbinden sich nachwachsende Nervenfasern mit den falschen Muskeln, was unwillkürliche Bewegungen im Gesicht verursacht.",
+          "a2": "Anzeichen sind zum Beispiel:",
+          "list": {
+            "l1": "Ihr Mundwinkel oder Ihre Wange bewegt sich, wenn Sie das Auge schließen",
+            "l2": "Ihr Auge schließt sich, wenn Sie lächeln",
+            "l3": "Spannungs- oder Steifheitsgefühl in der Wange oder im Gesicht auf der betroffenen Seite",
+            "l4": "das betroffene Auge wirkt kleiner, weil die Muskeln angespannt sind",
+            "l5": "Beschwerden im Gesicht, Kopf- oder Nackenschmerzen"
+          }
+        },
+        "noPhysio": {
+          "q": "Meine Ärztin oder mein Arzt sagt, ich brauche keine Physiotherapie. Sollte ich Palsya trotzdem nutzen?",
+          "a1": "Viele Menschen mit Gesichtslähmung werden nie zur Physiotherapie überwiesen, obwohl Studien zeigen, dass eine strukturierte Rehabilitation die Genesung verbessern kann. Palsya macht diese Unterstützung leicht zugänglich – mit angeleiteten Gesichtsübungen für zu Hause.",
+          "a2": "Nutzen Sie Palsya ergänzend zur ärztlich verordneten Behandlung, einschließlich Medikamenten und Augenpflege."
+        }
+      }
+    },
+    "palsya": {
+      "title": "Über Palsya",
+      "items": {
+        "whoFor": {
+          "q": "Für wen ist Palsya gedacht?",
+          "a1": "Für Erwachsene, die selbst in ihre Behandlung einwilligen können und bei denen eine periphere Fazialisparese beliebiger Ursache in der schlaffen oder paretischen Phase diagnostiziert wurde. Sie sollten Anleitungen selbstständig folgen und einen Webbrowser in einer unserer {count} Sprachen nutzen können."
+        },
+        "notFor": {
+          "q": "Für wen ist Palsya nicht geeignet?",
+          "a1": "Palsya ist nicht geeignet, wenn Sie:",
+          "list": {
+            "l1": "sich in der synkinetischen Phase der Genesung befinden und Palsya bereits genutzt haben",
+            "l2": "eine Gesichtsschwäche haben, die durch einen Schlaganfall oder ein anderes Problem im Gehirn (eine zentrale Läsion) verursacht wird und nicht durch den Gesichtsnerv",
+            "l3": "eine erhebliche kognitive Beeinträchtigung haben, die es schwer macht, angeleiteten Anweisungen selbstständig zu folgen"
+          },
+          "a2": "Wenn Sie sich bei Ihrer Diagnose oder der Eignung des Programms unsicher sind, sprechen Sie vor der Anmeldung mit Ihrer Ärztin oder Ihrem Arzt."
+        },
+        "replaceDoctor": {
+          "q": "Ersetzt Palsya meine Ärztin, meinen Arzt oder meine Physiotherapie?",
+          "a1": "Nein. Palsya ist ein strukturiertes Rehabilitationsprogramm für zu Hause, das Ihre medizinische Behandlung und fachliche Betreuung ergänzt. Nehmen Sie weiterhin alle ärztlichen Termine wahr und halten Sie sich an Ihre Verordnungen."
+        },
+        "whoCreated": {
+          "q": "Wer hat das Palsya-Programm entwickelt?",
+          "a1": "Die Übungs- und Taping-Protokolle wurden von einem klinischen Team mit Erfahrung in der Rehabilitation des Gesichtsnervs entwickelt, geleitet von unserer Gründerin bzw. unserem Gründer. <about>Lernen Sie das Team kennen</about>."
+        },
+        "devices": {
+          "q": "Funktioniert Palsya auf meinem Gerät?",
+          "a1": "Ja, wenn es einen Webbrowser und eine Kamera hat. Palsya ist eine Web-App, die in Chrome, Safari, Firefox und Edge auf Smartphones, Tablets, Laptops und Desktop-Computern läuft. Sie müssen nichts installieren und nichts aus einem App Store herunterladen."
+        },
+        "languages": {
+          "q": "In welchen Sprachen ist Palsya verfügbar?",
+          "a1": "Palsya ist in {count} Sprachen verfügbar: {languages}.",
+          "a2": "Übersetzt ist das gesamte Programm, nicht nur die Menüs: jede Übung, jede Taping-Anleitung, jede Tagesroutine und der Gesichtsscanner. Sie können die Sprache jederzeit über das Sprachmenü wechseln."
+        },
+        "vsVideos": {
+          "q": "Was unterscheidet Palsya von Videos mit Gesichtsübungen im Internet?",
+          "a1": "Palsya ist ein klinisch strukturiertes Programm, das sich an die Phase Ihrer Genesung anpasst – das kann eine Sammlung allgemeiner Videos nicht. Der Gesichtsscanner verfolgt Ihre Fortschritte objektiv, Sprechstunden geben Ihnen direkten Zugang zu einer Fachkraft, und Spezialistinnen und Spezialisten überprüfen die Inhalte, wenn sich die Studienlage weiterentwickelt.",
+          "a2": "Genauso wichtig: Das Programm weiß, was Sie nicht tun sollten. Zu intensives Üben verschlechtert die Ergebnisse, und das phasenbasierte Programm von Palsya verhindert das."
+        }
+      }
+    },
+    "start": {
+      "title": "Erste Schritte",
+      "items": {
+        "whenStart": {
+          "q": "Wann sollte ich mit Palsya beginnen?",
+          "a1": "So bald wie möglich nach den ersten 3 Tagen ab Beginn der Lähmung. Je früher im Genesungszeitraum Sie anfangen, desto besser. Wenn Sie die Diagnose in den letzten Tagen erhalten haben, <signup>melden Sie sich jetzt an</signup>.",
+          "a2": "Wenn Ihre Genesung schon weiter fortgeschritten ist und Sie noch keine strukturierte Rehabilitation begonnen haben, können Sie trotzdem jetzt starten. Innerhalb des unterstützten Zeitraums ist es nicht zu spät – und spät ist besser als nie."
+        },
+        "over90": {
+          "q": "Meine Diagnose liegt mehr als 90 Tage zurück. Kann ich Palsya trotzdem nutzen?",
+          "a1": "Das Kernprogramm umfasst die ersten 90 Tage ab Beginn der Lähmung. Danach befinden Sie sich in einer anderen klinischen Situation, sehr wahrscheinlich in der synkinetischen Phase. Diese erfordert eine individuelle Beurteilung, bevor ein strukturiertes Programm sicher empfohlen werden kann.",
+          "a2": "Sprechen Sie vor der Anmeldung mit Ihrer behandelnden Fachkraft. Wir entwickeln derzeit Empfehlungen für diese Gruppe."
+        },
+        "whatNeed": {
+          "q": "Was brauche ich für den Start?",
+          "list": {
+            "l1": "ein Gerät mit Webbrowser und Kamera",
+            "l2": "eine E-Mail-Adresse für Ihr Konto",
+            "l3": "idealerweise das Datum, an dem Ihre Lähmung begann, für die Ersteinschätzung"
+          },
+          "a1": "Für das Taping-Modul brauchen Sie Mikropore-Tape aus der Apotheke, für den Anfang aber noch nicht. Mit den Übungen und dem Scanner können Sie sofort beginnen."
+        },
+        "assessment": {
+          "q": "Wie lange dauert die Ersteinschätzung?",
+          "a1": "Etwa fünf Minuten. Sie werden gefragt, wann Ihre Lähmung begann, wie ausgeprägt sie ist, welche Symptome Sie aktuell haben und welche Sprache Sie sprechen. Anhand Ihrer Antworten werden Sie der passenden Genesungsphase zugeordnet und Ihre erste Woche mit Einheiten wird zusammengestellt."
+        },
+        "referral": {
+          "q": "Brauche ich eine Überweisung?",
+          "a1": "Nein. Alle, die die Kriterien erfüllen, können sich direkt anmelden. Wenn Ihre Ärztin, Ihr Arzt oder Ihre Physiotherapeutin bzw. Ihr Physiotherapeut Sie empfohlen hat, geben Sie bei der Anmeldung den Empfehlungscode ein und erhalten {discount} Rabatt."
+        }
+      }
+    },
+    "programme": {
+      "title": "Das Programm",
+      "items": {
+        "dailyTime": {
+          "q": "Wie viel Zeit braucht das tägliche Programm?",
+          "a1": "Für die meisten 10 bis 20 Minuten am Tag, je nach Genesungsphase und den Übungen, die Ihnen zugewiesen sind."
+        },
+        "missDay": {
+          "q": "Was passiert, wenn ich einen Tag auslasse?",
+          "a1": "Nichts Schlimmes. Sie müssen weder neu beginnen noch etwas nachholen – machen Sie einfach mit der nächsten Einheit weiter. Regelmäßiges Üben wirkt besser als intensiver, aber unregelmäßiger Einsatz, und Ihr Einheitenprotokoll hilft Ihnen, den Überblick zu behalten, ohne sich wegen eines verpassten Tages schuldig zu fühlen."
+        },
+        "doMore": {
+          "q": "Darf ich mehr Übungen machen, als das Programm empfiehlt?",
+          "a1": "Davon raten wir ab. Das Programm ist auf das richtige Übungspensum für jede Genesungsphase abgestimmt. Zusätzliche Wiederholungen, zusätzliche Einheiten oder Übungen aus einer späteren Phase können mehr schaden als nützen, besonders früh in der Genesung.",
+          "a2": "Wenn Sie das Gefühl haben, mehr tun zu wollen, besprechen Sie das in Ihrer nächsten Sprechstunde mit Ihrer Fachkraft."
+        },
+        "redo": {
+          "q": "Kann ich frühere Einheiten wiederholen?",
+          "a1": "Ja. Alle abgeschlossenen Einheiten und Übungen bleiben im Nachschlagebereich verfügbar. Sie können jederzeit eine Technik nachlesen, eine Vorführung erneut ansehen oder eine Einheit wiederholen."
+        },
+        "tooEasy": {
+          "q": "Was, wenn mir das Programm zu leicht oder zu schwer vorkommt?",
+          "a1": "Buchen Sie eine Sprechstunde, statt es selbst zu ändern. Die Ersteinschätzung legt Ihren Ausgangspunkt fest, aber jeder Mensch ist anders, und eine Fachkraft kann das Programm an das richtige Tempo für Sie anpassen."
+        }
+      }
+    },
+    "scanner": {
+      "title": "Der Gesichtsscanner",
+      "items": {
+        "how": {
+          "q": "Wie funktioniert der Gesichtsscanner?",
+          "a1": "Sie machen ein angeleitetes Foto mit der Frontkamera Ihres Geräts und folgen dabei Hinweisen auf dem Bildschirm, damit jeder Scan gleich aufgenommen wird. Der Scanner erkennt wichtige Punkte in Ihrem Gesicht, etwa Augen- und Mundwinkel, Augenbrauen und Nase, und misst, wie symmetrisch beide Seiten sind.",
+          "a2": "Das Ergebnis ist ein Symmetriewert, der in Ihren Verlauf aufgenommen wird, sodass Sie Scans über die Zeit vergleichen können."
+        },
+        "accurate": {
+          "q": "Ist der Gesichtsscanner medizinisch genau?",
+          "a1": "Er liefert ein objektives Maß für die Gesichtssymmetrie, das mit den Skalen übereinstimmt, die Fachleute in der Forschung zur Fazialisparese verwenden (<research>zur Forschung</research>). Er ist kein Diagnoseinstrument und ersetzt keine klinische Untersuchung.",
+          "a2": "Sein Nutzen liegt darin, Ihre eigene Veränderung über die Zeit zu verfolgen – ob sich Ihre Symmetrie verbessert, gleich bleibt oder verschlechtert – und nicht darin, eine absolute klinische Einstufung zu liefern."
+        },
+        "photosStored": {
+          "q": "Werden meine Scan-Fotos gespeichert?",
+          "a1": "Nur wenn Sie ausdrücklich zustimmen, gesondert und speziell dafür. Gesichtsbilder sind nach der DSGVO biometrische Daten und erhalten den höchsten Schutz. Wo möglich, wird Ihr Gesicht direkt auf Ihrem Gerät ausgewertet, sodass das Foto es nie verlässt.",
+          "a2": "Wenn Sie der Speicherung von Fotos nicht zustimmen, können Sie den Scanner trotzdem nutzen, Ihr Fotoverlauf wird dann aber nicht zwischen den Einheiten gespeichert."
+        },
+        "share": {
+          "q": "Kann ich meine Scan-Ergebnisse mit meiner Fachkraft teilen?",
+          "a1": "Ja. Sie können Ihre Symmetriewerte und Ihren Verlauf vor einer Video-Sprechstunde mit Ihrer Palsya-Fachkraft teilen, damit sie objektive Daten für das Gespräch hat. Ihre Fotos werden nur geteilt, wenn Sie dem ausdrücklich zugestimmt haben."
+        },
+        "required": {
+          "q": "Muss ich den Gesichtsscanner nutzen?",
+          "a1": "Nein. Der Scanner ist freiwillig. Wenn Ihnen die Kamera unangenehm ist, Sie der Verarbeitung nicht zustimmen oder einfach darauf verzichten möchten, können Sie das gesamte Übungs- und Taping-Programm auch ohne ihn durchführen."
+        }
+      }
+    },
+    "consultations": {
+      "title": "Sprechstunden",
+      "items": {
+        "what": {
+          "q": "Wie läuft eine Video-Sprechstunde ab?",
+          "a1": "Ein geplantes 30-minütiges Videogespräch mit einer qualifizierten Physiotherapeutin, einem qualifizierten Physiotherapeuten oder einer anderen Fachkraft mit Erfahrung bei Fazialisparese – direkt in Palsya, sodass Sie keine weitere Software brauchen. Die Fachkraft prüft Ihre Fortschritte, kann sich Ihre Übungs- und Taping-Technik ansehen, beantwortet Ihre Fragen und passt Ihr Programm bei Bedarf an.",
+          "a2": "Anschließend erhalten Sie in der App eine schriftliche Zusammenfassung des Gesprächs."
+        },
+        "howQuick": {
+          "q": "Wie schnell bekomme ich eine Sprechstunde?",
+          "a1": "Sprechstunden buchen Sie in der App, die Verfügbarkeit hängt von Ihrer Fachkraft ab. In den meisten Fällen gibt es innerhalb von 48 bis 72 Stunden einen Termin. Der Tarif mit 6 Sprechstunden bietet bevorzugte Terminvergabe."
+        },
+        "chooseClinician": {
+          "q": "Kann ich meine Fachkraft selbst wählen?",
+          "a1": "Derzeit wird Ihnen eine Fachkraft nach Sprache, Verfügbarkeit und Erfahrung für Ihre Genesungsphase zugeordnet. Mit dem Wachstum von Palsya kommt die Möglichkeit hinzu, selbst zu wählen. Wenn Sie ein bestimmtes klinisches Anliegen haben, etwa eine ausgeprägte Synkinesie, die spezialisierte Betreuung erfordert, können Sie in der App eine andere Zuordnung anfragen."
+        },
+        "more": {
+          "q": "Was, wenn ich mehr Sprechstunden möchte, als mein Tarif enthält?",
+          "a1": "Sie können in der App zusätzliche Sprechstunden für je {consultPrice} kaufen. Im reinen App-Tarif können Sie einzelne Sprechstunden kaufen, ohne Ihren Tarif zu wechseln."
+        },
+        "ownDoctor": {
+          "q": "Kann meine eigene Ärztin, mein Arzt oder meine Physiotherapie meine Fortschritte sehen?",
+          "a1": "Nicht direkt: Das Fachkräfte-Portal ist nur für das klinische Team von Palsya. Sie können jederzeit einen Fortschrittsbericht aus Ihrem Einheitenprotokoll herunterladen und mit Ihren eigenen Behandelnden teilen. Für die Zukunft prüfen wir Anbindungen an europäische elektronische Patientenakten."
+        }
+      }
+    },
+    "pricing": {
+      "title": "Preise und Zahlung",
+      "items": {
+        "trial": {
+          "q": "Gibt es einen kostenlosen Testzeitraum?",
+          "a1": "Ja. Alle drei Tarife beginnen mit 7 Tagen kostenlosem Test mit vollem Zugang zum jeweiligen Tarif. Abgebucht wird erst ab Tag 8. Kündigen können Sie vorher mit einem Klick in Ihren Kontoeinstellungen: kein Anruf, kein Formular, keine Wartefrist. <pricing>Tarife vergleichen</pricing>."
+        },
+        "afterPlan": {
+          "q": "Was passiert, wenn mein 3-Monats-Tarif endet?",
+          "a1": "Sie können monatlich für {monthlyPrice} pro Monat weitermachen, mit vollem Zugang zur Übungs- und Taping-Bibliothek, zum Gesichtsscanner und zur Verfolgung Ihrer Einheiten. Sprechstunden sind in der monatlichen Verlängerung nicht enthalten, können aber separat gekauft werden.",
+          "a2": "Wenn Ihre Genesung langsamer verläuft, besprechen Sie mit Ihrer Fachkraft, ob Sie über 3 Monate hinaus weitermachen sollten."
+        },
+        "upgrade": {
+          "q": "Kann ich nach dem Start in einen höheren Tarif wechseln?",
+          "a1": "Ja. Sie können jederzeit vom reinen App-Tarif in einen Tarif mit Sprechstunden wechseln. Sie zahlen nur die Differenz für die verbleibende Zeit Ihrer 3 Monate."
+        },
+        "refund": {
+          "q": "Bekomme ich eine Erstattung, wenn ich mich schnell erhole?",
+          "a1": "Mit dem 7-tägigen kostenlosen Test können Sie prüfen, ob das Programm zu Ihnen passt, bevor Sie zahlen. Nach der Zahlung erstatten wir nicht wegen einer frühen Genesung: Genesung ist das Ziel des Programms, und wenn Sie sich in Woche 4 erholen, hat das Programm für Sie funktioniert.",
+          "a2": "Ausnahmefälle, etwa ein nach dem Kauf festgestellter medizinischer Grund gegen die Nutzung von Palsya oder ein technisches Problem, das die Nutzung verhindert, bearbeitet unser Support-Team individuell."
+        },
+        "secure": {
+          "q": "Sind meine Zahlungsdaten sicher?",
+          "a1": "Ja. Zahlungen werden über Stripe abgewickelt, einen der meistgenutzten und streng geprüften Zahlungsanbieter Europas, zertifiziert nach PCI DSS Level 1, der höchsten Stufe der Zahlungssicherheit. Palsya speichert Ihre Kartendaten nie, und Zahlungen sind durchgehend verschlüsselt."
+        },
+        "insurance": {
+          "q": "Übernimmt die Krankenversicherung die Kosten für Palsya?",
+          "a1": "In den meisten EU-Ländern wird Palsya noch nicht von der Krankenversicherung erstattet, doch das ändert sich, da immer mehr Länder die Erstattung digitaler Gesundheitsanwendungen einführen. In Deutschland streben wir eine DiGA-Zulassung an. Dann könnten Ärztinnen und Ärzte Palsya verordnen und die gesetzlichen Krankenkassen die Kosten erstatten.",
+          "a2": "Anderswo lohnt es sich, Ihre Rechnung bei Ihrer Versicherung einzureichen: Manche Zusatz- und Privatversicherungen übernehmen digitale Gesundheitsanwendungen. Das ist je nach Versicherung und Tarif unterschiedlich."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Datenschutz und Daten",
+      "items": {
+        "collect": {
+          "q": "Welche personenbezogenen Daten erhebt Palsya?",
+          "a1": "Ihren Namen, Ihre E-Mail-Adresse, das Datum, an dem Ihre Lähmung begann, Ihre Sprache, Ihre Einheitendaten, die Symmetriewerte aus dem Gesichtsscanner und – nur mit gesonderter ausdrücklicher Einwilligung – Ihre Scan-Fotos.",
+          "a2": "Wir verkaufen Ihre Daten nie und nutzen sie nie für Werbung. Alle Details finden Sie in unserer <privacy>Datenschutzerklärung</privacy>."
+        },
+        "gdpr": {
+          "q": "Ist Palsya DSGVO-konform?",
+          "a1": "Ja. Gesundheitsdaten sind nach der DSGVO besondere Kategorien personenbezogener Daten und erhalten den höchsten Schutz: Sie werden bei der Speicherung und Übertragung verschlüsselt, auf Servern in der EU gespeichert und unterliegen strengen Zugriffskontrollen. Sie können Ihre Daten jederzeit in Ihren Kontoeinstellungen einsehen, berichtigen und löschen."
+        },
+        "delete": {
+          "q": "Wie lösche ich mein Konto und meine Daten?",
+          "a1": "In einem Schritt in Ihren Kontoeinstellungen. Alle Ihre personenbezogenen Daten werden innerhalb von 30 Tagen dauerhaft gelöscht. Anonymisierte Daten, die Sie der Forschung zur Verfügung gestellt haben, werden gemäß der damals erteilten Einwilligung aufbewahrt."
+        },
+        "cookies": {
+          "q": "Verwendet Palsya Cookies?",
+          "a1": "Nur notwendige Cookies, die die App zum Funktionieren braucht, und – wenn Sie zustimmen – Analyse-Cookies, mit denen wir Palsya verbessern. Werbe-Cookies verwenden wir nie. Ihre Cookie-Einstellungen können Sie jederzeit über die Fußzeile jeder Seite ändern."
+        }
+      }
+    },
+    "clinicians": {
+      "title": "Für Fachkräfte",
+      "items": {
+        "recommend": {
+          "q": "Kann ich Palsya meinen Patientinnen und Patienten empfehlen?",
+          "a1": "Ja. Fordern Sie über unsere <contact>Kontaktseite</contact> einen Empfehlungscode für Fachkräfte an. Wer sich mit Ihrem Code anmeldet, erhält {discount} Rabatt auf jeden Tarif, und mit deren Einwilligung erhalten Sie eine einfache Übersicht über die Fortschritte der von Ihnen empfohlenen Patientinnen und Patienten."
+        },
+        "guidelines": {
+          "q": "Entspricht das Palsya-Protokoll den aktuellen europäischen Leitlinien?",
+          "a1": "Ja. Die Übungs- und Taping-Protokolle sind so gestaltet, dass sie den Leitlinien der European Academy of Neurology zur Fazialisparese, den niederländischen Physiotherapie-Leitlinien zur Gesichtsrehabilitation und der deutschen S2k-Leitlinie zur peripheren Fazialisparese entsprechen. Eine vollständige Zusammenfassung des klinischen Protokolls und der Evidenz erhalten Sie auf Anfrage über unsere <contact>Kontaktseite</contact>."
+        },
+        "integrate": {
+          "q": "Lässt sich Palsya in das Patientenverwaltungssystem unseres Krankenhauses integrieren?",
+          "a1": "Noch nicht. Wir entwickeln Integrationen für künftige Versionen. Um eine institutionelle Partnerschaft oder Ihren Integrationsbedarf zu besprechen, <contact>kontaktieren Sie das Palsya-Team</contact>."
+        },
+        "diga": {
+          "q": "Strebt Palsya eine DiGA-Zulassung in Deutschland an?",
+          "a1": "Ja. Wir arbeiten aktiv an einer DiGA-Zulassung. Dann könnten Ärztinnen und Ärzte Palsya verordnen und die gesetzlichen Krankenkassen die Kosten erstatten. Fachkräfte und Einkaufsteams von Krankenhäusern, die darüber sprechen oder zu unserem klinischen Evidenzprogramm beitragen möchten, sind herzlich eingeladen, <contact>uns zu kontaktieren</contact>."
+        }
+      }
+    },
+    "help": {
+      "title": "Hilfe erhalten",
+      "items": {
+        "technical": {
+          "q": "Was tue ich bei einem technischen Problem?",
+          "a1": "Nutzen Sie den Support-Chat in der App oder schreiben Sie unserem Support-Team eine E-Mail. Wir antworten an Werktagen innerhalb von 24 Stunden. Sie erreichen uns auch über unsere <contact>Kontaktseite</contact>."
+        },
+        "clinical": {
+          "q": "Was, wenn ich eine klinische Frage habe, die die App nicht beantworten kann?",
+          "a1": "Buchen Sie eine Sprechstunde. In dringenden Fällen, etwa bei Augenschmerzen, einer deutlichen Verschlechterung oder neuen Symptomen, wenden Sie sich an Ihre Ärztin, Ihren Arzt oder den Notdienst, statt auf eine Palsya-Sprechstunde zu warten."
+        },
+        "worse": {
+          "q": "Was tue ich, wenn sich mein Zustand verschlechtert?",
+          "a1": "Wenden Sie sich umgehend an Ihre Ärztin oder Ihren Arzt, wenn sich Ihre Symptome nach den ersten zwei Wochen deutlich verschlechtern statt verbessern oder wenn neue Symptome auftreten, zum Beispiel:",
+          "list": {
+            "l1": "starke Ohrenschmerzen",
+            "l2": "Hörverlust",
+            "l3": "Schwindel",
+            "l4": "Veränderungen beim Sehen"
+          },
+          "a2": "Eine Verschlechterung nach anfänglicher Besserung kann manchmal auf eine andere Ursache hinweisen, die abgeklärt werden muss. Palsya unterstützt die Genesung bei PFP, ist aber kein Diagnose- oder Notfalldienst."
+        },
+        "suggestion": {
+          "q": "Ich habe eine Idee, wie Palsya besser werden kann. Wie kann ich sie teilen?",
+          "a1": "Wir freuen uns darauf. Nutzen Sie die Feedback-Funktion in Ihren Kontoeinstellungen oder unsere <contact>Kontaktseite</contact>. Unser Klinik- und Produktteam liest jeden Vorschlag, und das Feedback von Patientinnen und Patienten prägt direkt, wie sich Palsya weiterentwickelt."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Noch Fragen?",
+    "body": "Unser Team hilft Ihnen gern. Oder testen Sie das Programm 7 Tage kostenlos.",
+    "contact": "Kontaktieren Sie uns"
+  }
+}

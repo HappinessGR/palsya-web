@@ -208,6 +208,7 @@ async function main() {
     ["PATCH", `/api/admin/users/${patientRow.id}/status`, { status: "suspended" }],
     ["POST", "/api/admin/invitations", { email: EMAIL("x"), role: "clinician", locale: "en" }],
     ["PUT", "/api/admin/assignments", { patientProfileId: pp.id, clinicianUserId: clinicianRow.id }],
+    ["POST", `/api/admin/users/${patientRow.id}/password-reset`],
   ];
   for (const [method, url, body] of adminApis) {
     record("admin API", `clinician ${method} ${url.replace(/[0-9a-f-]{36}/g, ":id")}`, "403", String((await call(url, { as: clinician.id, method, body })).status));
@@ -239,6 +240,14 @@ async function main() {
   const invitationId = String((inv.json as { invitationId?: string; value?: { invitationId?: string } } | null)?.invitationId ?? (inv.json as { value?: { invitationId?: string } } | null)?.value?.invitationId ?? "");
   if (invitationId) record("invite", "admin revokes the invitation", "200", String((await call(`/api/admin/invitations/${invitationId}`, { as: admin.id, method: "DELETE" })).status));
 
+  // Admin sends a password reset link (the admin never sees the password).
+  const resetStart = Date.now();
+  const sendReset = await call(`/api/admin/users/${patientRow.id}/password-reset`, { as: admin.id, method: "POST" });
+  record("password reset", "admin sends a reset link to a password account", "200", String(sendReset.status));
+  const resetMail = latestEmail(EMAIL("patient"), resetStart);
+  record("password reset", "reset email has a /reset-password link", "link", resetMail && /reset-password?token=/.test(resetMail.text) ? "link" : resetMail?.subject ?? "no email");
+  record("password reset", "signed-out POST password-reset", "401", String((await call(`/api/admin/users/${patientRow.id}/password-reset`, { method: "POST" })).status));
+
   // Last admin.
   const adminRow = (await dbRole(admin.id))!;
   const otherAdmins = await sql`select count(*)::int n from users where role in ('admin','superuser') and status <> 'suspended' and deleted_at is null and clerk_user_id <> ${admin.id}`;
@@ -254,7 +263,7 @@ async function main() {
   const audit = await sql`select t.code, count(*)::int n from activity_log a join action_types t on t.id = a.action_type_id
                           where a.created_at >= ${auditStart.toISOString()} group by 1 order by 1`;
   const codes = Object.fromEntries(audit.map((r) => [r.code, r.n]));
-  for (const code of ["role_changed", "patient_assigned", "clinician_note_added", "patient_stage_changed", "user_invited", "invitation_revoked"]) {
+  for (const code of ["role_changed", "patient_assigned", "clinician_note_added", "patient_stage_changed", "user_invited", "invitation_revoked", "password_reset_sent"]) {
     record("audit", `activity_log has ${code}`, "≥1", (codes[code] ?? 0) >= 1 ? "≥1" : "0");
   }
 

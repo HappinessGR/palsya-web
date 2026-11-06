@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Veelgestelde vragen",
+    "description": "Antwoorden over aangezichtsverlamming, het Palsya-programma, de gezichtsscanner, consulten, prijzen en uw privacy."
+  },
+  "hero": {
+    "eyebrow": "Helpcentrum",
+    "title": "Veelgestelde vragen",
+    "intro": "Antwoorden over aangezichtsverlamming, het Palsya-programma, prijzen en uw privacy. Vindt u niet wat u zoekt? <contact>Neem contact met ons op</contact>."
+  },
+  "topics": "Onderwerpen",
+  "count": "{n, plural, one {# vraag} other {# vragen}}",
+  "sections": {
+    "condition": {
+      "title": "Over de aandoening",
+      "items": {
+        "whatIsPfp": {
+          "q": "Wat is een perifere aangezichtsverlamming?",
+          "a1": "Bij een perifere aangezichtsverlamming (PFP) werkt de zenuw die de spieren van het gezicht aanstuurt niet goed. Het treft altijd de hele helft van het gezicht, zowel het bovenste als het onderste deel.",
+          "a2": "Aan de aangedane kant kan het zijn dat u:",
+          "list": {
+            "l1": "uw wenkbrauw niet kunt optrekken",
+            "l2": "uw oog niet helemaal kunt sluiten",
+            "l3": "niet kunt glimlachen of uw tanden niet kunt laten zien",
+            "l4": "de smaak op uw tong deels of helemaal kwijt bent",
+            "l5": "een droog oog en een droge mond hebt, omdat er minder traanvocht en speeksel wordt aangemaakt",
+            "l6": "erg gevoelig bent voor geluid, vooral voor hoge tonen"
+          }
+        },
+        "recoveryTime": {
+          "q": "Hoe lang duurt mijn herstel?",
+          "a1": "De meeste patiënten herstellen binnen 4 tot 12 weken, en volledig herstel binnen 3 maanden komt vaak voor. Bij ernstigere zenuwschade duurt het bij sommige patiënten langer. Vroeg beginnen met behandelen hangt samen met betere resultaten."
+        },
+        "fullRecovery": {
+          "q": "Herstel ik volledig?",
+          "a1": "De meeste mensen met PFP krijgen hun gezichtsbewegingen volledig of bijna volledig terug. Het herstel is minder volledig na een ernstige verlamming bij het begin, een uitgestelde behandeling of het syndroom van Ramsay Hunt. Vroeg beginnen met de juiste ondersteuning maakt echt verschil."
+        },
+        "synkinesis": {
+          "q": "Wat is synkinesie, en heb ik het?",
+          "a1": "Synkinesie kan ontstaan bij sommige mensen bij wie het herstel vertraagd of onvolledig is. Het ontstaat wanneer zenuwvezels die teruggroeien zich met de verkeerde spieren verbinden, waardoor onwillekeurige gezichtsbewegingen ontstaan.",
+          "a2": "Kenmerken zijn onder andere:",
+          "list": {
+            "l1": "uw mondhoek of wang beweegt mee als u uw oog sluit",
+            "l2": "uw oog sluit als u glimlacht",
+            "l3": "een strak of stijf gevoel in de wang of het gezicht aan de aangedane kant",
+            "l4": "het aangedane oog lijkt kleiner doordat de spieren gespannen zijn",
+            "l5": "ongemak in het gezicht, hoofdpijn of nekpijn"
+          }
+        },
+        "noPhysio": {
+          "q": "Mijn arts zei dat ik geen fysiotherapie nodig heb. Moet ik Palsya dan toch gebruiken?",
+          "a1": "Veel mensen met een aangezichtsverlamming worden nooit doorverwezen naar fysiotherapie, terwijl onderzoek laat zien dat gestructureerde revalidatie het herstel kan verbeteren. Palsya maakt die ondersteuning makkelijk bereikbaar, met begeleide gezichtsoefeningen die u thuis doet.",
+          "a2": "Gebruik Palsya naast de behandeling die uw arts voorschrijft, waaronder medicijnen en oogzorg."
+        }
+      }
+    },
+    "palsya": {
+      "title": "Over Palsya",
+      "items": {
+        "whoFor": {
+          "q": "Voor wie is Palsya bedoeld?",
+          "a1": "Voor volwassenen die zelf toestemming kunnen geven voor hun behandeling en bij wie een perifere aangezichtsverlamming is vastgesteld, ongeacht de oorzaak, in de flaccide of paretische fase. U moet zelfstandig instructies kunnen volgen en een webbrowser kunnen gebruiken in een van onze {count} talen."
+        },
+        "notFor": {
+          "q": "Voor wie is Palsya niet geschikt?",
+          "a1": "Palsya is niet geschikt als u:",
+          "list": {
+            "l1": "in de synkinetische fase van herstel zit en Palsya al eerder hebt gebruikt",
+            "l2": "zwakte in het gezicht hebt door een beroerte of een ander probleem in de hersenen (een centrale laesie), en niet door de aangezichtszenuw",
+            "l3": "een aanzienlijke cognitieve beperking hebt waardoor het moeilijk is om zelfstandig begeleide instructies te volgen"
+          },
+          "a2": "Twijfelt u over uw diagnose of over de vraag of het programma bij u past? Bespreek het dan met uw arts voordat u zich aanmeldt."
+        },
+        "replaceDoctor": {
+          "q": "Vervangt Palsya mijn arts of fysiotherapeut?",
+          "a1": "Nee. Palsya is een gestructureerd revalidatieprogramma voor thuis dat samengaat met uw medische behandeling en klinische zorg. Ga naar al uw medische afspraken en volg uw voorschriften op."
+        },
+        "whoCreated": {
+          "q": "Wie heeft het Palsya-programma ontwikkeld?",
+          "a1": "De protocollen voor oefeningen en tapen zijn ontwikkeld door een klinisch team met expertise in revalidatie van de aangezichtszenuw, onder leiding van onze oprichter. <about>Maak kennis met het team</about>."
+        },
+        "devices": {
+          "q": "Werkt Palsya op mijn apparaat?",
+          "a1": "Ja, als het een webbrowser en een camera heeft. Palsya is een webapp die werkt in Chrome, Safari, Firefox en Edge op smartphones, tablets, laptops en desktopcomputers. U hoeft niets te installeren of te downloaden uit een appstore."
+        },
+        "languages": {
+          "q": "In welke talen is Palsya beschikbaar?",
+          "a1": "Palsya is beschikbaar in {count} talen: {languages}.",
+          "a2": "Het hele programma is vertaald, niet alleen de menu’s: elke oefening, elke tapehandleiding, elke dagelijkse routine en de gezichtsscanner. U kunt op elk moment van taal wisselen via het taalmenu."
+        },
+        "vsVideos": {
+          "q": "Wat is het verschil tussen Palsya en video’s met gezichtsoefeningen online?",
+          "a1": "Palsya is een klinisch gestructureerd programma dat zich aanpast aan de fase van uw herstel, wat een verzameling algemene video’s niet kan. De gezichtsscanner volgt uw voortgang objectief, consulten geven u direct toegang tot een behandelaar, en specialisten herzien de inhoud naarmate er meer wetenschappelijk bewijs komt.",
+          "a2": "Minstens zo belangrijk: het programma weet wat u niet moet doen. Te hard oefenen maakt de resultaten slechter, en het fasegerichte programma van Palsya voorkomt dat."
+        }
+      }
+    },
+    "start": {
+      "title": "Aan de slag",
+      "items": {
+        "whenStart": {
+          "q": "Wanneer kan ik het best met Palsya beginnen?",
+          "a1": "Zo snel mogelijk na de eerste 3 dagen vanaf het begin van de verlamming. Hoe eerder in de herstelperiode u begint, hoe beter. Is de diagnose in de afgelopen dagen gesteld? <signup>Meld u nu aan</signup>.",
+          "a2": "Bent u al verder in uw herstel en bent u nog niet begonnen met gestructureerde revalidatie, dan kunt u nu nog steeds beginnen. Binnen de ondersteunde periode is het niet te laat, en beter laat dan nooit."
+        },
+        "over90": {
+          "q": "Mijn diagnose is meer dan 90 dagen geleden gesteld. Kan ik Palsya nog gebruiken?",
+          "a1": "Het kernprogramma beslaat de eerste 90 dagen vanaf het begin van de verlamming. Daarna bevindt u zich in een andere klinische situatie, zeer waarschijnlijk de synkinetische fase, waarvoor eerst een individuele beoordeling nodig is voordat een gestructureerd programma veilig kan worden aanbevolen.",
+          "a2": "Overleg met uw behandelaar voordat u zich aanmeldt. We werken aan richtlijnen voor deze groep."
+        },
+        "whatNeed": {
+          "q": "Wat heb ik nodig om te beginnen?",
+          "list": {
+            "l1": "een apparaat met een webbrowser en een camera",
+            "l2": "een e-mailadres voor uw account",
+            "l3": "bij voorkeur de datum waarop uw verlamming begon, voor de beoordeling"
+          },
+          "a1": "Voor de tapemodule hebt u micropore-tape van de apotheek nodig, maar om te beginnen is die niet nodig. U kunt meteen starten met de oefeningen en de scanner."
+        },
+        "assessment": {
+          "q": "Hoe lang duurt de eerste beoordeling?",
+          "a1": "Ongeveer vijf minuten. U beantwoordt vragen over wanneer uw verlamming begon, hoe ernstig die is, uw huidige klachten en uw taal. Op basis van uw antwoorden wordt u in de juiste herstelfase ingedeeld en wordt uw eerste week met sessies samengesteld."
+        },
+        "referral": {
+          "q": "Heb ik een verwijzing van mijn arts nodig?",
+          "a1": "Nee. Iedereen die aan de criteria voldoet, kan zich direct aanmelden. Bent u doorverwezen door uw arts of fysiotherapeut? Vul dan bij het aanmelden diens verwijscode in en ontvang {discount} korting."
+        }
+      }
+    },
+    "programme": {
+      "title": "Het programma",
+      "items": {
+        "dailyTime": {
+          "q": "Hoeveel tijd kost het dagelijkse programma?",
+          "a1": "Voor de meeste mensen 10 tot 20 minuten per dag, afhankelijk van uw herstelfase en de oefeningen die u krijgt."
+        },
+        "missDay": {
+          "q": "Wat gebeurt er als ik een dag oversla?",
+          "a1": "Niets ingrijpends. U hoeft niet opnieuw te beginnen of iets in te halen: ga gewoon verder met de volgende sessie. Regelmatig oefenen werkt beter dan intensieve maar onregelmatige inspanning, en met uw sessielogboek houdt u het overzicht zonder u schuldig te voelen over een gemiste dag."
+        },
+        "doMore": {
+          "q": "Mag ik meer oefeningen doen dan het programma aanraadt?",
+          "a1": "Dat raden we af. Het programma is afgestemd op de juiste hoeveelheid oefening voor elke herstelfase. Extra herhalingen, extra sessies of oefeningen uit een latere fase kunnen meer kwaad dan goed doen, vooral in het begin van het herstel.",
+          "a2": "Wilt u meer doen? Bespreek dat dan met uw behandelaar tijdens uw volgende consult."
+        },
+        "redo": {
+          "q": "Kan ik eerdere sessies opnieuw doen?",
+          "a1": "Ja. Alle voltooide sessies en oefeningen blijven beschikbaar in het naslaggedeelte. U kunt een techniek nalezen, een demonstratie opnieuw bekijken of een sessie herhalen wanneer u maar wilt."
+        },
+        "tooEasy": {
+          "q": "Wat als het programma te makkelijk of te zwaar voelt?",
+          "a1": "Plan een consult in in plaats van het zelf aan te passen. De beoordeling bepaalt uw startpunt, maar iedereen is anders, en een behandelaar kan het programma aanpassen aan het tempo dat bij u past."
+        }
+      }
+    },
+    "scanner": {
+      "title": "De gezichtsscanner",
+      "items": {
+        "how": {
+          "q": "Hoe werkt de gezichtsscanner?",
+          "a1": "U maakt een begeleide foto met de camera aan de voorkant van uw apparaat. Aanwijzingen op het scherm zorgen ervoor dat elke scan op dezelfde manier wordt gemaakt. De scanner zoekt belangrijke punten in uw gezicht, zoals uw ooghoeken en mondhoeken, uw wenkbrauwen en uw neus, en meet hoe symmetrisch de twee helften zijn.",
+          "a2": "Het resultaat is een symmetriescore die aan uw tijdlijn wordt toegevoegd, zodat u scans door de tijd heen kunt vergelijken."
+        },
+        "accurate": {
+          "q": "Is de gezichtsscanner medisch nauwkeurig?",
+          "a1": "De scanner geeft een objectieve maat voor de symmetrie van het gezicht die aansluit bij de schalen die behandelaars gebruiken in onderzoek naar aangezichtsverlamming (<research>lees het onderzoek</research>). Het is geen diagnostisch hulpmiddel en vervangt geen klinische beoordeling.",
+          "a2": "De waarde zit in het volgen van uw eigen verandering door de tijd heen: laat uw symmetrie verbetering, stabiliteit of achteruitgang zien? Het geeft geen absolute klinische score."
+        },
+        "photosStored": {
+          "q": "Worden mijn scanfoto’s bewaard?",
+          "a1": "Alleen als u daar uitdrukkelijk toestemming voor geeft, apart en specifiek hiervoor. Gezichtsfoto’s zijn biometrische gegevens onder de AVG en krijgen het hoogste beschermingsniveau. Waar mogelijk wordt uw gezicht op uw eigen apparaat geanalyseerd, zodat de foto het apparaat nooit verlaat.",
+          "a2": "Geeft u geen toestemming om foto’s te bewaren, dan kunt u de scanner toch gebruiken, maar wordt uw fototijdlijn niet tussen sessies bewaard."
+        },
+        "share": {
+          "q": "Kan ik mijn scanresultaten delen met mijn behandelaar?",
+          "a1": "Ja. U kunt uw symmetriescores en tijdlijn vóór een videoconsult delen met uw Palsya-behandelaar, zodat die objectieve gegevens heeft voor het gesprek. Uw foto’s worden alleen gedeeld als u daar specifiek toestemming voor hebt gegeven."
+        },
+        "required": {
+          "q": "Moet ik de gezichtsscanner gebruiken?",
+          "a1": "Nee. De scanner is optioneel. Voelt u zich niet prettig bij het gebruik van de camera, geeft u geen toestemming voor de verwerking, of hebt u er gewoon geen behoefte aan, dan kunt u het volledige programma met oefeningen en tapen zonder de scanner volgen."
+        }
+      }
+    },
+    "consultations": {
+      "title": "Consulten",
+      "items": {
+        "what": {
+          "q": "Wat gebeurt er tijdens een videoconsult?",
+          "a1": "Een gepland videogesprek van 30 minuten met een gekwalificeerde fysiotherapeut of behandelaar met expertise in aangezichtsverlamming, binnen Palsya zelf, dus u hebt geen andere software nodig. Uw behandelaar bekijkt uw voortgang, kan meekijken naar uw oefen- en tapetechniek, beantwoordt uw vragen en past zo nodig uw programma aan.",
+          "a2": "Na afloop ontvangt u in de app een schriftelijke samenvatting van het gesprek."
+        },
+        "howQuick": {
+          "q": "Hoe snel kan ik een consult krijgen?",
+          "a1": "U boekt consulten in de app, en de beschikbaarheid hangt af van uw behandelaar. Meestal is er binnen 48 tot 72 uur een afspraak mogelijk. Het abonnement met 6 consulten heeft voorrang bij het inplannen."
+        },
+        "chooseClinician": {
+          "q": "Kan ik zelf mijn behandelaar kiezen?",
+          "a1": "Voorlopig wordt een behandelaar aan u gekoppeld op basis van taal, beschikbaarheid en expertise voor uw herstelfase. Naarmate Palsya groeit, voegen we de mogelijkheid toe om zelf te kiezen. Hebt u een specifieke klinische zorg, zoals aanzienlijke synkinesie waarvoor een specialist nodig is, dan kunt u in de app vragen om een andere behandelaar."
+        },
+        "more": {
+          "q": "Wat als ik meer consulten wil dan mijn abonnement bevat?",
+          "a1": "U kunt in de app extra consulten kopen voor {consultPrice} per stuk. Met het abonnement Alleen de app kunt u losse consulten kopen zonder uw abonnement te upgraden."
+        },
+        "ownDoctor": {
+          "q": "Kan mijn eigen arts of fysiotherapeut mijn voortgang zien?",
+          "a1": "Niet rechtstreeks: het behandelaarsportaal is alleen voor het eigen klinische team van Palsya. U kunt op elk moment een voortgangsrapport downloaden uit uw sessielogboek en dat delen met uw eigen zorgverleners. We onderzoeken koppelingen met Europese elektronische patiëntendossiers voor de toekomst."
+        }
+      }
+    },
+    "pricing": {
+      "title": "Prijzen en betaling",
+      "items": {
+        "trial": {
+          "q": "Is er een gratis proefperiode?",
+          "a1": "Ja. Alle drie de abonnementen beginnen met een gratis proefperiode van 7 dagen met volledige toegang tot dat abonnement. Er wordt niets afgeschreven tot dag 8. Opzeggen vóór die tijd doet u met één klik in uw accountinstellingen: geen telefoontje, geen formulier, geen wachttijd. <pricing>Vergelijk de abonnementen</pricing>."
+        },
+        "afterPlan": {
+          "q": "Wat gebeurt er als mijn abonnement van 3 maanden afloopt?",
+          "a1": "U kunt per maand doorgaan voor {monthlyPrice} per maand, met volledige toegang tot de bibliotheek met oefeningen en tapen, de gezichtsscanner en het bijhouden van sessies. Consulten zitten niet bij de maandelijkse verlenging inbegrepen, maar u kunt ze los kopen.",
+          "a2": "Verloopt uw herstel langzamer, bespreek dan met uw behandelaar of u na 3 maanden doorgaat."
+        },
+        "upgrade": {
+          "q": "Kan ik mijn abonnement upgraden nadat ik ben begonnen?",
+          "a1": "Ja. U kunt op elk moment overstappen van Alleen de app naar een abonnement met consulten. U betaalt alleen het verschil voor de resterende tijd van uw 3 maanden."
+        },
+        "refund": {
+          "q": "Krijg ik geld terug als ik snel herstel?",
+          "a1": "Met de gratis proefperiode van 7 dagen kunt u zien of het programma bij u past voordat u betaalt. Na betaling geven we geen geld terug bij vroeg herstel: herstel is het doel van het programma, en als u in week 4 hersteld bent, heeft het programma voor u gewerkt.",
+          "a2": "Uitzonderlijke gevallen, zoals een medische reden om Palsya niet te gebruiken die na aankoop aan het licht komt, of een technisch probleem waardoor u het niet kunt gebruiken, worden individueel behandeld door ons ondersteuningsteam."
+        },
+        "secure": {
+          "q": "Zijn mijn betaalgegevens veilig?",
+          "a1": "Ja. Betalingen worden verwerkt door Stripe, een van de meest gebruikte en streng gecontroleerde betaalproviders in Europa, gecertificeerd volgens PCI DSS Level 1, het hoogste niveau van betalingsbeveiliging. Palsya slaat uw kaartgegevens nooit op, en betalingen zijn end-to-end versleuteld."
+        },
+        "insurance": {
+          "q": "Wordt Palsya vergoed door de zorgverzekering?",
+          "a1": "In de meeste EU-landen wordt Palsya nog niet vergoed door de zorgverzekering, maar dat verandert nu landen vergoeding van digitale zorg invoeren. In Duitsland werken we aan DiGA-certificering, waarmee artsen Palsya kunnen voorschrijven en wettelijke zorgverzekeraars het kunnen vergoeden.",
+          "a2": "Elders is het de moeite waard om uw betaalbewijs naar uw verzekeraar te sturen: sommige aanvullende en particuliere verzekeringen vergoeden digitale zorgtoepassingen. Dit verschilt per verzekeraar en polis."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy en gegevens",
+      "items": {
+        "collect": {
+          "q": "Welke persoonsgegevens verzamelt Palsya?",
+          "a1": "Uw naam, e-mailadres, de datum waarop uw verlamming begon, uw taal, uw sessiegegevens, uw symmetriescores van de gezichtsscanner en, alleen met aparte uitdrukkelijke toestemming, uw scanfoto’s.",
+          "a2": "We verkopen uw gegevens nooit en gebruiken ze nooit voor advertenties. Lees alle details in ons <privacy>privacybeleid</privacy>."
+        },
+        "gdpr": {
+          "q": "Voldoet Palsya aan de AVG?",
+          "a1": "Ja. Gezondheidsgegevens zijn bijzondere persoonsgegevens onder de AVG en krijgen het hoogste beschermingsniveau: ze worden versleuteld opgeslagen en verzonden, staan op servers in de EU en vallen onder strikte toegangscontroles. U kunt uw gegevens op elk moment inzien, corrigeren en verwijderen in uw accountinstellingen."
+        },
+        "delete": {
+          "q": "Hoe verwijder ik mijn account en gegevens?",
+          "a1": "In één stap in uw accountinstellingen. Al uw persoonsgegevens worden binnen 30 dagen definitief verwijderd. Geanonimiseerde gegevens die u voor onderzoek ter beschikking hebt gesteld, worden bewaard volgens de toestemming die u destijds hebt gegeven."
+        },
+        "cookies": {
+          "q": "Gebruikt Palsya cookies?",
+          "a1": "Alleen noodzakelijke cookies die de app nodig heeft om te werken en, als u daarmee instemt, analytische cookies die ons helpen Palsya te verbeteren. We gebruiken nooit advertentiecookies. U kunt uw cookievoorkeuren op elk moment wijzigen via de voettekst van elke pagina."
+        }
+      }
+    },
+    "clinicians": {
+      "title": "Voor behandelaars",
+      "items": {
+        "recommend": {
+          "q": "Kan ik Palsya aanbevelen aan mijn patiënten?",
+          "a1": "Ja. Vraag een verwijscode voor behandelaars aan via onze <contact>contactpagina</contact>. Patiënten die zich met uw code aanmelden, krijgen {discount} korting op elk abonnement, en met hun toestemming krijgt u een eenvoudig overzicht van de voortgang van de patiënten die u hebt doorverwezen."
+        },
+        "guidelines": {
+          "q": "Sluit het Palsya-protocol aan bij de huidige Europese richtlijnen?",
+          "a1": "Ja. De protocollen voor oefeningen en tapen zijn ontworpen in overeenstemming met de richtlijnen van de European Academy of Neurology over aangezichtsverlamming, de Nederlandse fysiotherapeutische richtlijnen voor revalidatie van het gezicht en de Duitse S2k-richtlijn over perifere aangezichtsverlamming. Een volledige samenvatting van het klinische protocol en het wetenschappelijk bewijs is op aanvraag beschikbaar via onze <contact>contactpagina</contact>."
+        },
+        "integrate": {
+          "q": "Kan Palsya koppelen met het patiëntenbeheersysteem van ons ziekenhuis?",
+          "a1": "Nog niet. We bouwen aan koppelingen voor toekomstige versies. Wilt u een institutioneel partnerschap of uw wensen voor koppelingen bespreken? <contact>Neem contact op met het Palsya-team</contact>."
+        },
+        "diga": {
+          "q": "Streeft Palsya naar DiGA-certificering in Duitsland?",
+          "a1": "Ja. We werken actief aan DiGA-certificering, waarmee artsen Palsya kunnen voorschrijven en wettelijke zorgverzekeraars het kunnen vergoeden. Behandelaars en inkoopteams van ziekenhuizen die dit willen bespreken of willen bijdragen aan ons klinisch onderzoeksprogramma, kunnen gerust <contact>contact met ons opnemen</contact>."
+        }
+      }
+    },
+    "help": {
+      "title": "Hulp krijgen",
+      "items": {
+        "technical": {
+          "q": "Wat doe ik bij een technisch probleem?",
+          "a1": "Gebruik de supportchat in de app of stuur ons ondersteuningsteam een e-mail. We reageren op werkdagen binnen 24 uur. U kunt ons ook bereiken via onze <contact>contactpagina</contact>."
+        },
+        "clinical": {
+          "q": "Wat als ik een klinische vraag heb die de app niet kan beantwoorden?",
+          "a1": "Plan een consult in. Is het dringend, zoals bij oogpijn, een duidelijke verslechtering of nieuwe klachten, neem dan contact op met uw eigen arts of de spoedeisende hulp in plaats van te wachten op een Palsya-consult."
+        },
+        "worse": {
+          "q": "Wat doe ik als mijn aandoening verslechtert?",
+          "a1": "Neem direct contact op met uw arts als uw klachten na de eerste twee weken duidelijk erger worden in plaats van beter, of als u nieuwe klachten krijgt, zoals:",
+          "list": {
+            "l1": "hevige oorpijn",
+            "l2": "gehoorverlies",
+            "l3": "duizeligheid",
+            "l4": "veranderingen in uw zicht"
+          },
+          "a2": "Verslechtering na een eerste verbetering kan soms wijzen op een andere oorzaak die onderzocht moet worden. Palsya ondersteunt het herstel van PFP, maar is geen diagnostische dienst of spoeddienst."
+        },
+        "suggestion": {
+          "q": "Ik heb een idee om Palsya te verbeteren. Hoe deel ik dat?",
+          "a1": "Dat horen we graag. Gebruik de feedbackoptie in uw accountinstellingen of onze <contact>contactpagina</contact>. Ons klinische en productteam leest elke suggestie, en feedback van patiënten bepaalt rechtstreeks hoe Palsya zich ontwikkelt."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Hebt u nog een vraag?",
+    "body": "Ons team helpt u graag. Of probeer het programma 7 dagen gratis.",
+    "contact": "Neem contact op"
+  }
+}

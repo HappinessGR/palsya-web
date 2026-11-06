@@ -17,16 +17,18 @@
     "guides": "Guides",
     "stories": "Stories",
     "pricing": "Pricing",
+    "faq": "FAQ",
     "about": "About",
     "logIn": "Log in",
     "startTrial": "Start your free 7 days",
     "myDashboard": "My dashboard",
     "logOut": "Log out",
-    "signedInAs": "Signed in as {name}"
+    "signedInAs": "Signed in as {name}",
+    "contact": "Contact"
   },
   "footer": {
     "tagline": "Guided rehabilitation for peripheral facial paralysis. Built and supervised by clinicians who do this work in person.",
-    "location": "Lisbon and Amsterdam · Founded {year}",
+    "location": "Amsterdam",
     "product": "Product",
     "guides": "Guides",
     "company": "Company",
@@ -34,10 +36,11 @@
       "howItWorks": "How it works",
       "pricing": "Pricing",
       "stories": "Recovery stories",
+      "faq": "FAQ",
       "startFree": "Start free",
       "signIn": "Sign in",
       "about": "About",
-      "team": "Clinical team",
+      "team": "Our clinicians",
       "contact": "Contact and support",
       "privacy": "Privacy notice",
       "terms": "Terms",
@@ -50,6 +53,11 @@
       "eu": "EU servers",
       "languages": "{count} languages",
       "stripe": "Payments via Stripe"
+    },
+    "clinic": {
+      "phone": "Phone",
+      "hours": "Opening hours",
+      "day": "{day}: {opens} – {closes}"
     }
   },
   "medicalDisclaimer": "Palsya is a rehabilitation support programme. It does not diagnose, and it does not replace medical care. Always get a diagnosis from a doctor before starting, and contact a doctor about eye pain, redness, or changes in vision the same day.",
@@ -62,5 +70,20 @@
     "retry": "Try again",
     "signOut": "Sign out",
     "loading": "Loading…"
+  },
+  "previewGate": {
+    "meta": {
+      "title": "Preview",
+      "description": "Palsya isn't public yet. Enter the preview password to continue."
+    },
+    "eyebrow": "Preview",
+    "title": "Palsya isn't public yet",
+    "body": "Enter the preview password you were given to continue.",
+    "password": "Password",
+    "submit": "Continue",
+    "errors": {
+      "wrong": "That password isn't right. Please try again.",
+      "rateLimited": "Too many attempts. Please wait 15 minutes and try again."
+    }
   }
 }

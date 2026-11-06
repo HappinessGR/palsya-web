@@ -59,6 +59,8 @@
       "role": "Função",
       "status": "Estado",
       "created": "Criada em",
+      "signIn": "Início de sessão",
+      "password": "Palavra-passe",
       "clinician": "Clínico atribuído",
       "actions": "Ações"
     },
@@ -72,10 +74,32 @@
     "clinicianSelect": "Clínico de {name}",
     "unassigned": "Sem clínico",
     "assign": "Atribuir",
+    "signIn": {
+      "password": "Palavra-passe",
+      "google": "Google",
+      "none": "Sem palavra-passe",
+      "last": "Último início de sessão: {date}",
+      "never": "Nunca iniciou sessão"
+    },
+    "password": {
+      "demo": "Conta de demonstração",
+      "protected": "Protegida",
+      "protectedHint": "Guardada encriptada pelo serviço de início de sessão. Ninguém a pode ver; use “Enviar link de redefinição”."
+    },
+    "demoLogins": {
+      "invalid_json": "O DEMO_LOGINS no Railway não está no formato correto, por isso não são mostradas palavras-passe de demonstração. Use {\"email\":\"palavra-passe\", …} com aspas duplas retas.",
+      "curly_quotes": "O DEMO_LOGINS no Railway usa aspas curvas (“ ”). Substitua-as por aspas duplas retas (\").",
+      "not_object": "O DEMO_LOGINS no Railway tem de ser um único objeto {\"email\":\"palavra-passe\", …}, não uma lista.",
+      "empty": "O DEMO_LOGINS no Railway não contém nenhum email com palavra-passe.",
+      "unmatched": "Estes emails do DEMO_LOGINS não correspondem a nenhuma conta: {emails}"
+    },
+    "sendReset": "Enviar link de redefinição",
+    "sendResetLabel": "Enviar um link de redefinição da palavra-passe a {name}",
     "result": {
       "role_changed": "Função atualizada.",
       "status_changed": "Estado da conta atualizado.",
-      "assigned": "Atribuição de clínico atualizada."
+      "assigned": "Atribuição de clínico atualizada.",
+      "reset_sent": "Link de redefinição enviado. Funciona uma vez, durante 30 minutos."
     }
   },
   "invite": {
@@ -101,11 +125,14 @@
       "email": "Email",
       "role": "Função",
       "sent": "Enviado",
+      "resend": "Reenviar",
+      "resendLabel": "Reenviar convite para {email}",
       "revoke": "Revogar",
       "revokeLabel": "Revogar o convite para {email}"
     },
     "result": {
       "invited": "Convite enviado.",
+      "resent": "Convite reenviado. O link anterior deixou de funcionar.",
       "revoked": "Convite revogado."
     }
   },
@@ -144,6 +171,7 @@
       "clinician_note_added": "Nota do clínico adicionada",
       "password_reset_requested": "Reposição de palavra-passe pedida",
       "password_reset_completed": "Reposição de palavra-passe concluída",
+      "password_reset_sent": "Link de redefinição da palavra-passe enviado",
       "user_demoted_self_registered": "Clínico autorregistado despromovido",
       "site_text_draft_saved": "Rascunho de texto do site guardado",
       "site_text_published": "Texto do site publicado",
@@ -163,6 +191,9 @@
     "not_a_clinician": "Escolha um clínico ativo.",
     "invalid_email": "Introduza um endereço de email válido.",
     "already_exists": "Já existe uma conta ou um convite para esse email.",
-    "invite_failed": "Não foi possível enviar o convite. Tente novamente."
+    "invite_failed": "Não foi possível enviar o convite. Tente novamente.",
+    "suspended": "Esta conta está desativada. Reative-a primeiro.",
+    "no_password": "Esta conta não tem palavra-passe (inicia sessão com o Google), por isso não há nada para redefinir.",
+    "failed": "Ocorreu um erro. Tente novamente."
   }
 }

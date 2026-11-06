@@ -4,7 +4,7 @@
  * numbers, dates and the order of list items. All user-facing text is in
  * locales/<locale>/{guides,pricing,stories,common}.json, keyed by these ids:
  *
- *   guides.articles.<slug>.{title,blurb}      guides.faq.<group>.items.<q>.{q,a}
+ *   guides.articles.<slug>.{title,blurb}      (FAQ text: faq.json, see app/lib/faq.ts)
  *   pricing.plans.<id>.{name,forWho,features.<feature>}
  *   stories.items.<id>.p<n>   stories.testimonials.<id>.*   common.medicalDisclaimer
  */
@@ -31,15 +31,6 @@ export const articles: Article[] = [
   { slug: "daily-routine", read: 7, updated: "2026-06-30", author: "Ilse Brandt, PT", reviewer: "Dr. Hana Reis" },
   { slug: "research-evidence", read: 9, updated: "2026-08-05", author: "Dr. Anders Vogt", reviewer: "Dr. Hana Reis" },
   { slug: "faq", read: 6, updated: "2026-08-12", author: null, reviewer: "Dr. Hana Reis", faq: true },
-];
-
-/** FAQ group ids → question ids, in display order (text in guides.faq). */
-export const faqGroups: { id: string; questions: string[] }[] = [
-  { id: "gettingStarted", questions: ["rightForMe", "diagnosis", "install", "technology"] },
-  { id: "programme", questions: ["timePerDay", "missDays", "physio", "recovery"] },
-  { id: "scans", questions: ["howScan", "photos", "scoreMeaning", "scoreDown"] },
-  { id: "cost", questions: ["pricing", "whyThreeMonths", "cancel", "clinicians"] },
-  { id: "privacy", questions: ["dataStored", "sellData", "exportDelete"] },
 ];
 
 export type Plan = {
@@ -112,25 +103,6 @@ export const testimonials: Testimonial[] = [
   { id: "rosa", who: "Rosa C.", stars: 4 },
   { id: "youssef", who: "Youssef B.", stars: 5 },
   { id: "lena", who: "Lena S.", stars: 5 },
-];
-
-/**
- * Clinical team (/team). Role, credentials, regulator and bio are translated
- * in locales/<locale>/team.json under members.<id>; `langs` are ISO 639-1
- * codes, shown with Intl.DisplayNames in the reader's language.
- * TODO(content): these people and registration numbers come from the
- * prototype. Replace them with the real team before relying on this page —
- * the page tells visitors the numbers can be verified.
- */
-export type TeamMember = { id: string; name: string; regNo?: string; langs: string[] };
-
-export const team: TeamMember[] = [
-  { id: "reis", name: "Dr. Hana Reis", regNo: "48211", langs: ["pt", "en", "es"] },
-  { id: "vogt", name: "Dr. Anders Vogt", regNo: "0092841", langs: ["da", "en", "de"] },
-  { id: "brandt", name: "Ilse Brandt", regNo: "39104822891", langs: ["nl", "en", "de", "fr"] },
-  { id: "okonjo", name: "Dr. Amara Okonjo", regNo: "PH108422", langs: ["en", "fr"] },
-  { id: "moreau", name: "Dr. Léa Moreau", regNo: "751029384", langs: ["fr", "en", "it"] },
-  { id: "weber", name: "Jonas Weber", langs: ["de", "en"] },
 ];
 
 /** Public contact addresses shown on /contact and in the privacy notice. */

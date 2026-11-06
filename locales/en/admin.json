@@ -59,6 +59,8 @@
       "role": "Role",
       "status": "Status",
       "created": "Created",
+      "signIn": "Sign-in",
+      "password": "Password",
       "clinician": "Assigned clinician",
       "actions": "Actions"
     },
@@ -72,10 +74,32 @@
     "clinicianSelect": "Clinician for {name}",
     "unassigned": "Unassigned",
     "assign": "Assign",
+    "signIn": {
+      "password": "Password",
+      "google": "Google",
+      "none": "No password",
+      "last": "Last sign-in: {date}",
+      "never": "Never signed in"
+    },
+    "password": {
+      "demo": "Demo account",
+      "protected": "Protected",
+      "protectedHint": "Stored encrypted by the login service. No one can view it; use “Send reset link” instead."
+    },
+    "demoLogins": {
+      "invalid_json": "DEMO_LOGINS on Railway isn't in the right format, so no demo passwords are shown. Use {\"email\":\"password\", …} with straight double quotes.",
+      "curly_quotes": "DEMO_LOGINS on Railway uses curly quotes (“ ”). Replace them with straight double quotes (\").",
+      "not_object": "DEMO_LOGINS on Railway must be one {\"email\":\"password\", …} object, not a list.",
+      "empty": "DEMO_LOGINS on Railway has no email with a password in it.",
+      "unmatched": "These DEMO_LOGINS emails don't match any account: {emails}"
+    },
+    "sendReset": "Send reset link",
+    "sendResetLabel": "Send a password reset link to {name}",
     "result": {
       "role_changed": "Role updated.",
       "status_changed": "Account status updated.",
-      "assigned": "Clinician assignment updated."
+      "assigned": "Clinician assignment updated.",
+      "reset_sent": "Password reset link sent. It works once, for 30 minutes."
     }
   },
   "invite": {
@@ -101,11 +125,14 @@
       "email": "Email",
       "role": "Role",
       "sent": "Sent",
+      "resend": "Resend",
+      "resendLabel": "Resend invitation to {email}",
       "revoke": "Revoke",
       "revokeLabel": "Revoke invitation for {email}"
     },
     "result": {
       "invited": "Invitation sent.",
+      "resent": "Invitation sent again. The old link no longer works.",
       "revoked": "Invitation revoked."
     }
   },
@@ -144,6 +171,7 @@
       "clinician_note_added": "Clinician note added",
       "password_reset_requested": "Password reset requested",
       "password_reset_completed": "Password reset completed",
+      "password_reset_sent": "Password reset link sent",
       "user_demoted_self_registered": "Self-registered clinician demoted",
       "site_text_draft_saved": "Website text draft saved",
       "site_text_published": "Website text published",
@@ -163,6 +191,9 @@
     "not_a_clinician": "Choose an active clinician.",
     "invalid_email": "Enter a valid email address.",
     "already_exists": "An account or invitation already exists for that email.",
-    "invite_failed": "The invitation couldn't be sent. Please try again."
+    "invite_failed": "The invitation couldn't be sent. Please try again.",
+    "suspended": "That account is deactivated. Reactivate it first.",
+    "no_password": "That account has no password (it signs in with Google), so there's nothing to reset.",
+    "failed": "Something went wrong. Please try again."
   }
 }

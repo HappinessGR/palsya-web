@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../i18n/metadata";
 import { requirePagePermission } from "../../src/lib/authz";
@@ -34,7 +35,7 @@ export default async function AdminOverviewPage() {
     { n: s.inactive, kind: "warn", icon: "clock", key: "inactive" },
     { n: unassigned, kind: "warn", icon: "users", key: "unassigned" },
     { n: pendingClinicians, kind: "info", icon: "stethoscope", key: "pendingClinicians" },
-    { n: invitations?.length ?? 0, kind: "info", icon: "mail", key: "invitations" },
+    { n: invitations?.length ?? 0, kind: "info", icon: "mail", key: "invitations", href: "/admin/invite" },
   ] as const;
 
   return (
@@ -102,6 +103,7 @@ export default async function AdminOverviewPage() {
                     icon={a.icon}
                     title={t(`admin.overview.attn.${a.key}`, { n: a.n })}
                     sub={t(`admin.overview.attn.${a.key}Sub`)}
+                    href={"href" in a ? a.href : undefined}
                   />
                 ))
             ) : (
@@ -122,7 +124,7 @@ export default async function AdminOverviewPage() {
             <dt>{t("admin.overview.kv.notesWritten")}</dt>
             <dd className="num">{n(notes)}</dd>
             <dt>{t("admin.overview.kv.pendingInvitations")}</dt>
-            <dd className="num">{invitations === null ? t("common.dash") : n(invitations.length)}</dd>
+            <dd className="num">{invitations === null ? t("common.dash") : <Link href="/admin/invite">{n(invitations.length)}</Link>}</dd>
           </dl>
         </div>
       </div>

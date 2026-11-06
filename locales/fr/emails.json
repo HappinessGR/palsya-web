@@ -24,11 +24,11 @@
     "ignore": "Si vous n'attendiez pas cette invitation, vous pouvez ignorer cet e-mail."
   },
   "contact": {
-    "subject": "Formulaire de contact : {topic}",
+    "subject": "Formulaire de contact : message de {name}",
     "heading": "Nouveau message depuis le formulaire de contact",
     "from": "De : {name} <{email}>",
-    "topic": "Sujet : {topic}",
     "replyIn": "Répondre en : {language}",
-    "replyHint": "Répondez à cet e-mail pour répondre directement à {name}."
+    "replyHint": "Répondez à cet e-mail pour répondre directement à {name}.",
+    "phone": "Téléphone : {phone}"
   }
 }

@@ -24,11 +24,11 @@
     "ignore": "Se não estava à espera deste convite, pode ignorar este email."
   },
   "contact": {
-    "subject": "Formulário de contacto: {topic}",
+    "subject": "Formulário de contacto: mensagem de {name}",
     "heading": "Nova mensagem do formulário de contacto",
     "from": "De: {name} <{email}>",
-    "topic": "Assunto: {topic}",
     "replyIn": "Responder em: {language}",
-    "replyHint": "Responda a este email para responder diretamente a {name}."
+    "replyHint": "Responda a este email para responder diretamente a {name}.",
+    "phone": "Telefone: {phone}"
   }
 }

@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Algemene vrae",
+    "description": "Antwoorde oor gesigverlamming, die Palsya-program, die gesigskandeerder, konsultasies, pryse en u privaatheid."
+  },
+  "hero": {
+    "eyebrow": "Hulpsentrum",
+    "title": "Algemene vrae",
+    "intro": "Antwoorde oor gesigverlamming, die Palsya-program, pryse en u privaatheid. Kan u nie vind wat u soek nie? <contact>Kontak ons</contact>."
+  },
+  "topics": "Onderwerpe",
+  "count": "{n, plural, one {# vraag} other {# vrae}}",
+  "sections": {
+    "condition": {
+      "title": "Oor die toestand",
+      "items": {
+        "whatIsPfp": {
+          "q": "Wat is perifere gesigverlamming?",
+          "a1": "Perifere gesigverlamming (PFP) is wanneer die senuwee wat die spiere van die gesig beheer, nie behoorlik werk nie. Dit raak altyd die hele een kant van die gesig, sowel die boonste as die onderste deel.",
+          "a2": "Aan die aangetaste kant kan u moontlik:",
+          "list": {
+            "l1": "nie u wenkbrou lig nie",
+            "l2": "nie u oog heeltemal toemaak nie",
+            "l3": "nie glimlag of u tande wys nie",
+            "l4": "van of al u smaaksin op die tong verloor",
+            "l5": "’n droë oog en ’n droë mond hê, omdat minder trane en minder speeksel gevorm word",
+            "l6": "baie sensitief vir klank wees, veral hoë tone"
+          }
+        },
+        "recoveryTime": {
+          "q": "Hoe lank sal my herstel duur?",
+          "a1": "Die meeste pasiënte herstel binne 4 tot 12 weke, en volledige herstel binne 3 maande is algemeen. Sommige pasiënte met ernstiger senuweeskade neem langer. Om vroeg met behandeling te begin, hou verband met beter uitkomste."
+        },
+        "fullRecovery": {
+          "q": "Sal ek volledig herstel?",
+          "a1": "Die meeste mense met PFP herwin volle of byna volle gesigsbeweging. Herstel is minder volledig ná ernstige aanvanklike verlamming, vertraagde behandeling of Ramsay Hunt-sindroom. Om vroeg die regte ondersteuning te kry, maak ’n werklike verskil."
+        },
+        "synkinesis": {
+          "q": "Wat is sinkinese, en het ek dit?",
+          "a1": "Sinkinese kan ontwikkel by sommige mense wie se herstel vertraag of onvolledig is. Dit gebeur wanneer senuweevesels wat teruggroei, aan die verkeerde spiere koppel, wat onwillekeurige gesigsbewegings veroorsaak.",
+          "a2": "Tekens sluit in:",
+          "list": {
+            "l1": "die hoek van u mond of u wang beweeg wanneer u u oog toemaak",
+            "l2": "u oog gaan toe wanneer u glimlag",
+            "l3": "stramheid of styfheid in die wang of gesig aan die aangetaste kant",
+            "l4": "die aangetaste oog lyk kleiner omdat die spiere gespanne is",
+            "l5": "ongemak in die gesig, hoofpyn of nekpyn"
+          }
+        },
+        "noPhysio": {
+          "q": "My dokter het gesê ek het nie fisioterapie nodig nie. Moet ek steeds Palsya gebruik?",
+          "a1": "Baie mense met gesigverlamming word nooit vir fisioterapie verwys nie, al toon navorsing dat gestruktureerde rehabilitasie herstel kan verbeter. Palsya maak daardie ondersteuning maklik bekombaar, met begeleide gesigsoefeninge wat u tuis doen.",
+          "a2": "Gebruik Palsya saam met die behandeling wat u dokter voorskryf, insluitend medikasie en oogsorg."
+        }
+      }
+    },
+    "palsya": {
+      "title": "Oor Palsya",
+      "items": {
+        "whoFor": {
+          "q": "Vir wie is Palsya?",
+          "a1": "Volwassenes wat self tot hul behandeling kan toestem en met perifere gesigverlamming van enige oorsaak gediagnoseer is, in die slap of paretiese fase. U moet instruksies selfstandig kan volg en ’n webblaaier in een van ons {count} tale kan gebruik."
+        },
+        "notFor": {
+          "q": "Vir wie is Palsya nie geskik nie?",
+          "a1": "Palsya is nie geskik nie as u:",
+          "list": {
+            "l1": "in die sinkinetiese fase van herstel is en Palsya al voorheen gebruik het",
+            "l2": "gesigswakheid het wat deur ’n beroerte of ’n ander probleem in die brein (’n sentrale letsel) veroorsaak word, eerder as deur die gesigsenuwee",
+            "l3": "’n beduidende kognitiewe inkorting het wat dit moeilik maak om begeleide instruksies selfstandig te volg"
+          },
+          "a2": "As u onseker is oor u diagnose of of die program by u pas, praat met u dokter voordat u inteken."
+        },
+        "replaceDoctor": {
+          "q": "Vervang Palsya my dokter of fisioterapeut?",
+          "a1": "Nee. Palsya is ’n gestruktureerde tuisrehabilitasieprogram wat saam met u mediese behandeling en kliniese sorg werk. Gaan steeds na al u mediese afsprake en volg u voorskrifte."
+        },
+        "whoCreated": {
+          "q": "Wie het die Palsya-program geskep?",
+          "a1": "Die oefen- en kleefbandprotokolle is ontwikkel deur ’n kliniese span met kundigheid in gesigsenuwee-rehabilitasie, onder leiding van ons stigter. <about>Ontmoet die span</about>."
+        },
+        "devices": {
+          "q": "Werk Palsya op my toestel?",
+          "a1": "Ja, as dit ’n webblaaier en ’n kamera het. Palsya is ’n webtoep wat in Chrome, Safari, Firefox en Edge op slimfone, tablette, skootrekenaars en tafelrekenaars werk. Daar is niks om te installeer nie en niks om van ’n toepwinkel af te laai nie."
+        },
+        "languages": {
+          "q": "In watter tale is Palsya beskikbaar?",
+          "a1": "Palsya is in {count} tale beskikbaar: {languages}.",
+          "a2": "Die hele program is vertaal, nie net die spyskaarte nie: elke oefening, kleefbandgids, daaglikse roetine en die gesigskandeerder. U kan enige tyd van taal verander via die taalkieslys."
+        },
+        "vsVideos": {
+          "q": "Hoe verskil Palsya van gesigsoefeningvideo’s aanlyn?",
+          "a1": "Palsya is ’n klinies gestruktureerde program wat by u herstelfase aanpas, iets wat ’n versameling algemene video’s nie kan doen nie. Die gesigskandeerder volg u vordering objektief, konsultasies gee u direkte toegang tot ’n klinikus, en spesialiste hersien die inhoud soos die bewyse ontwikkel.",
+          "a2": "Net so belangrik: die program weet wat om nie te doen nie. Te hard oefen maak uitkomste slegter, en Palsya se fasegebaseerde program voorkom dit."
+        }
+      }
+    },
+    "start": {
+      "title": "Om te begin",
+      "items": {
+        "whenStart": {
+          "q": "Wanneer moet ek Palsya begin gebruik?",
+          "a1": "So gou moontlik ná die eerste 3 dae vanaf aanvang. Hoe vroeër in die hersteltydperk u begin, hoe beter. As u die afgelope paar dae gediagnoseer is, <signup>teken nou in</signup>.",
+          "a2": "As u al verder in u herstel is en nog nie met gestruktureerde rehabilitasie begin het nie, kan u steeds nou begin. Binne die ondersteunde tydperk is dit nie te laat nie, en laat is beter as nooit."
+        },
+        "over90": {
+          "q": "Ek is meer as 90 dae gelede gediagnoseer. Kan ek steeds Palsya gebruik?",
+          "a1": "Die kernprogram dek die eerste 90 dae vanaf aanvang. Daarna is u in ’n ander kliniese situasie, heel waarskynlik die sinkinetiese fase, wat ’n individuele beoordeling vereis voordat ’n gestruktureerde program veilig aanbeveel kan word.",
+          "a2": "Praat met u klinikus voordat u inteken. Ons ontwikkel tans riglyne vir hierdie groep."
+        },
+        "whatNeed": {
+          "q": "Wat het ek nodig om te begin?",
+          "list": {
+            "l1": "’n toestel met ’n webblaaier en ’n kamera",
+            "l2": "’n e-posadres vir u rekening",
+            "l3": "verkieslik die datum waarop u verlamming begin het, vir die beoordeling"
+          },
+          "a1": "Vir die kleefbandmodule het u mikroporeuse kleefband van ’n apteek nodig, maar u het dit nie nodig om te begin nie. U kan dadelik met die oefeninge en die skandeerder begin."
+        },
+        "assessment": {
+          "q": "Hoe lank neem die eerste beoordeling?",
+          "a1": "Ongeveer vyf minute. Dit vra wanneer u verlamming begin het, hoe ernstig dit is, u huidige simptome en u taal. U antwoorde plaas u in die regte herstelfase en stel u eerste week se sessies saam."
+        },
+        "referral": {
+          "q": "Het ek ’n verwysing van my dokter nodig?",
+          "a1": "Nee. Enigiemand wat aan die kriteria voldoen, kan direk inteken. As u dokter of fisioterapeut u verwys het, voer hul verwysingskode in wanneer u inteken om {discount} afslag te kry."
+        }
+      }
+    },
+    "programme": {
+      "title": "Die program",
+      "items": {
+        "dailyTime": {
+          "q": "Hoeveel tyd neem die daaglikse program?",
+          "a1": "Vir die meeste mense 10 tot 20 minute per dag, afhangende van u herstelfase en die oefeninge wat aan u toegeken is."
+        },
+        "missDay": {
+          "q": "Wat gebeur as ek ’n dag mis?",
+          "a1": "Niks ernstigs nie. U hoef nie oor te begin of in te haal nie: gaan net voort met die volgende sessie. Gereelde oefening werk beter as intensiewe maar ongereelde inspanning, en u sessielogboek help u om op hoogte te bly sonder om skuldig te voel oor ’n dag wat u hier en daar mis."
+        },
+        "doMore": {
+          "q": "Kan ek meer oefeninge doen as wat die program aanbeveel?",
+          "a1": "Ons beveel dit nie aan nie. Die program is gekalibreer op die regte hoeveelheid oefening vir elke herstelfase. Ekstra herhalings, ekstra sessies of oefeninge uit ’n latere fase kan meer skade as goed doen, veral vroeg in die herstel.",
+          "a2": "As u voel u wil meer doen, bespreek dit met u klinikus by u volgende konsultasie."
+        },
+        "redo": {
+          "q": "Kan ek teruggaan en vroeëre sessies oordoen?",
+          "a1": "Ja. Alle voltooide sessies en oefeninge bly in die verwysingsafdeling beskikbaar. U kan ’n tegniek hersien, ’n demonstrasie weer kyk of ’n sessie herhaal wanneer u wil."
+        },
+        "tooEasy": {
+          "q": "Wat as die program te maklik of te moeilik voel?",
+          "a1": "Bespreek ’n konsultasie in plaas daarvan om dit self te verander. Die beoordeling bepaal u beginpunt, maar elkeen is anders, en ’n klinikus kan die program aanpas na die regte tempo vir u."
+        }
+      }
+    },
+    "scanner": {
+      "title": "Die gesigskandeerder",
+      "items": {
+        "how": {
+          "q": "Hoe werk die gesigskandeerder?",
+          "a1": "U neem ’n begeleide foto met u toestel se voorkamera en volg aanwysings op die skerm sodat elke skandering op dieselfde manier geneem word. Die skandeerder vind sleutelpunte op u gesig, soos die hoeke van u oë en mond, u wenkbroue en u neus, en meet hoe simmetries die twee kante is.",
+          "a2": "Die resultaat is ’n simmetrietelling wat by u tydlyn gevoeg word, sodat u skanderings oor tyd kan vergelyk."
+        },
+        "accurate": {
+          "q": "Is die gesigskandeerder medies akkuraat?",
+          "a1": "Dit gee ’n objektiewe maatstaf van gesigsimmetrie wat ooreenstem met die skale wat klinici in navorsing oor gesigverlamming gebruik (<research>lees die navorsing</research>). Dit is nie ’n diagnostiese hulpmiddel nie en vervang nie ’n kliniese beoordeling nie.",
+          "a2": "Die waarde daarvan lê daarin om u eie verandering oor tyd te volg en te wys of u simmetrie verbeter, stabiel bly of agteruitgaan, eerder as om ’n absolute kliniese gradering te gee."
+        },
+        "photosStored": {
+          "q": "Word my skanderingsfoto’s gestoor?",
+          "a1": "Slegs as u uitdruklik toestemming gee, apart en spesifiek hiervoor. Gesigsbeelde is biometriese data ingevolge die GDPR en kry die hoogste vlak van beskerming. Waar moontlik word u gesig op u eie toestel ontleed, sodat die foto dit nooit verlaat nie.",
+          "a2": "As u nie toestem tot die stoor van foto’s nie, kan u steeds die skandeerder gebruik, maar u fototydlyn sal nie tussen sessies bewaar word nie."
+        },
+        "share": {
+          "q": "Kan ek my skanderingsresultate met my klinikus deel?",
+          "a1": "Ja. U kan u simmetrietellings en tydlyn voor ’n videokonsultasie met u Palsya-klinikus deel, sodat hulle objektiewe data vir die sessie het. U foto’s word slegs gedeel as u spesifiek daartoe toegestem het."
+        },
+        "required": {
+          "q": "Moet ek die gesigskandeerder gebruik?",
+          "a1": "Nee. Die skandeerder is opsioneel. As u ongemaklik voel om die kamera te gebruik, nie tot die verwerking toestem nie, of dit bloot verkies om nie te doen nie, kan u die volledige oefen- en kleefbandprogram daarsonder volg."
+        }
+      }
+    },
+    "consultations": {
+      "title": "Konsultasies",
+      "items": {
+        "what": {
+          "q": "Wat gebeur in ’n videokonsultasie?",
+          "a1": "’n Geskeduleerde video-oproep van 30 minute met ’n gekwalifiseerde fisioterapeut of klinikus met kundigheid in gesigverlamming, wat in Palsya self plaasvind, sodat u geen ander sagteware nodig het nie. Hulle hersien u vordering, kan na u oefen- en kleefbandtegniek kyk, u vrae beantwoord en u program aanpas indien nodig.",
+          "a2": "Daarna ontvang u ’n geskrewe opsomming van die oproep in die toep."
+        },
+        "howQuick": {
+          "q": "Hoe gou kan ek ’n konsultasie kry?",
+          "a1": "U bespreek konsultasies in die toep, en beskikbaarheid hang van u klinikus af. In die meeste gevalle is daar binne 48 tot 72 uur ’n afspraak. Die plan met 6 konsultasies het voorkeurskedulering."
+        },
+        "chooseClinician": {
+          "q": "Kan ek my klinikus kies?",
+          "a1": "Vir eers word klinici volgens taal, beskikbaarheid en kundigheid vir u herstelfase aan u toegewys. Ons sal die opsie om te kies byvoeg namate Palsya groei. As u ’n spesifieke kliniese bekommernis het, soos beduidende sinkinese wat spesialisinsette vereis, kan u in die toep vra om aan iemand anders toegewys te word."
+        },
+        "more": {
+          "q": "Wat as ek meer konsultasies wil hê as wat my plan insluit?",
+          "a1": "U kan ekstra konsultasies in die toep koop teen {consultPrice} elk. Op die Slegs toep-plan kan u enkele konsultasies koop sonder om u plan op te gradeer."
+        },
+        "ownDoctor": {
+          "q": "Kan my eie dokter of fisioterapeut my vordering sien?",
+          "a1": "Nie direk nie: die klinikusportaal is slegs vir Palsya se eie kliniese span. U kan enige tyd ’n vorderingsverslag uit u sessielogboek aflaai en dit met u eie gesondheidsorgverskaffers deel. Ons ondersoek koppelings met Europese elektroniese gesondheidsrekordstelsels vir die toekoms."
+        }
+      }
+    },
+    "pricing": {
+      "title": "Pryse en betaling",
+      "items": {
+        "trial": {
+          "q": "Is daar ’n gratis proeftydperk?",
+          "a1": "Ja. Al drie planne begin met ’n gratis proeftydperk van 7 dae met volle toegang tot daardie plan. Niks word gehef voor dag 8 nie. Om voor dan te kanselleer, is een klik in u rekeninginstellings: geen oproep, geen vorm, geen wagtydperk nie. <pricing>Vergelyk die planne</pricing>."
+        },
+        "afterPlan": {
+          "q": "Wat gebeur wanneer my plan van 3 maande eindig?",
+          "a1": "U kan maand vir maand voortgaan teen {monthlyPrice} per maand, met volle toegang tot die oefen- en kleefbandbiblioteek, die gesigskandeerder en sessie-opvolging. Konsultasies is nie by die maandelikse verlenging ingesluit nie, maar u kan dit apart koop.",
+          "a2": "As u herstel stadiger is, bespreek met u klinikus of u langer as 3 maande moet voortgaan."
+        },
+        "upgrade": {
+          "q": "Kan ek my plan opgradeer nadat ek begin het?",
+          "a1": "Ja. U kan enige tyd van die Slegs toep-plan na ’n plan met konsultasies oorskakel. U betaal slegs die verskil vir die tyd wat in u 3 maande oorbly."
+        },
+        "refund": {
+          "q": "Kan ek ’n terugbetaling kry as ek vinnig herstel?",
+          "a1": "Die gratis proeftydperk van 7 dae laat u sien of die program reg is vir u voordat u betaal. Ná betaling gee ons nie terugbetalings vir vroeë herstel nie: herstel is die doel van die program, en as u in week 4 herstel, het die program vir u gewerk.",
+          "a2": "Uitsonderlike gevalle, soos ’n mediese rede om Palsya nie te gebruik nie wat ná aankoop gevind word, of ’n tegniese probleem wat u verhinder om dit te gebruik, word individueel deur ons ondersteuningspan hanteer."
+        },
+        "secure": {
+          "q": "Is my betalingsinligting veilig?",
+          "a1": "Ja. Betalings word verwerk deur Stripe, een van Europa se mees gebruikte en streng geouditeerde betalingsverskaffers, gesertifiseer volgens PCI DSS Vlak 1, die hoogste vlak van betalingsekuriteit. Palsya stoor nooit u kaartbesonderhede nie, en betalings word van punt tot punt geënkripteer."
+        },
+        "insurance": {
+          "q": "Word Palsya deur mediese versekering gedek?",
+          "a1": "In die meeste EU-lande word Palsya nog nie deur mediese versekering terugbetaal nie, maar dit verander namate lande terugbetaling vir digitale gesondheid aanneem. In Duitsland streef ons na DiGA-sertifisering, wat dokters sou toelaat om Palsya voor te skryf en statutêre mediese versekeraars om dit terug te betaal.",
+          "a2": "Elders is dit die moeite werd om u kwitansie aan u versekeraar te stuur: sommige aanvullende en private polisse dek digitale gesondheidshulpmiddels. Resultate verskil volgens versekeraar en polis."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privaatheid en data",
+      "items": {
+        "collect": {
+          "q": "Watter persoonlike data versamel Palsya?",
+          "a1": "U naam, e-posadres, die datum waarop u verlamming begin het, u taal, u sessiedata, u simmetrietellings van die gesigskandeerder en, slegs met aparte uitdruklike toestemming, u skanderingsfoto’s.",
+          "a2": "Ons verkoop nooit u data nie en gebruik dit nooit vir advertensies nie. Lees die volledige besonderhede in ons <privacy>privaatheidsbeleid</privacy>."
+        },
+        "gdpr": {
+          "q": "Voldoen Palsya aan die GDPR?",
+          "a1": "Ja. Gesondheidsdata is ’n spesiale kategorie data ingevolge die GDPR en kry die hoogste vlak van beskerming: dit word in rus en tydens oordrag geënkripteer, op bedieners in die EU gestoor en is onderhewig aan streng toegangsbeheer. U kan enige tyd in u rekeninginstellings u data insien, regstel en uitvee."
+        },
+        "delete": {
+          "q": "Hoe vee ek my rekening en data uit?",
+          "a1": "In een stap in u rekeninginstellings. Al u persoonlike data word binne 30 dae permanent uitgevee. Geanonimiseerde data wat u ingestem het om tot navorsing by te dra, word bewaar ooreenkomstig die toestemming wat u destyds gegee het."
+        },
+        "cookies": {
+          "q": "Gebruik Palsya koekies?",
+          "a1": "Slegs noodsaaklike koekies wat die toep nodig het om te werk en, as u instem, analitiese koekies wat ons help om Palsya te verbeter. Ons gebruik nooit advertensiekoekies nie. U kan u koekiekeuses enige tyd verander via die voetskrif van elke bladsy."
+        }
+      }
+    },
+    "clinicians": {
+      "title": "Vir klinici",
+      "items": {
+        "recommend": {
+          "q": "Kan ek Palsya by my pasiënte aanbeveel?",
+          "a1": "Ja. Vra ’n klinikus-verwysingskode aan via ons <contact>kontakbladsy</contact>. Pasiënte wat met u kode inteken, kry {discount} afslag op enige plan, en met hul toestemming kry u ’n eenvoudige oorsig van die vordering van die pasiënte wat u verwys het."
+        },
+        "guidelines": {
+          "q": "Stem die Palsya-protokol ooreen met huidige Europese riglyne?",
+          "a1": "Ja. Die oefen- en kleefbandprotokolle is ontwerp om ooreen te stem met die riglyne van die European Academy of Neurology oor gesigverlamming, die Nederlandse fisioterapie-riglyne oor gesigsrehabilitasie en die Duitse S2k-riglyn oor perifere gesigverlamming. ’n Volledige opsomming van die kliniese protokol en die bewyse is op versoek beskikbaar via ons <contact>kontakbladsy</contact>."
+        },
+        "integrate": {
+          "q": "Kan Palsya met ons hospitaal se pasiëntbestuurstelsel integreer?",
+          "a1": "Nog nie. Ons bou integrasies vir toekomstige weergawes. Om ’n institusionele vennootskap of u integrasiebehoeftes te bespreek, <contact>kontak die Palsya-span</contact>."
+        },
+        "diga": {
+          "q": "Streef Palsya na DiGA-sertifisering in Duitsland?",
+          "a1": "Ja. Ons streef aktief na DiGA-sertifisering, wat dokters sou toelaat om Palsya voor te skryf en statutêre mediese versekeraars om dit terug te betaal. Klinici en hospitaalverkrygingspanne wat dit wil bespreek of tot ons kliniese bewysprogram wil bydra, is welkom om <contact>ons te kontak</contact>."
+        }
+      }
+    },
+    "help": {
+      "title": "Hulp kry",
+      "items": {
+        "technical": {
+          "q": "Wat moet ek doen as ek ’n tegniese probleem het?",
+          "a1": "Gebruik die ondersteuningsklets in die toep of e-pos ons ondersteuningspan. Ons antwoord binne 24 uur op werksdae. U kan ons ook via ons <contact>kontakbladsy</contact> bereik."
+        },
+        "clinical": {
+          "q": "Wat as ek ’n kliniese vraag het wat die toep nie kan beantwoord nie?",
+          "a1": "Bespreek ’n konsultasie. As dit dringend is, soos oogpyn, ’n duidelike verslegting of nuwe simptome, kontak u eie dokter of nooddienste in plaas daarvan om vir ’n Palsya-konsultasie te wag."
+        },
+        "worse": {
+          "q": "Wat moet ek doen as my toestand vererger?",
+          "a1": "Kontak u dokter dadelik as u simptome ná die eerste twee weke duidelik vererger in plaas van verbeter, of as u nuwe simptome kry soos:",
+          "list": {
+            "l1": "erge oorpyn",
+            "l2": "gehoorverlies",
+            "l3": "duiseligheid",
+            "l4": "veranderinge in u sig"
+          },
+          "a2": "Verslegting ná aanvanklike verbetering kan soms op ’n ander oorsaak dui wat ondersoek moet word. Palsya ondersteun herstel van PFP, maar dit is nie ’n diagnostiese of nooddiens nie."
+        },
+        "suggestion": {
+          "q": "Ek het ’n idee om Palsya te verbeter. Hoe deel ek dit?",
+          "a1": "Ons hoor dit graag. Gebruik die terugvoeropsie in u rekeninginstellings of ons <contact>kontakbladsy</contact>. Ons kliniese en produkspan lees elke voorstel, en terugvoer van pasiënte bepaal direk hoe Palsya ontwikkel."
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Het u nog ’n vraag?",
+    "body": "Ons span help graag. Of probeer die program 7 dae gratis.",
+    "contact": "Kontak ons"
+  }
+}

@@ -24,11 +24,11 @@
     "ignore": "As u nie hierdie uitnodiging verwag het nie, kan u hierdie e-pos ignoreer."
   },
   "contact": {
-    "subject": "Kontakvorm: {topic}",
+    "subject": "Kontakvorm: boodskap van {name}",
     "heading": "Nuwe boodskap van die kontakvorm",
     "from": "Van: {name} <{email}>",
-    "topic": "Onderwerp: {topic}",
     "replyIn": "Antwoord in: {language}",
-    "replyHint": "Antwoord op hierdie e-pos om {name} direk te antwoord."
+    "replyHint": "Antwoord op hierdie e-pos om {name} direk te antwoord.",
+    "phone": "Telefoon: {phone}"
   }
 }

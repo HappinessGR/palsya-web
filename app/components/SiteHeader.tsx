@@ -17,7 +17,9 @@ const NAV_LINKS = [
   { key: "howItWorks", href: "/how-it-works" },
   { key: "stories", href: "/stories" },
   { key: "pricing", href: "/pricing" },
+  { key: "faq", href: "/faq" },
   { key: "about", href: "/about" },
+  { key: "contact", href: "/contact" },
 ] as const;
 
 export function SiteHeader() {

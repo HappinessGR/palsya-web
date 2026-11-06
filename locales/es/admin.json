@@ -59,6 +59,8 @@
       "role": "Rol",
       "status": "Estado",
       "created": "Creado",
+      "signIn": "Inicio de sesión",
+      "password": "Contraseña",
       "clinician": "Clínico asignado",
       "actions": "Acciones"
     },
@@ -72,10 +74,32 @@
     "clinicianSelect": "Clínico de {name}",
     "unassigned": "Sin asignar",
     "assign": "Asignar",
+    "signIn": {
+      "password": "Contraseña",
+      "google": "Google",
+      "none": "Sin contraseña",
+      "last": "Último inicio de sesión: {date}",
+      "never": "Nunca ha iniciado sesión"
+    },
+    "password": {
+      "demo": "Cuenta de demostración",
+      "protected": "Protegida",
+      "protectedHint": "Guardada cifrada por el servicio de inicio de sesión. Nadie puede verla; usa “Enviar enlace de restablecimiento”."
+    },
+    "demoLogins": {
+      "invalid_json": "DEMO_LOGINS en Railway no tiene el formato correcto, así que no se muestran contraseñas de demostración. Usa {\"email\":\"contraseña\", …} con comillas dobles rectas.",
+      "curly_quotes": "DEMO_LOGINS en Railway usa comillas tipográficas (“ ”). Cámbialas por comillas dobles rectas (\").",
+      "not_object": "DEMO_LOGINS en Railway debe ser un único objeto {\"email\":\"contraseña\", …}, no una lista.",
+      "empty": "DEMO_LOGINS en Railway no contiene ningún email con contraseña.",
+      "unmatched": "Estos emails de DEMO_LOGINS no coinciden con ninguna cuenta: {emails}"
+    },
+    "sendReset": "Enviar enlace de restablecimiento",
+    "sendResetLabel": "Enviar a {name} un enlace para restablecer la contraseña",
     "result": {
       "role_changed": "Rol actualizado.",
       "status_changed": "Estado de la cuenta actualizado.",
-      "assigned": "Asignación de clínico actualizada."
+      "assigned": "Asignación de clínico actualizada.",
+      "reset_sent": "Enlace de restablecimiento enviado. Funciona una vez, durante 30 minutos."
     }
   },
   "invite": {
@@ -101,11 +125,14 @@
       "email": "Correo electrónico",
       "role": "Rol",
       "sent": "Enviada",
+      "resend": "Reenviar",
+      "resendLabel": "Reenviar la invitación a {email}",
       "revoke": "Revocar",
       "revokeLabel": "Revocar la invitación de {email}"
     },
     "result": {
       "invited": "Invitación enviada.",
+      "resent": "Invitación reenviada. El enlace anterior ya no funciona.",
       "revoked": "Invitación revocada."
     }
   },
@@ -144,6 +171,7 @@
       "clinician_note_added": "Nota clínica añadida",
       "password_reset_requested": "Restablecimiento de contraseña solicitado",
       "password_reset_completed": "Restablecimiento de contraseña completado",
+      "password_reset_sent": "Enlace de restablecimiento de contraseña enviado",
       "user_demoted_self_registered": "Clínico autorregistrado degradado",
       "site_text_draft_saved": "Borrador de texto del sitio guardado",
       "site_text_published": "Texto del sitio publicado",
@@ -163,6 +191,9 @@
     "not_a_clinician": "Elija un clínico activo.",
     "invalid_email": "Introduzca un correo electrónico válido.",
     "already_exists": "Ya existe una cuenta o una invitación para ese correo electrónico.",
-    "invite_failed": "No se ha podido enviar la invitación. Vuelva a intentarlo."
+    "invite_failed": "No se ha podido enviar la invitación. Vuelva a intentarlo.",
+    "suspended": "Esta cuenta está desactivada. Reactívala primero.",
+    "no_password": "Esta cuenta no tiene contraseña (inicia sesión con Google), así que no hay nada que restablecer.",
+    "failed": "Algo salió mal. Inténtalo de nuevo."
   }
 }

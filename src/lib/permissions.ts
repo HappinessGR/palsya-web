@@ -27,6 +27,7 @@ export type Permission =
   | "users:invite"
   | "users:role"
   | "users:status"
+  | "users:password_reset" // email a user a reset link (never see or set the password)
   | "assignments:write"
   | "audit:read"
   | "settings:write"
@@ -41,6 +42,7 @@ export const ROLE_PERMISSIONS: Record<AppRole, readonly Permission[]> = {
     "users:invite",
     "users:role",
     "users:status",
+    "users:password_reset",
     "assignments:write",
     "audit:read",
     "settings:write",

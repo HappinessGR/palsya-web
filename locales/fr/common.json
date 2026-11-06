@@ -17,16 +17,18 @@
     "guides": "Guides",
     "stories": "Témoignages",
     "pricing": "Tarifs",
+    "faq": "FAQ",
     "about": "À propos",
     "logIn": "Connexion",
     "startTrial": "Essai gratuit de 7 jours",
     "myDashboard": "Mon tableau de bord",
     "logOut": "Se déconnecter",
-    "signedInAs": "Connecté en tant que {name}"
+    "signedInAs": "Connecté en tant que {name}",
+    "contact": "Contact"
   },
   "footer": {
     "tagline": "Rééducation guidée de la paralysie faciale périphérique. Conçue et supervisée par des cliniciens qui font ce travail en consultation.",
-    "location": "Lisbonne et Amsterdam · Fondée en {year}",
+    "location": "Amsterdam",
     "product": "Produit",
     "guides": "Guides",
     "company": "Entreprise",
@@ -34,10 +36,11 @@
       "howItWorks": "Fonctionnement",
       "pricing": "Tarifs",
       "stories": "Témoignages de récupération",
+      "faq": "FAQ",
       "startFree": "Commencer gratuitement",
       "signIn": "Se connecter",
       "about": "À propos",
-      "team": "Équipe clinique",
+      "team": "Nos médecins",
       "contact": "Contact et assistance",
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d'utilisation",
@@ -50,6 +53,11 @@
       "eu": "Serveurs dans l'UE",
       "languages": "{count} langues",
       "stripe": "Paiements via Stripe"
+    },
+    "clinic": {
+      "phone": "Téléphone",
+      "hours": "Horaires d’ouverture",
+      "day": "{day} : {opens} – {closes}"
     }
   },
   "medicalDisclaimer": "Palsya est un programme d'accompagnement à la rééducation. Il ne pose pas de diagnostic et ne remplace pas les soins médicaux. Faites toujours établir un diagnostic par un médecin avant de commencer, et consultez un médecin le jour même en cas de douleur à l'œil, de rougeur ou de modification de la vue.",
@@ -62,5 +70,20 @@
     "retry": "Réessayer",
     "signOut": "Se déconnecter",
     "loading": "Chargement…"
+  },
+  "previewGate": {
+    "meta": {
+      "title": "Aperçu",
+      "description": "Palsya n’est pas encore public. Saisissez le mot de passe d’aperçu pour continuer."
+    },
+    "eyebrow": "Aperçu",
+    "title": "Palsya n’est pas encore public",
+    "body": "Saisissez le mot de passe d’aperçu qui vous a été communiqué pour continuer.",
+    "password": "Mot de passe",
+    "submit": "Continuer",
+    "errors": {
+      "wrong": "Ce mot de passe est incorrect. Veuillez réessayer.",
+      "rateLimited": "Trop de tentatives. Patientez 15 minutes, puis réessayez."
+    }
   }
 }

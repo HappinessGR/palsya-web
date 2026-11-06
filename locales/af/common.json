@@ -17,16 +17,18 @@
     "guides": "Gidse",
     "stories": "Verhale",
     "pricing": "Pryse",
+    "faq": "Vrae",
     "about": "Oor ons",
     "logIn": "Meld aan",
     "startTrial": "Begin u gratis 7 dae",
     "myDashboard": "My paneelbord",
     "logOut": "Meld af",
-    "signedInAs": "Aangemeld as {name}"
+    "signedInAs": "Aangemeld as {name}",
+    "contact": "Kontak"
   },
   "footer": {
     "tagline": "Begeleide rehabilitasie vir perifere gesigsverlamming. Gebou en onder toesig van klinici wat hierdie werk persoonlik doen.",
-    "location": "Lissabon en Amsterdam · Gestig {year}",
+    "location": "Amsterdam",
     "product": "Produk",
     "guides": "Gidse",
     "company": "Maatskappy",
@@ -34,10 +36,11 @@
       "howItWorks": "Hoe dit werk",
       "pricing": "Pryse",
       "stories": "Herstelverhale",
+      "faq": "Vrae",
       "startFree": "Begin gratis",
       "signIn": "Meld aan",
       "about": "Oor ons",
-      "team": "Kliniese span",
+      "team": "Ons klinici",
       "contact": "Kontak en ondersteuning",
       "privacy": "Privaatheidskennisgewing",
       "terms": "Bepalings",
@@ -50,6 +53,11 @@
       "eu": "EU-bedieners",
       "languages": "{count} tale",
       "stripe": "Betalings via Stripe"
+    },
+    "clinic": {
+      "phone": "Telefoon",
+      "hours": "Openingstye",
+      "day": "{day}: {opens} – {closes}"
     }
   },
   "medicalDisclaimer": "Palsya is 'n rehabilitasie-ondersteuningsprogram. Dit stel nie diagnoses nie en dit vervang nie mediese sorg nie. Kry altyd 'n diagnose van 'n dokter voordat u begin, en kontak dieselfde dag 'n dokter oor oogpyn, rooiheid of veranderinge in u sig.",
@@ -62,5 +70,20 @@
     "retry": "Probeer weer",
     "signOut": "Meld af",
     "loading": "Laai tans…"
+  },
+  "previewGate": {
+    "meta": {
+      "title": "Voorskou",
+      "description": "Palsya is nog nie publiek nie. Voer die voorskouwagwoord in om voort te gaan."
+    },
+    "eyebrow": "Voorskou",
+    "title": "Palsya is nog nie publiek nie",
+    "body": "Voer die voorskouwagwoord in wat jy gekry het om voort te gaan.",
+    "password": "Wagwoord",
+    "submit": "Gaan voort",
+    "errors": {
+      "wrong": "Daardie wagwoord is nie reg nie. Probeer asseblief weer.",
+      "rateLimited": "Te veel pogings. Wag 15 minute en probeer weer."
+    }
   }
 }

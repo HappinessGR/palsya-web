@@ -1,18 +1,21 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "../components/Icon";
-import { localeNames, locales, type Locale } from "../../i18n/config";
+import type { Locale } from "../../i18n/config";
 import { sendContactAction, type ContactState } from "./actions";
-import { CONTACT_TOPICS, MESSAGE_MAX } from "./shared";
+import { MESSAGE_MAX, NAME_MAX, PHONE_MAX, PHONE_PATTERN } from "./shared";
 
-export function ContactForm({ defaultLang }: { defaultLang: Locale }) {
+/**
+ * Name, email, optional phone, message and a required privacy consent.
+ * The browser validates first (required, type="email", pattern); the server
+ * action validates again with zod and sends the message by email.
+ */
+export function ContactForm({ lang }: { lang: Locale }) {
   const t = useTranslations("contact");
-  const [state, formAction, pending] = useActionState<ContactState, FormData>(
-    sendContactAction,
-    { status: "idle" },
-  );
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(sendContactAction, { status: "idle" });
 
   if (state.status === "sent") {
     return (
@@ -20,12 +23,7 @@ export function ContactForm({ defaultLang }: { defaultLang: Locale }) {
         <div className="empty">
           <Icon name="check-circle" size={30} />
           <p className="strong">{t("sent.title")}</p>
-          <p className="small muted">
-            {t("sent.body", {
-              language:
-                localeNames[state.lang as Locale] ?? localeNames[defaultLang],
-            })}
-          </p>
+          <p className="small muted">{t("sent.body")}</p>
         </div>
       </div>
     );
@@ -33,52 +31,36 @@ export function ContactForm({ defaultLang }: { defaultLang: Locale }) {
 
   // React resets the form after the action runs; refill it from the returned values on error.
   const v = state.status === "error" ? state.values : null;
+  const err = state.status === "error" ? state.error : null;
 
   return (
-    <form
-      className="contact-form"
-      action={formAction}
-      key={state.status === "error" ? JSON.stringify(v) : "new"}
-    >
-      <h2 className="sr-only">{t("form.title")}</h2>
+    <form className="contact-form" action={formAction} key={v ? JSON.stringify(v) : "new"} aria-labelledby="c-form-title">
+      <h2 className="contact-form-title" id="c-form-title">
+        {t("form.title")}
+      </h2>
+      <input type="hidden" name="lang" value={lang} />
       <div className="stack" style={{ marginTop: 20 }}>
-        {state.status === "error" && (
+        {err && (
           <div className="note note-warn" role="alert">
             <Icon name="alert" size={19} className="note-icon" />
-            <div className="small">
-              {t(`errors.${state.error}`, { max: MESSAGE_MAX })}
-            </div>
+            <div className="small">{t(`errors.${err}`, { max: MESSAGE_MAX })}</div>
           </div>
         )}
 
-        <div className="form-pair">
-          <div className="field">
-            <label className="label" htmlFor="c-first">
-              {t("form.firstName")}
-            </label>
-            <input
-              className="input"
-              id="c-first"
-              name="firstName"
-              autoComplete="given-name"
-              maxLength={80}
-              required
-              defaultValue={v?.firstName}
-            />
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="c-last">
-              {t("form.lastName")}
-            </label>
-            <input
-              className="input"
-              id="c-last"
-              name="lastName"
-              autoComplete="family-name"
-              maxLength={80}
-              defaultValue={v?.lastName}
-            />
-          </div>
+        <div className="field">
+          <label className="label" htmlFor="c-name">
+            {t("form.name")}
+          </label>
+          <input
+            className="input"
+            id="c-name"
+            name="name"
+            autoComplete="name"
+            maxLength={NAME_MAX}
+            required
+            aria-invalid={err === "fill" && !v?.name.trim() ? true : undefined}
+            defaultValue={v?.name}
+          />
         </div>
 
         <div className="form-pair">
@@ -95,45 +77,27 @@ export function ContactForm({ defaultLang }: { defaultLang: Locale }) {
               autoComplete="email"
               maxLength={254}
               required
+              aria-invalid={err === "email" ? true : undefined}
               defaultValue={v?.email}
             />
           </div>
-
           <div className="field">
-            <label className="label" htmlFor="c-lang">
-              {t("form.replyIn")}
+            <label className="label" htmlFor="c-phone">
+              {t("form.phone")} <span className="contact-optional">({t("form.optional")})</span>
             </label>
-            <select
-              className="select"
-              id="c-lang"
-              name="lang"
-              defaultValue={v?.lang ?? defaultLang}
-            >
-              {locales.map((l) => (
-                <option key={l} value={l} lang={l}>
-                  {localeNames[l]}
-                </option>
-              ))}
-            </select>
+            <input
+              className="input"
+              id="c-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={PHONE_MAX}
+              pattern={PHONE_PATTERN}
+              aria-invalid={err === "phone" ? true : undefined}
+              defaultValue={v?.phone}
+            />
           </div>
-        </div>
-
-        <div className="field">
-          <label className="label" htmlFor="c-topic">
-            {t("form.topic")}
-          </label>
-          <select
-            className="select"
-            id="c-topic"
-            name="topic"
-            defaultValue={v?.topic ?? CONTACT_TOPICS[0]}
-          >
-            {CONTACT_TOPICS.map((k) => (
-              <option key={k} value={k}>
-                {t(`form.topics.${k}`)}
-              </option>
-            ))}
-          </select>
         </div>
 
         <div className="field">
@@ -155,31 +119,29 @@ export function ContactForm({ defaultLang }: { defaultLang: Locale }) {
           </div>
         </div>
 
+        <div className="contact-consent">
+          <input
+            type="checkbox"
+            id="c-consent"
+            name="consent"
+            value="yes"
+            required
+            aria-invalid={err === "consent" ? true : undefined}
+            defaultChecked={v?.consent}
+          />
+          <label htmlFor="c-consent">
+            {t.rich("form.consent", {
+              link: (chunks) => <Link href="/legal/privacy">{chunks}</Link>,
+            })}
+          </label>
+        </div>
+
         {/* Honeypot for bots: hidden from people and assistive tech. */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            left: "-10000px",
-            width: 1,
-            height: 1,
-            overflow: "hidden",
-          }}
-        >
+        <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
           <input name="website" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <p className="small mt-0 contact-respond">
-          <Icon name="clock" size={14} />
-          {t("form.respond")}
-        </p>
-
-        <button
-          className="btn btn-block btn-lg contact-submit"
-          type="submit"
-          disabled={pending}
-          aria-disabled={pending}
-        >
+        <button className="btn btn-block btn-lg contact-submit" type="submit" disabled={pending} aria-disabled={pending}>
           {pending ? t("form.sending") : t("form.submit")}
         </button>
         <p className="small mt-0 contact-form-note">{t("form.note")}</p>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Icon } from "../Icon";
 
 /**
@@ -97,10 +98,12 @@ export function StackBar({ parts, format = String }: { parts: BarDatum[]; format
 }
 
 /** One "Needs attention" row: tinted icon tile, title and a short explanation. */
-export function AttentionRow({ kind, icon, title, sub }: { kind: "alert" | "warn" | "info"; icon: string; title: string; sub: string }) {
+export function AttentionRow({ kind, icon, title, sub, href }: { kind: "alert" | "warn" | "info"; icon: string; title: string; sub: string; href?: string }) {
   const tile = kind === "alert" ? "" : kind === "warn" ? " icon-tile-warm" : " icon-tile-info";
-  return (
-    <div className="card card-pad-sm card-flat row" style={{ gap: 12, alignItems: "flex-start" }}>
+  const className = "card card-pad-sm card-flat row";
+  const style = { gap: 12, alignItems: "flex-start" };
+  const body = (
+    <>
       <div className={`icon-tile icon-tile-sm${tile}`}>
         <Icon name={icon} size={16} />
       </div>
@@ -110,6 +113,15 @@ export function AttentionRow({ kind, icon, title, sub }: { kind: "alert" | "warn
           {sub}
         </div>
       </div>
+    </>
+  );
+  return href ? (
+    <Link href={href} className={className} style={{ ...style, display: "flex" }}>
+      {body}
+    </Link>
+  ) : (
+    <div className={className} style={style}>
+      {body}
     </div>
   );
 }

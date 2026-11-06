@@ -5,7 +5,9 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { SiteHeader } from "../components/SiteHeader";
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
-import { extras, faqGroups, money, plans, type Plan } from "../lib/content";
+import { extras, money, plans, type Plan } from "../lib/content";
+import { FaqAnswer } from "../components/FaqAnswer";
+import { findFaqItem } from "../lib/faq";
 import { createResubscribeCheckoutSession, getBillingStatus } from "../../lib/billing/trial-subscription.service";
 import { pageMetadata } from "../../i18n/metadata";
 import { authorizeAction } from "../../src/lib/authz";
@@ -106,11 +108,12 @@ export default async function PricingPage() {
   const billing = userId ? await getBillingStatus(userId) : null;
 
   const t = await getTranslations("pricing");
-  const tFaq = await getTranslations("guides.faq");
+  const tFaq = await getTranslations("faq.sections.pricing.items");
   const format = await getFormatter();
   const locale = (await getLocale()) as Locale;
 
-  const costGroup = faqGroups.find((g) => g.id === "cost");
+  // The most-asked pricing questions from /faq (same answers, one source).
+  const pricingFaq = (["trial", "afterPlan", "upgrade", "refund"] as const).map((id) => findFaqItem("pricing", id)!);
 
   const cellText = (c: Exclude<Cell, boolean>) =>
     "consults" in c
@@ -215,29 +218,19 @@ export default async function PricingPage() {
         <div className="wrap-read">
           <h2 className="display h-sec center">{t("faq.title")}</h2>
           <div className="stack" style={{ marginTop: 28 }}>
-            {costGroup?.questions.map((q) => (
-              <details className="acc" key={q}>
+            {pricingFaq.map((item) => (
+              <details className="acc faq-item" key={item.id}>
                 <summary>
-                  <span>{tFaq(`cost.items.${q}.q`)}</span>
+                  <span>{tFaq(`${item.id}.q`)}</span>
                 </summary>
-                <div className="acc-body">
-                  <p>
-                    {tFaq(`cost.items.${q}.a`, {
-                      app: money(plans[0].price, locale),
-                      guided: money(plans[1].price, locale),
-                      supported: money(plans[2].price, locale),
-                      extension: money(extras.extension.price, locale),
-                      consult: money(extras.consult.price, locale),
-                      trialDays: extras.trialDays,
-                      chargeDay: extras.trialDays + 1,
-                    })}
-                  </p>
+                <div className="acc-body prose">
+                  <FaqAnswer section="pricing" item={item} />
                 </div>
               </details>
             ))}
           </div>
           <p className="center" style={{ marginTop: 28 }}>
-            <Link className="link-arrow" href="/faq">
+            <Link className="link-arrow" href="/faq#pricing">
               {t("faq.all")}
               <Icon name="arrow-right" size={16} />
             </Link>
