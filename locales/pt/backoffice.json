@@ -421,33 +421,52 @@
       "note": "<b>Confirmar uma fase encerra a revisão.</b> Abra o processo e defina a fase — mesmo que seja a mesma — com um motivo breve. A alteração fica registada no histórico de fases do doente e no registo de auditoria."
     },
     "consultations": {
-      "notConnected": "<b>A marcação de consultas ainda não está ligada ao portal de clínicos.</b> Os números e as linhas abaixo são dados de demonstração do protótipo, para que possa ver como este separador vai funcionar.",
       "kpi": {
-        "upcoming": "Próximas esta semana",
-        "callsMonth": "Chamadas este mês",
-        "utilisation": "Ocupação de horários",
-        "utilisationSub": "objetivo 70–85%",
-        "rating": "Avaliação média dos doentes"
+        "requests": "Pedidos à sua espera",
+        "upcoming": "Próximas chamadas",
+        "awaitingPatient": "A aguardar o paciente",
+        "completed": "Chamadas concluídas"
       },
-      "upcoming": "Próximas consultas",
+      "requests": "Pedidos à sua espera",
+      "noRequests": "Não há pedidos à sua espera.",
+      "upcoming": "Próximas chamadas",
+      "noUpcoming": "Não há chamadas marcadas.",
+      "history": "Histórico",
+      "noHistory": "Ainda não há chamadas anteriores.",
+      "patientSaid": "Nota do paciente:",
+      "youSaid": "A sua mensagem:",
       "col": {
         "when": "Quando",
-        "patient": "Doente",
-        "stage": "Fase",
-        "type": "Tipo",
-        "language": "Idioma"
+        "patient": "Paciente",
+        "status": "Estado"
       },
-      "type": {
-        "followUp": "Acompanhamento",
-        "review": "Revisão de fase",
-        "first": "Primeira consulta"
+      "status": {
+        "requested": "Pedida",
+        "confirmed": "Confirmada",
+        "reschedule_proposed": "Novo horário enviado ao paciente",
+        "declined": "Recusada",
+        "cancelled": "Cancelada pelo paciente",
+        "completed": "Concluída"
       },
-      "quality": "Qualidade das consultas",
-      "qualityNote": "Medida com base no que os doentes relatam depois, não no volume de chamadas. Não incentivamos os clínicos com base no rendimento.",
-      "stat": {
-        "specificPlan": "\"Recebi um plano concreto\"",
-        "understoodSituation": "\"Compreenderam a minha situação\"",
-        "escalated": "Chamadas encaminhadas para um médico"
+      "respond": {
+        "accept": "Aceitar",
+        "other": "Sugerir outro horário ou recusar",
+        "note": "Mensagem para o paciente (opcional)",
+        "notePlaceholder": "Por exemplo: estou em consulta nessa manhã",
+        "newTime": "Nova data e hora",
+        "newTimeHint": "No seu fuso horário. Necessário apenas para sugerir outro horário.",
+        "reschedule": "Sugerir este horário",
+        "decline": "Recusar"
+      },
+      "errors": {
+        "not_signed_in": "Inicie sessão novamente.",
+        "forbidden": "Não pode fazer isso.",
+        "no_clinician": "Este paciente não tem um profissional de saúde atribuído.",
+        "invalid_time": "Escolha um novo horário com pelo menos uma hora de antecedência e nos próximos quatro meses.",
+        "invalid_note": "A sua mensagem é demasiado longa.",
+        "too_many": "Este paciente já tem demasiadas chamadas em aberto.",
+        "not_found": "Esta chamada já não pode ser alterada.",
+        "failed": "Algo correu mal. Tente novamente."
       }
     },
     "content": {

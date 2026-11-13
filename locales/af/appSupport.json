@@ -29,11 +29,47 @@
     "booked": "Bespreek",
     "noneYet": "Nog geen konsultasies nie",
     "mostPeopleWrong": "Die meeste mense doen een of twee dinge verkeerd — gewoonlik die spanning van die kleefband of hoeveel moeite hulle insit. 'n Klinikus sien dit gewoonlik in die eerste tien minute raak.",
-    "bookFirstCall": "Bespreek jou eerste oproep",
-    "bookingUnavailable": "Aanlyn besprekings is nog nie beskikbaar nie. Niks is vir jou bespreek nie.",
     "yourClinician": "Jou klinikus",
     "noClinician": "Nog geen klinikus toegewys nie",
-    "noClinicianBody": "Wanneer 'n klinikus aan jou toegewys word, verskyn hul naam hier."
+    "noClinicianBody": "Wanneer 'n klinikus aan jou toegewys word, verskyn hul naam hier.",
+    "bookingNeedsClinician": "U kan 'n oproep bespreek sodra 'n klinikus aan u toegewys is.",
+    "yourCalls": "U oproepe",
+    "withClinician": "Met {name}",
+    "rescheduleExplain": "U klinikus het hierdie nuwe tyd voorgestel. Aanvaar dit, of kanselleer en vra vir 'n ander.",
+    "clinicianSaid": "U klinikus:",
+    "youSaid": "U nota:",
+    "form": {
+      "intro": "Kies 'n tyd vir 'n oproep met {name}. U klinikus sal dit aanvaar, afwys of 'n ander tyd voorstel.",
+      "when": "Datum en tyd",
+      "whenHint": "In u eie tydsone. Minstens een uur van nou af.",
+      "note": "Waaroor wil u praat? (opsioneel)",
+      "notePlaceholder": "Byvoorbeeld: my taping, of 'n oefening waaroor ek onseker is",
+      "submit": "Versoek oproep",
+      "sending": "Stuur…",
+      "sent": "Versoek gestuur. U klinikus sal hier antwoord."
+    },
+    "actions": {
+      "acceptNewTime": "Aanvaar nuwe tyd",
+      "cancel": "Kanselleer oproep"
+    },
+    "status": {
+      "requested": "Wag vir klinikus",
+      "confirmed": "Bevestig",
+      "reschedule_proposed": "Nuwe tyd voorgestel",
+      "declined": "Afgewys",
+      "cancelled": "Gekanselleer",
+      "completed": "Voltooi"
+    },
+    "errors": {
+      "not_signed_in": "Meld asseblief weer aan.",
+      "forbidden": "U kan dit nie doen nie.",
+      "no_clinician": "Geen klinikus is nog aan u toegewys nie.",
+      "invalid_time": "Kies 'n tyd wat minstens een uur van nou af en binne die volgende vier maande is.",
+      "invalid_note": "U nota is te lank.",
+      "too_many": "U het reeds drie oproepe wat wag of bespreek is. Kanselleer een om nog een te versoek.",
+      "not_found": "Hierdie oproep kan nie meer verander word nie.",
+      "failed": "Iets het verkeerd geloop. Probeer asseblief weer."
+    }
   },
   "settings": {
     "meta": {

@@ -29,11 +29,47 @@
     "booked": "Booked",
     "noneYet": "No consultations yet",
     "mostPeopleWrong": "Most people are doing one or two things wrong — usually taping tension or effort level. A clinician normally spots it in the first ten minutes.",
-    "bookFirstCall": "Book your first call",
-    "bookingUnavailable": "Online booking isn't available yet. Nothing has been booked for you.",
     "yourClinician": "Your clinician",
     "noClinician": "No clinician assigned yet",
-    "noClinicianBody": "When a clinician is assigned to you, their name appears here."
+    "noClinicianBody": "When a clinician is assigned to you, their name appears here.",
+    "bookingNeedsClinician": "You can book a call once a clinician has been assigned to you.",
+    "yourCalls": "Your calls",
+    "withClinician": "With {name}",
+    "rescheduleExplain": "Your clinician suggested this new time. Accept it, or cancel and ask for another.",
+    "clinicianSaid": "Your clinician:",
+    "youSaid": "Your note:",
+    "form": {
+      "intro": "Choose a time for a call with {name}. They will accept it, decline it or suggest another time.",
+      "when": "Date and time",
+      "whenHint": "In your own time zone. At least one hour from now.",
+      "note": "What would you like to talk about? (optional)",
+      "notePlaceholder": "For example: my taping, or an exercise I am unsure about",
+      "submit": "Request call",
+      "sending": "Sending…",
+      "sent": "Request sent. Your clinician will reply here."
+    },
+    "actions": {
+      "acceptNewTime": "Accept new time",
+      "cancel": "Cancel call"
+    },
+    "status": {
+      "requested": "Waiting for clinician",
+      "confirmed": "Confirmed",
+      "reschedule_proposed": "New time suggested",
+      "declined": "Declined",
+      "cancelled": "Cancelled",
+      "completed": "Completed"
+    },
+    "errors": {
+      "not_signed_in": "Please sign in again.",
+      "forbidden": "You cannot do that.",
+      "no_clinician": "No clinician is assigned to you yet.",
+      "invalid_time": "Choose a time at least one hour from now and within the next four months.",
+      "invalid_note": "Your note is too long.",
+      "too_many": "You already have three calls waiting or booked. Cancel one to ask for another.",
+      "not_found": "This call can no longer be changed.",
+      "failed": "Something went wrong. Please try again."
+    }
   },
   "settings": {
     "meta": {

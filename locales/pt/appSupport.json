@@ -29,11 +29,47 @@
     "booked": "Marcadas",
     "noneYet": "Ainda não há consultas",
     "mostPeopleWrong": "A maioria das pessoas está a fazer uma ou duas coisas mal — normalmente a tensão da ligadura ou o nível de esforço. Um clínico costuma detetar isso nos primeiros dez minutos.",
-    "bookFirstCall": "Marque a sua primeira chamada",
-    "bookingUnavailable": "A marcação online ainda não está disponível. Nada foi marcado em seu nome.",
     "yourClinician": "O seu clínico",
     "noClinician": "Ainda não tem um clínico atribuído",
-    "noClinicianBody": "Quando lhe for atribuído um clínico, o nome dele aparecerá aqui."
+    "noClinicianBody": "Quando lhe for atribuído um clínico, o nome dele aparecerá aqui.",
+    "bookingNeedsClinician": "Poderá marcar uma chamada assim que lhe for atribuído um profissional de saúde.",
+    "yourCalls": "As suas chamadas",
+    "withClinician": "Com {name}",
+    "rescheduleExplain": "O seu profissional de saúde sugeriu este novo horário. Aceite-o, ou cancele e peça outro.",
+    "clinicianSaid": "O seu profissional de saúde:",
+    "youSaid": "A sua nota:",
+    "form": {
+      "intro": "Escolha um horário para uma chamada com {name}. Irá aceitar, recusar ou sugerir outro horário.",
+      "when": "Data e hora",
+      "whenHint": "No seu fuso horário. Pelo menos uma hora a partir de agora.",
+      "note": "Sobre o que gostaria de falar? (opcional)",
+      "notePlaceholder": "Por exemplo: a minha bandagem, ou um exercício em que tenho dúvidas",
+      "submit": "Pedir chamada",
+      "sending": "A enviar…",
+      "sent": "Pedido enviado. O seu profissional de saúde responderá aqui."
+    },
+    "actions": {
+      "acceptNewTime": "Aceitar novo horário",
+      "cancel": "Cancelar chamada"
+    },
+    "status": {
+      "requested": "A aguardar o profissional",
+      "confirmed": "Confirmada",
+      "reschedule_proposed": "Novo horário sugerido",
+      "declined": "Recusada",
+      "cancelled": "Cancelada",
+      "completed": "Concluída"
+    },
+    "errors": {
+      "not_signed_in": "Inicie sessão novamente.",
+      "forbidden": "Não pode fazer isso.",
+      "no_clinician": "Ainda não lhe foi atribuído um profissional de saúde.",
+      "invalid_time": "Escolha um horário com pelo menos uma hora de antecedência e nos próximos quatro meses.",
+      "invalid_note": "A sua nota é demasiado longa.",
+      "too_many": "Já tem três chamadas pendentes ou marcadas. Cancele uma para pedir outra.",
+      "not_found": "Esta chamada já não pode ser alterada.",
+      "failed": "Algo correu mal. Tente novamente."
+    }
   },
   "settings": {
     "meta": {

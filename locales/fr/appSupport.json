@@ -29,11 +29,47 @@
     "booked": "Réservées",
     "noneYet": "Pas encore de consultation",
     "mostPeopleWrong": "La plupart des gens font une ou deux erreurs — souvent la tension du bandage ou le niveau d'effort. Un clinicien le repère généralement dans les dix premières minutes.",
-    "bookFirstCall": "Réservez votre premier appel",
-    "bookingUnavailable": "La réservation en ligne n'est pas encore disponible. Rien n'a été réservé pour vous.",
     "yourClinician": "Votre clinicien",
     "noClinician": "Aucun clinicien ne vous a encore été attribué",
-    "noClinicianBody": "Lorsqu'un clinicien vous sera attribué, son nom apparaîtra ici."
+    "noClinicianBody": "Lorsqu'un clinicien vous sera attribué, son nom apparaîtra ici.",
+    "bookingNeedsClinician": "Vous pourrez réserver un appel dès qu’un clinicien vous aura été attribué.",
+    "yourCalls": "Vos appels",
+    "withClinician": "Avec {name}",
+    "rescheduleExplain": "Votre clinicien propose ce nouvel horaire. Acceptez-le, ou annulez et demandez-en un autre.",
+    "clinicianSaid": "Votre clinicien :",
+    "youSaid": "Votre note :",
+    "form": {
+      "intro": "Choisissez un horaire pour un appel avec {name}. Votre clinicien l’acceptera, le refusera ou proposera un autre horaire.",
+      "when": "Date et heure",
+      "whenHint": "Dans votre fuseau horaire. Au moins une heure à partir de maintenant.",
+      "note": "De quoi souhaitez-vous parler ? (facultatif)",
+      "notePlaceholder": "Par exemple : mon taping, ou un exercice dont je ne suis pas sûr",
+      "submit": "Demander un appel",
+      "sending": "Envoi…",
+      "sent": "Demande envoyée. Votre clinicien répondra ici."
+    },
+    "actions": {
+      "acceptNewTime": "Accepter le nouvel horaire",
+      "cancel": "Annuler l’appel"
+    },
+    "status": {
+      "requested": "En attente du clinicien",
+      "confirmed": "Confirmé",
+      "reschedule_proposed": "Nouvel horaire proposé",
+      "declined": "Refusé",
+      "cancelled": "Annulé",
+      "completed": "Terminé"
+    },
+    "errors": {
+      "not_signed_in": "Veuillez vous reconnecter.",
+      "forbidden": "Vous ne pouvez pas faire cela.",
+      "no_clinician": "Aucun clinicien ne vous a encore été attribué.",
+      "invalid_time": "Choisissez un horaire dans au moins une heure et dans les quatre prochains mois.",
+      "invalid_note": "Votre note est trop longue.",
+      "too_many": "Vous avez déjà trois appels en attente ou réservés. Annulez-en un pour en demander un autre.",
+      "not_found": "Cet appel ne peut plus être modifié.",
+      "failed": "Une erreur s’est produite. Veuillez réessayer."
+    }
   },
   "settings": {
     "meta": {

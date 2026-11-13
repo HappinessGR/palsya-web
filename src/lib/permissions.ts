@@ -15,12 +15,13 @@ export const APP_ROLES: readonly AppRole[] = ["patient", "clinician", "admin"];
 
 export type Permission =
   // Patient: only their own record.
-  | "self:programme" // own dashboard, sessions, progress, onboarding
+  | "self:programme" // own dashboard, sessions, progress, onboarding, booking a call with their clinician
   | "self:billing" // own trial / subscription / payment method
   // Clinician: only patients assigned to them (checked per record by assertCanAccessPatient).
   | "patients:assigned:read"
   | "patients:assigned:notes"
   | "patients:assigned:stage"
+  | "patients:assigned:consultations" // answer calls their patients ask for (src/lib/consultations.ts)
   // Admin.
   | "patients:all:read"
   | "users:read"
@@ -35,7 +36,7 @@ export type Permission =
 
 export const ROLE_PERMISSIONS: Record<AppRole, readonly Permission[]> = {
   patient: ["self:programme", "self:billing"],
-  clinician: ["patients:assigned:read", "patients:assigned:notes", "patients:assigned:stage"],
+  clinician: ["patients:assigned:read", "patients:assigned:notes", "patients:assigned:stage", "patients:assigned:consultations"],
   admin: [
     "patients:all:read",
     "users:read",

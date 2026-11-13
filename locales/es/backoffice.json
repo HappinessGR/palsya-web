@@ -421,33 +421,52 @@
       "note": "<b>Confirmar una fase cierra la revisión.</b> Abra la ficha y establezca la fase (aunque sea la misma) con un motivo breve. El cambio queda registrado en el historial de fases del paciente y en el registro de auditoría."
     },
     "consultations": {
-      "notConnected": "<b>La reserva de consultas aún no está conectada al portal para clínicos.</b> Las cifras y filas de abajo son datos de demostración del prototipo, para que pueda ver cómo funcionará esta pestaña.",
       "kpi": {
-        "upcoming": "Próximas esta semana",
-        "callsMonth": "Llamadas este mes",
-        "utilisation": "Ocupación de huecos",
-        "utilisationSub": "objetivo 70–85 %",
-        "rating": "Valoración media de pacientes"
+        "requests": "Solicitudes pendientes",
+        "upcoming": "Próximas llamadas",
+        "awaitingPatient": "Esperando al paciente",
+        "completed": "Llamadas realizadas"
       },
-      "upcoming": "Próximas consultas",
+      "requests": "Solicitudes pendientes",
+      "noRequests": "No tiene solicitudes pendientes.",
+      "upcoming": "Próximas llamadas",
+      "noUpcoming": "No hay próximas llamadas.",
+      "history": "Historial",
+      "noHistory": "Todavía no hay llamadas anteriores.",
+      "patientSaid": "Nota del paciente:",
+      "youSaid": "Su mensaje:",
       "col": {
         "when": "Cuándo",
         "patient": "Paciente",
-        "stage": "Fase",
-        "type": "Tipo",
-        "language": "Idioma"
+        "status": "Estado"
       },
-      "type": {
-        "followUp": "Seguimiento",
-        "review": "Revisión de fase",
-        "first": "Primera consulta"
+      "status": {
+        "requested": "Solicitada",
+        "confirmed": "Confirmada",
+        "reschedule_proposed": "Nuevo horario enviado al paciente",
+        "declined": "Rechazada",
+        "cancelled": "Cancelada por el paciente",
+        "completed": "Realizada"
       },
-      "quality": "Calidad de las consultas",
-      "qualityNote": "Se mide por lo que los pacientes informan después, no por el volumen de llamadas. No incentivamos a los clínicos por el rendimiento.",
-      "stat": {
-        "specificPlan": "«Obtuve un plan concreto»",
-        "understoodSituation": "«Entendieron mi situación»",
-        "escalated": "Llamadas derivadas a un médico"
+      "respond": {
+        "accept": "Aceptar",
+        "other": "Proponer otro horario o rechazar",
+        "note": "Mensaje para el paciente (opcional)",
+        "notePlaceholder": "Por ejemplo: esa mañana tengo consulta",
+        "newTime": "Nueva fecha y hora",
+        "newTimeHint": "En su propia zona horaria. Solo es necesario para proponer otro horario.",
+        "reschedule": "Proponer este horario",
+        "decline": "Rechazar"
+      },
+      "errors": {
+        "not_signed_in": "Inicie sesión de nuevo.",
+        "forbidden": "No puede hacer eso.",
+        "no_clinician": "Este paciente no tiene un profesional clínico asignado.",
+        "invalid_time": "Elija un nuevo horario con al menos una hora de antelación y dentro de los próximos cuatro meses.",
+        "invalid_note": "Su mensaje es demasiado largo.",
+        "too_many": "Este paciente ya tiene demasiadas llamadas abiertas.",
+        "not_found": "Esta llamada ya no se puede modificar.",
+        "failed": "Algo ha fallado. Inténtelo de nuevo."
       }
     },
     "content": {

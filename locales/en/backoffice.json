@@ -421,33 +421,52 @@
       "note": "<b>Confirming a stage clears the review.</b> Open the record and set the stage — even to the same one — with a short reason. The change is written to the patient's stage history and the audit log."
     },
     "consultations": {
-      "notConnected": "<b>Consultation booking isn't connected to the clinician portal yet.</b> The figures and rows below are the prototype's demonstration data, so you can see how this tab will work.",
       "kpi": {
-        "upcoming": "Upcoming this week",
-        "callsMonth": "Calls this month",
-        "utilisation": "Slot utilisation",
-        "utilisationSub": "target 70–85%",
-        "rating": "Mean patient rating"
+        "requests": "Requests waiting for you",
+        "upcoming": "Upcoming calls",
+        "awaitingPatient": "Waiting for the patient",
+        "completed": "Completed calls"
       },
-      "upcoming": "Upcoming consultations",
+      "requests": "Requests waiting for you",
+      "noRequests": "No requests are waiting for you.",
+      "upcoming": "Upcoming calls",
+      "noUpcoming": "No upcoming calls.",
+      "history": "History",
+      "noHistory": "No past calls yet.",
+      "patientSaid": "Patient's note:",
+      "youSaid": "Your message:",
       "col": {
         "when": "When",
         "patient": "Patient",
-        "stage": "Stage",
-        "type": "Type",
-        "language": "Language"
+        "status": "Status"
       },
-      "type": {
-        "followUp": "Follow-up",
-        "review": "Stage review",
-        "first": "First consultation"
+      "status": {
+        "requested": "Requested",
+        "confirmed": "Confirmed",
+        "reschedule_proposed": "New time sent to patient",
+        "declined": "Declined",
+        "cancelled": "Cancelled by patient",
+        "completed": "Completed"
       },
-      "quality": "Consultation quality",
-      "qualityNote": "Measured on what patients report afterwards, not on call volume. We do not incentivise clinicians on throughput.",
-      "stat": {
-        "specificPlan": "\"I got a specific plan\"",
-        "understoodSituation": "\"They understood my situation\"",
-        "escalated": "Calls escalated to a physician"
+      "respond": {
+        "accept": "Accept",
+        "other": "Suggest another time or decline",
+        "note": "Message to the patient (optional)",
+        "notePlaceholder": "For example: I am in clinic that morning",
+        "newTime": "New date and time",
+        "newTimeHint": "In your own time zone. Needed only to suggest another time.",
+        "reschedule": "Suggest this time",
+        "decline": "Decline"
+      },
+      "errors": {
+        "not_signed_in": "Please sign in again.",
+        "forbidden": "You cannot do that.",
+        "no_clinician": "This patient has no assigned clinician.",
+        "invalid_time": "Choose a new time at least one hour from now and within the next four months.",
+        "invalid_note": "Your message is too long.",
+        "too_many": "This patient already has too many open calls.",
+        "not_found": "This call can no longer be changed.",
+        "failed": "Something went wrong. Please try again."
       }
     },
     "content": {

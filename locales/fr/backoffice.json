@@ -421,33 +421,52 @@
       "note": "<b>Confirmer une étape clôt la revue.</b> Ouvrez le dossier et définissez l'étape — même si c'est la même — avec un bref motif. La modification est consignée dans l'historique des étapes du patient et dans le journal d'audit."
     },
     "consultations": {
-      "notConnected": "<b>La prise de rendez-vous n'est pas encore reliée au portail clinicien.</b> Les chiffres et les lignes ci-dessous sont les données de démonstration du prototype, pour que vous puissiez voir comment cet onglet fonctionnera.",
       "kpi": {
-        "upcoming": "À venir cette semaine",
-        "callsMonth": "Appels ce mois-ci",
-        "utilisation": "Taux d'occupation des créneaux",
-        "utilisationSub": "objectif 70–85 %",
-        "rating": "Note moyenne des patients"
+        "requests": "Demandes en attente",
+        "upcoming": "Appels à venir",
+        "awaitingPatient": "En attente du patient",
+        "completed": "Appels terminés"
       },
-      "upcoming": "Consultations à venir",
+      "requests": "Demandes en attente de votre réponse",
+      "noRequests": "Aucune demande n’attend votre réponse.",
+      "upcoming": "Appels à venir",
+      "noUpcoming": "Aucun appel à venir.",
+      "history": "Historique",
+      "noHistory": "Aucun appel passé pour l’instant.",
+      "patientSaid": "Note du patient :",
+      "youSaid": "Votre message :",
       "col": {
         "when": "Quand",
         "patient": "Patient",
-        "stage": "Étape",
-        "type": "Type",
-        "language": "Langue"
+        "status": "Statut"
       },
-      "type": {
-        "followUp": "Suivi",
-        "review": "Revue d'étape",
-        "first": "Première consultation"
+      "status": {
+        "requested": "Demandé",
+        "confirmed": "Confirmé",
+        "reschedule_proposed": "Nouvel horaire envoyé au patient",
+        "declined": "Refusé",
+        "cancelled": "Annulé par le patient",
+        "completed": "Terminé"
       },
-      "quality": "Qualité des consultations",
-      "qualityNote": "Mesurée sur ce que les patients rapportent ensuite, pas sur le volume d'appels. Nous ne rémunérons pas les cliniciens au rendement.",
-      "stat": {
-        "specificPlan": "« J'ai obtenu un plan précis »",
-        "understoodSituation": "« Ils ont compris ma situation »",
-        "escalated": "Appels escaladés vers un médecin"
+      "respond": {
+        "accept": "Accepter",
+        "other": "Proposer un autre horaire ou refuser",
+        "note": "Message au patient (facultatif)",
+        "notePlaceholder": "Par exemple : je suis en consultation ce matin-là",
+        "newTime": "Nouvelle date et heure",
+        "newTimeHint": "Dans votre fuseau horaire. Nécessaire uniquement pour proposer un autre horaire.",
+        "reschedule": "Proposer cet horaire",
+        "decline": "Refuser"
+      },
+      "errors": {
+        "not_signed_in": "Veuillez vous reconnecter.",
+        "forbidden": "Vous ne pouvez pas faire cela.",
+        "no_clinician": "Ce patient n’a pas de clinicien attribué.",
+        "invalid_time": "Choisissez un nouvel horaire dans au moins une heure et dans les quatre prochains mois.",
+        "invalid_note": "Votre message est trop long.",
+        "too_many": "Ce patient a déjà trop d’appels en cours.",
+        "not_found": "Cet appel ne peut plus être modifié.",
+        "failed": "Une erreur s’est produite. Veuillez réessayer."
       }
     },
     "content": {

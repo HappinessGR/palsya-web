@@ -49,6 +49,15 @@ export const consentTypeEnum = pgEnum('consent_type', [
   'terms_of_service',
 ]);
 
+// A consultation request's state (src/db/schema/consultations.ts explains each value).
+export const consultationStatusEnum = pgEnum('consultation_status', [
+  'requested',
+  'confirmed',
+  'reschedule_proposed',
+  'declined',
+  'cancelled',
+]);
+
 // Spec 5.4 preferences.
 export const textSizeEnum = pgEnum('text_size', ['normal', 'large', 'xl']);
 

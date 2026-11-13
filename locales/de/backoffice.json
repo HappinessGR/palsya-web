@@ -421,33 +421,52 @@
       "note": "<b>Wenn Sie eine Phase bestätigen, ist die Überprüfung erledigt.</b> Öffnen Sie die Akte und legen Sie die Phase fest — auch wenn es dieselbe ist — mit einer kurzen Begründung. Die Änderung wird im Phasenverlauf und im Audit-Log festgehalten."
     },
     "consultations": {
-      "notConnected": "<b>Die Terminbuchung für Beratungen ist noch nicht mit dem Portal für Fachkräfte verbunden.</b> Die Zahlen und Zeilen unten sind Demodaten des Prototyps, damit Sie sehen, wie dieser Tab funktionieren wird.",
       "kpi": {
-        "upcoming": "Anstehend diese Woche",
-        "callsMonth": "Anrufe diesen Monat",
-        "utilisation": "Auslastung der Termine",
-        "utilisationSub": "Ziel 70–85 %",
-        "rating": "Durchschnittliche Patientenbewertung"
+        "requests": "Offene Anfragen",
+        "upcoming": "Anstehende Gespräche",
+        "awaitingPatient": "Wartet auf Patient/in",
+        "completed": "Abgeschlossene Gespräche"
       },
-      "upcoming": "Anstehende Beratungen",
+      "requests": "Anfragen, die auf Sie warten",
+      "noRequests": "Es warten keine Anfragen auf Sie.",
+      "upcoming": "Anstehende Gespräche",
+      "noUpcoming": "Keine anstehenden Gespräche.",
+      "history": "Verlauf",
+      "noHistory": "Noch keine vergangenen Gespräche.",
+      "patientSaid": "Notiz der Patientin / des Patienten:",
+      "youSaid": "Ihre Nachricht:",
       "col": {
         "when": "Wann",
         "patient": "Patient/in",
-        "stage": "Phase",
-        "type": "Typ",
-        "language": "Sprache"
+        "status": "Status"
       },
-      "type": {
-        "followUp": "Folgetermin",
-        "review": "Phasenüberprüfung",
-        "first": "Erstberatung"
+      "status": {
+        "requested": "Angefragt",
+        "confirmed": "Bestätigt",
+        "reschedule_proposed": "Neuer Termin an Patient/in gesendet",
+        "declined": "Abgelehnt",
+        "cancelled": "Von Patient/in abgesagt",
+        "completed": "Abgeschlossen"
       },
-      "quality": "Beratungsqualität",
-      "qualityNote": "Gemessen an dem, was Patienten anschließend berichten, nicht am Anrufvolumen. Wir vergüten Fachkräfte nicht nach Durchsatz.",
-      "stat": {
-        "specificPlan": "„Ich habe einen konkreten Plan bekommen“",
-        "understoodSituation": "„Sie haben meine Situation verstanden“",
-        "escalated": "An eine Ärztin oder einen Arzt weitergeleitete Anrufe"
+      "respond": {
+        "accept": "Annehmen",
+        "other": "Anderen Termin vorschlagen oder ablehnen",
+        "note": "Nachricht an die Patientin / den Patienten (optional)",
+        "notePlaceholder": "Zum Beispiel: An diesem Vormittag habe ich Sprechstunde",
+        "newTime": "Neues Datum und neue Uhrzeit",
+        "newTimeHint": "In Ihrer eigenen Zeitzone. Nur nötig, um einen anderen Termin vorzuschlagen.",
+        "reschedule": "Diesen Termin vorschlagen",
+        "decline": "Ablehnen"
+      },
+      "errors": {
+        "not_signed_in": "Bitte melden Sie sich erneut an.",
+        "forbidden": "Das ist nicht erlaubt.",
+        "no_clinician": "Dieser Patientin / diesem Patienten ist niemand zugewiesen.",
+        "invalid_time": "Wählen Sie einen neuen Termin, der frühestens in einer Stunde und innerhalb der nächsten vier Monate liegt.",
+        "invalid_note": "Ihre Nachricht ist zu lang.",
+        "too_many": "Für diese Patientin / diesen Patienten sind bereits zu viele Gespräche offen.",
+        "not_found": "Dieses Gespräch kann nicht mehr geändert werden.",
+        "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
       }
     },
     "content": {

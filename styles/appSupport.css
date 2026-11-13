@@ -10,3 +10,7 @@
 .bo-tab:hover { color: var(--ink); }
 .bo-tab[aria-selected="true"], .bo-tab[aria-current="page"] { color: var(--brand-ink); border-bottom-color: var(--brand); }
 
+
+/* One consultation in a list (patient consults page and clinician portal). */
+.consult-row { padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); display: grid; gap: 6px; }
+.consult-row p { margin: 0; }

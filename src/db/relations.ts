@@ -17,6 +17,7 @@ export const dbRelations = defineRelations(schema, (r) => ({
     consentRecords: r.many.consentRecords({ from: r.users.id, to: r.consentRecords.userId }),
     reviewedPhaseAssignments: r.many.phaseAssignments({ from: r.users.id, to: r.phaseAssignments.reviewedByStaffId }),
     authoredNotes: r.many.clinicianNotes({ from: r.users.id, to: r.clinicianNotes.authorId }),
+    clinicianConsultations: r.many.consultations({ from: r.users.id, to: r.consultations.clinicianId }),
   },
   patientProfiles: {
     user: r.one.users({ from: r.patientProfiles.userId, to: r.users.id }),
@@ -29,6 +30,7 @@ export const dbRelations = defineRelations(schema, (r) => ({
     preferences: r.one.patientPreferences({ from: r.patientProfiles.id, to: r.patientPreferences.patientProfileId }),
     dailySessions: r.many.dailySessions({ from: r.patientProfiles.id, to: r.dailySessions.patientProfileId }),
     clinicianNotes: r.many.clinicianNotes({ from: r.patientProfiles.id, to: r.clinicianNotes.patientProfileId }),
+    consultations: r.many.consultations({ from: r.patientProfiles.id, to: r.consultations.patientProfileId }),
   },
   assessmentResponses: {
     patientProfile: r.one.patientProfiles({ from: r.assessmentResponses.patientProfileId, to: r.patientProfiles.id }),
@@ -104,6 +106,10 @@ export const dbRelations = defineRelations(schema, (r) => ({
   clinicianNotes: {
     patientProfile: r.one.patientProfiles({ from: r.clinicianNotes.patientProfileId, to: r.patientProfiles.id }),
     author: r.one.users({ from: r.clinicianNotes.authorId, to: r.users.id }),
+  },
+  consultations: {
+    patientProfile: r.one.patientProfiles({ from: r.consultations.patientProfileId, to: r.patientProfiles.id }),
+    clinician: r.one.users({ from: r.consultations.clinicianId, to: r.users.id }),
   },
   activityLog: {
     user: r.one.users({ from: r.activityLog.userId, to: r.users.id }),

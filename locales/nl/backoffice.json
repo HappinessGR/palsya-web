@@ -421,33 +421,52 @@
       "note": "<b>Een fase bevestigen sluit de beoordeling af.</b> Open het dossier en stel de fase in — ook als die hetzelfde blijft — met een korte reden. De wijziging wordt vastgelegd in de fasegeschiedenis van de patiënt en in de auditlog."
     },
     "consultations": {
-      "notConnected": "<b>Het boeken van consulten is nog niet gekoppeld aan het portaal voor behandelaars.</b> De cijfers en rijen hieronder zijn demonstratiegegevens van het prototype, zodat u kunt zien hoe dit tabblad gaat werken.",
       "kpi": {
-        "upcoming": "Gepland voor deze week",
-        "callsMonth": "Gesprekken deze maand",
-        "utilisation": "Bezetting van tijdsloten",
-        "utilisationSub": "doel 70–85%",
-        "rating": "Gemiddelde beoordeling door patiënten"
+        "requests": "Aanvragen die op u wachten",
+        "upcoming": "Komende gesprekken",
+        "awaitingPatient": "Wacht op de patiënt",
+        "completed": "Afgeronde gesprekken"
       },
-      "upcoming": "Komende consulten",
+      "requests": "Aanvragen die op u wachten",
+      "noRequests": "Er wachten geen aanvragen op u.",
+      "upcoming": "Komende gesprekken",
+      "noUpcoming": "Geen komende gesprekken.",
+      "history": "Geschiedenis",
+      "noHistory": "Nog geen eerdere gesprekken.",
+      "patientSaid": "Notitie van de patiënt:",
+      "youSaid": "Uw bericht:",
       "col": {
         "when": "Wanneer",
         "patient": "Patiënt",
-        "stage": "Fase",
-        "type": "Type",
-        "language": "Taal"
+        "status": "Status"
       },
-      "type": {
-        "followUp": "Vervolgconsult",
-        "review": "Fasebeoordeling",
-        "first": "Eerste consult"
+      "status": {
+        "requested": "Aangevraagd",
+        "confirmed": "Bevestigd",
+        "reschedule_proposed": "Nieuw tijdstip naar patiënt gestuurd",
+        "declined": "Afgewezen",
+        "cancelled": "Geannuleerd door patiënt",
+        "completed": "Afgerond"
       },
-      "quality": "Kwaliteit van consulten",
-      "qualityNote": "Gemeten aan wat patiënten achteraf rapporteren, niet aan het aantal gesprekken. We belonen behandelaars niet op basis van productie.",
-      "stat": {
-        "specificPlan": "\"Ik kreeg een concreet plan\"",
-        "understoodSituation": "\"Ze begrepen mijn situatie\"",
-        "escalated": "Gesprekken doorverwezen naar een arts"
+      "respond": {
+        "accept": "Accepteren",
+        "other": "Ander tijdstip voorstellen of afwijzen",
+        "note": "Bericht aan de patiënt (optioneel)",
+        "notePlaceholder": "Bijvoorbeeld: ik heb die ochtend spreekuur",
+        "newTime": "Nieuwe datum en tijd",
+        "newTimeHint": "In uw eigen tijdzone. Alleen nodig om een ander tijdstip voor te stellen.",
+        "reschedule": "Dit tijdstip voorstellen",
+        "decline": "Afwijzen"
+      },
+      "errors": {
+        "not_signed_in": "Log opnieuw in.",
+        "forbidden": "Dat is niet toegestaan.",
+        "no_clinician": "Deze patiënt heeft geen toegewezen behandelaar.",
+        "invalid_time": "Kies een nieuw tijdstip dat minstens één uur vanaf nu en binnen vier maanden ligt.",
+        "invalid_note": "Uw bericht is te lang.",
+        "too_many": "Deze patiënt heeft al te veel openstaande gesprekken.",
+        "not_found": "Dit gesprek kan niet meer worden gewijzigd.",
+        "failed": "Er is iets misgegaan. Probeer het opnieuw."
       }
     },
     "content": {

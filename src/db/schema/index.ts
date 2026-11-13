@@ -90,3 +90,4 @@ export * from './daily-sessions';
 export * from './password-reset';
 export * from './clinical-notes';
 export * from './site-text';
+export * from './consultations';

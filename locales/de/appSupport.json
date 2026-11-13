@@ -29,11 +29,47 @@
     "booked": "Gebucht",
     "noneYet": "Noch keine Beratungen",
     "mostPeopleWrong": "Die meisten Menschen machen ein oder zwei Dinge falsch — meist die Spannung beim Tapen oder das Anstrengungsniveau. Eine Fachperson bemerkt das normalerweise in den ersten zehn Minuten.",
-    "bookFirstCall": "Buchen Sie Ihr erstes Gespräch",
-    "bookingUnavailable": "Die Online-Buchung ist noch nicht verfügbar. Für Sie wurde nichts gebucht.",
     "yourClinician": "Ihre behandelnde Fachperson",
     "noClinician": "Ihnen ist noch keine Fachperson zugewiesen",
-    "noClinicianBody": "Sobald Ihnen eine Fachperson zugewiesen ist, erscheint ihr Name hier."
+    "noClinicianBody": "Sobald Ihnen eine Fachperson zugewiesen ist, erscheint ihr Name hier.",
+    "bookingNeedsClinician": "Sie können ein Gespräch buchen, sobald Ihnen eine Behandlerin oder ein Behandler zugewiesen wurde.",
+    "yourCalls": "Ihre Gespräche",
+    "withClinician": "Mit {name}",
+    "rescheduleExplain": "Ihre Behandlerin oder Ihr Behandler schlägt diesen neuen Termin vor. Nehmen Sie ihn an oder sagen Sie ab und fragen Sie einen anderen an.",
+    "clinicianSaid": "Ihre Behandlerin / Ihr Behandler:",
+    "youSaid": "Ihre Notiz:",
+    "form": {
+      "intro": "Wählen Sie einen Termin für ein Gespräch mit {name}. Der Termin wird angenommen, abgelehnt oder es wird ein anderer vorgeschlagen.",
+      "when": "Datum und Uhrzeit",
+      "whenHint": "In Ihrer eigenen Zeitzone. Frühestens in einer Stunde.",
+      "note": "Worüber möchten Sie sprechen? (optional)",
+      "notePlaceholder": "Zum Beispiel: mein Taping oder eine Übung, bei der ich unsicher bin",
+      "submit": "Gespräch anfragen",
+      "sending": "Wird gesendet…",
+      "sent": "Anfrage gesendet. Die Antwort erscheint hier."
+    },
+    "actions": {
+      "acceptNewTime": "Neuen Termin annehmen",
+      "cancel": "Gespräch absagen"
+    },
+    "status": {
+      "requested": "Wartet auf Antwort",
+      "confirmed": "Bestätigt",
+      "reschedule_proposed": "Neuer Termin vorgeschlagen",
+      "declined": "Abgelehnt",
+      "cancelled": "Abgesagt",
+      "completed": "Abgeschlossen"
+    },
+    "errors": {
+      "not_signed_in": "Bitte melden Sie sich erneut an.",
+      "forbidden": "Das ist nicht erlaubt.",
+      "no_clinician": "Ihnen wurde noch keine Behandlerin und kein Behandler zugewiesen.",
+      "invalid_time": "Wählen Sie einen Termin, der frühestens in einer Stunde und innerhalb der nächsten vier Monate liegt.",
+      "invalid_note": "Ihre Notiz ist zu lang.",
+      "too_many": "Sie haben bereits drei offene oder gebuchte Gespräche. Sagen Sie eines ab, um ein weiteres anzufragen.",
+      "not_found": "Dieses Gespräch kann nicht mehr geändert werden.",
+      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    }
   },
   "settings": {
     "meta": {

@@ -29,11 +29,47 @@
     "booked": "Reservadas",
     "noneYet": "Aún no hay consultas",
     "mostPeopleWrong": "La mayoría de las personas hacen mal una o dos cosas — normalmente la tensión del vendaje o el nivel de esfuerzo. Un clínico suele detectarlo en los primeros diez minutos.",
-    "bookFirstCall": "Reserva tu primera llamada",
-    "bookingUnavailable": "La reserva en línea aún no está disponible. No se ha reservado nada a tu nombre.",
     "yourClinician": "Tu profesional clínico",
     "noClinician": "Aún no tienes un profesional clínico asignado",
-    "noClinicianBody": "Cuando se te asigne un profesional clínico, su nombre aparecerá aquí."
+    "noClinicianBody": "Cuando se te asigne un profesional clínico, su nombre aparecerá aquí.",
+    "bookingNeedsClinician": "Podrá reservar una llamada cuando se le haya asignado un profesional clínico.",
+    "yourCalls": "Sus llamadas",
+    "withClinician": "Con {name}",
+    "rescheduleExplain": "Su profesional clínico ha propuesto este nuevo horario. Acéptelo, o cancele y pida otro.",
+    "clinicianSaid": "Su profesional clínico:",
+    "youSaid": "Su nota:",
+    "form": {
+      "intro": "Elija un horario para una llamada con {name}. Lo aceptará, lo rechazará o propondrá otro horario.",
+      "when": "Fecha y hora",
+      "whenHint": "En su propia zona horaria. Al menos una hora a partir de ahora.",
+      "note": "¿De qué le gustaría hablar? (opcional)",
+      "notePlaceholder": "Por ejemplo: mi vendaje, o un ejercicio del que no estoy seguro",
+      "submit": "Solicitar llamada",
+      "sending": "Enviando…",
+      "sent": "Solicitud enviada. Su profesional clínico responderá aquí."
+    },
+    "actions": {
+      "acceptNewTime": "Aceptar nuevo horario",
+      "cancel": "Cancelar llamada"
+    },
+    "status": {
+      "requested": "Esperando al profesional",
+      "confirmed": "Confirmada",
+      "reschedule_proposed": "Nuevo horario propuesto",
+      "declined": "Rechazada",
+      "cancelled": "Cancelada",
+      "completed": "Realizada"
+    },
+    "errors": {
+      "not_signed_in": "Inicie sesión de nuevo.",
+      "forbidden": "No puede hacer eso.",
+      "no_clinician": "Todavía no se le ha asignado un profesional clínico.",
+      "invalid_time": "Elija un horario con al menos una hora de antelación y dentro de los próximos cuatro meses.",
+      "invalid_note": "Su nota es demasiado larga.",
+      "too_many": "Ya tiene tres llamadas pendientes o reservadas. Cancele una para solicitar otra.",
+      "not_found": "Esta llamada ya no se puede modificar.",
+      "failed": "Algo ha fallado. Inténtelo de nuevo."
+    }
   },
   "settings": {
     "meta": {

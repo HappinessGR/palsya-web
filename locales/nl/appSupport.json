@@ -29,11 +29,47 @@
     "booked": "Geboekt",
     "noneYet": "Nog geen consulten",
     "mostPeopleWrong": "De meeste mensen doen een of twee dingen verkeerd — meestal de spanning van de tape of hoeveel kracht ze zetten. Een behandelaar ziet dat meestal in de eerste tien minuten.",
-    "bookFirstCall": "Boek je eerste gesprek",
-    "bookingUnavailable": "Online boeken is nog niet beschikbaar. Er is niets voor je geboekt.",
     "yourClinician": "Je behandelaar",
     "noClinician": "Nog geen behandelaar toegewezen",
-    "noClinicianBody": "Zodra er een behandelaar aan je is toegewezen, verschijnt de naam hier."
+    "noClinicianBody": "Zodra er een behandelaar aan je is toegewezen, verschijnt de naam hier.",
+    "bookingNeedsClinician": "U kunt een gesprek boeken zodra er een behandelaar aan u is toegewezen.",
+    "yourCalls": "Uw gesprekken",
+    "withClinician": "Met {name}",
+    "rescheduleExplain": "Uw behandelaar stelt dit nieuwe tijdstip voor. Accepteer het, of annuleer en vraag een ander tijdstip aan.",
+    "clinicianSaid": "Uw behandelaar:",
+    "youSaid": "Uw notitie:",
+    "form": {
+      "intro": "Kies een tijdstip voor een gesprek met {name}. Uw behandelaar accepteert het, wijst het af of stelt een ander tijdstip voor.",
+      "when": "Datum en tijd",
+      "whenHint": "In uw eigen tijdzone. Minstens één uur vanaf nu.",
+      "note": "Waar wilt u over praten? (optioneel)",
+      "notePlaceholder": "Bijvoorbeeld: mijn taping, of een oefening waarover ik twijfel",
+      "submit": "Gesprek aanvragen",
+      "sending": "Verzenden…",
+      "sent": "Aanvraag verzonden. Uw behandelaar reageert hier."
+    },
+    "actions": {
+      "acceptNewTime": "Nieuw tijdstip accepteren",
+      "cancel": "Gesprek annuleren"
+    },
+    "status": {
+      "requested": "Wacht op behandelaar",
+      "confirmed": "Bevestigd",
+      "reschedule_proposed": "Nieuw tijdstip voorgesteld",
+      "declined": "Afgewezen",
+      "cancelled": "Geannuleerd",
+      "completed": "Afgerond"
+    },
+    "errors": {
+      "not_signed_in": "Log opnieuw in.",
+      "forbidden": "Dat is niet toegestaan.",
+      "no_clinician": "Er is nog geen behandelaar aan u toegewezen.",
+      "invalid_time": "Kies een tijdstip dat minstens één uur vanaf nu en binnen vier maanden ligt.",
+      "invalid_note": "Uw notitie is te lang.",
+      "too_many": "U heeft al drie gesprekken in afwachting of geboekt. Annuleer er één om een nieuw gesprek aan te vragen.",
+      "not_found": "Dit gesprek kan niet meer worden gewijzigd.",
+      "failed": "Er is iets misgegaan. Probeer het opnieuw."
+    }
   },
   "settings": {
     "meta": {

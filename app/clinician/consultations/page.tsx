@@ -1,96 +1,170 @@
+import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../../i18n/metadata";
-import { localeNames } from "../../../i18n/config";
 import { requirePagePermission } from "../../../src/lib/authz";
-import { Icon } from "../../components/Icon";
-import { CardTitle, Kpi, StageBadge } from "../../components/backoffice/ui";
-import { fromToday } from "../../components/backoffice/format";
+import { listClinicianConsultations, nowMs, type ClinicianConsultation, type ConsultationStatus } from "../../../src/lib/consultations";
+import { Kpi, StageBadge } from "../../components/backoffice/ui";
+import { LocalDateTime } from "../../components/LocalDateTime";
+import { RespondForm } from "./RespondForm";
 
 export async function generateMetadata() {
   return pageMetadata("backoffice.clinician.meta");
 }
 
-// Demonstration rows: consultation booking has no table in the database yet,
-// so nothing here is a real patient. Initials only, like the prototype.
-const DEMO_UPCOMING = [
-  { day: 0, time: "10:30", who: "M. Nowak", stage: 2, type: "followUp", lang: "en" },
-  { day: 0, time: "14:00", who: "S. de Vries", stage: 3, type: "review", lang: "nl" },
-  { day: 1, time: "09:15", who: "T. Ferreira", stage: 1, type: "first", lang: "pt" },
-  { day: 2, time: "11:45", who: "K. Müller", stage: 4, type: "followUp", lang: "de" },
-  { day: 3, time: "16:30", who: "E. García", stage: 3, type: "review", lang: "es" },
-] as const;
+const BADGE: Record<ConsultationStatus | "completed", string> = {
+  requested: "badge-warn",
+  confirmed: "badge-ok",
+  reschedule_proposed: "badge-info",
+  declined: "badge-alert",
+  cancelled: "badge-outline",
+  completed: "badge-brand",
+};
 
-/** Clinician portal — Consultations (demonstration data until booking is connected). */
+const HISTORY_LIMIT = 30;
+
+/**
+ * Clinician portal — Consultations: the calls patients have asked this
+ * clinician for. Requests are answered here (accept, decline or propose
+ * another time); confirmed calls can still be moved or declined.
+ */
 export default async function ClinicianConsultationsPage() {
-  await requirePagePermission("patients:assigned:read");
+  const actor = await requirePagePermission("patients:assigned:consultations");
   const t = await getTranslations("backoffice");
   const tp = await getTranslations("programme");
   const format = await getFormatter();
-  const demo = t("common.demo");
-  const when = (day: number, time: string) =>
-    `${format.dateTime(fromToday(day), { weekday: "short", day: "numeric", month: "short" })} · ${time}`;
+  const all = await listClinicianConsultations(actor);
+
+  const now = nowMs();
+  const isPast = (c: ClinicianConsultation) => c.scheduledAt.getTime() <= now;
+  const requests = all.filter((c) => c.status === "requested");
+  const upcoming = all.filter((c) => !isPast(c) && (c.status === "confirmed" || c.status === "reschedule_proposed"));
+  const history = all
+    .filter((c) => !requests.includes(c) && !upcoming.includes(c))
+    .reverse()
+    .slice(0, HISTORY_LIMIT);
+  const completed = all.filter((c) => c.status === "confirmed" && isPast(c)).length;
+  const n = (v: number) => format.number(v);
+
+  const patient = (c: ClinicianConsultation) => (
+    <>
+      <Link href={`/clinician/patients/${c.patientProfileId}`} className="strong">
+        {c.patientName}
+      </Link>{" "}
+      {c.stage ? <StageBadge stage={c.stage} name={tp(`stages.${c.stage}.name`)} /> : null}
+    </>
+  );
+  const badge = (c: ClinicianConsultation) => {
+    const status = c.status === "confirmed" && isPast(c) ? "completed" : c.status;
+    return <span className={`badge ${BADGE[status]}`}>{t(`clinician.consultations.status.${status}`)}</span>;
+  };
 
   return (
     <>
-      <div className="note note-warn">
-        <Icon name="info" size={19} className="note-icon" />
-        <div>{t.rich("clinician.consultations.notConnected", { b: (c) => <b>{c}</b> })}</div>
-      </div>
-
-      <div className="bo-kpis" style={{ marginTop: "var(--s-5)" }}>
-        <Kpi n={String(DEMO_UPCOMING.length)} label={t("clinician.consultations.kpi.upcoming")} />
-        <Kpi n="31" label={t("clinician.consultations.kpi.callsMonth")} />
-        <Kpi n="78%" label={t("clinician.consultations.kpi.utilisation")} delta={t("clinician.consultations.kpi.utilisationSub")} />
-        <Kpi n="4.7" label={t("clinician.consultations.kpi.rating")} />
+      <div className="bo-kpis">
+        <Kpi n={n(requests.length)} label={t("clinician.consultations.kpi.requests")} />
+        <Kpi n={n(upcoming.filter((c) => c.status === "confirmed").length)} label={t("clinician.consultations.kpi.upcoming")} />
+        <Kpi n={n(upcoming.filter((c) => c.status === "reschedule_proposed").length)} label={t("clinician.consultations.kpi.awaitingPatient")} />
+        <Kpi n={n(completed)} label={t("clinician.consultations.kpi.completed")} />
       </div>
 
       <div className="card card-pad-lg bo-section">
-        <CardTitle demo={demo}>{t("clinician.consultations.upcoming")}</CardTitle>
-        <div className="tbl-wrap" style={{ marginTop: 14 }}>
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th>{t("clinician.consultations.col.when")}</th>
-                <th>{t("clinician.consultations.col.patient")}</th>
-                <th>{t("clinician.consultations.col.stage")}</th>
-                <th>{t("clinician.consultations.col.type")}</th>
-                <th>{t("clinician.consultations.col.language")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DEMO_UPCOMING.map((c) => (
-                <tr key={`${c.day}-${c.time}`}>
-                  <td className="small strong">{when(c.day, c.time)}</td>
-                  <td className="small">{c.who}</td>
-                  <td>
-                    <StageBadge stage={c.stage} name={tp(`stages.${c.stage}.name`)} />
-                  </td>
-                  <td className="small">{t(`clinician.consultations.type.${c.type}`)}</td>
-                  <td className="small muted">{localeNames[c.lang]}</td>
+        <h3 className="h-card">{t("clinician.consultations.requests")}</h3>
+        {requests.length === 0 ? (
+          <p className="small muted" style={{ marginTop: 12 }}>
+            {t("clinician.consultations.noRequests")}
+          </p>
+        ) : (
+          <div className="stack-sm" style={{ marginTop: 14 }}>
+            {requests.map((c) => (
+              <div key={c.id} className="consult-row">
+                <div className="row-between" style={{ flexWrap: "wrap", gap: 8 }}>
+                  <div>{patient(c)}</div>
+                  <div className="small strong">
+                    <LocalDateTime iso={c.scheduledAt.toISOString()} />
+                  </div>
+                </div>
+                {c.patientNote && (
+                  <p className="small">
+                    <span className="muted">{t("clinician.consultations.patientSaid")}</span> {c.patientNote}
+                  </p>
+                )}
+                <div style={{ marginTop: 10 }}>
+                  <RespondForm consultationId={c.id} canAccept />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="card card-pad-lg bo-section">
+        <h3 className="h-card">{t("clinician.consultations.upcoming")}</h3>
+        {upcoming.length === 0 ? (
+          <p className="small muted" style={{ marginTop: 12 }}>
+            {t("clinician.consultations.noUpcoming")}
+          </p>
+        ) : (
+          <div className="stack-sm" style={{ marginTop: 14 }}>
+            {upcoming.map((c) => (
+              <div key={c.id} className="consult-row">
+                <div className="row-between" style={{ flexWrap: "wrap", gap: 8 }}>
+                  <div>{patient(c)}</div>
+                  <div className="row" style={{ gap: 10 }}>
+                    <span className="small strong">
+                      <LocalDateTime iso={c.scheduledAt.toISOString()} />
+                    </span>
+                    {badge(c)}
+                  </div>
+                </div>
+                {c.patientNote && (
+                  <p className="small">
+                    <span className="muted">{t("clinician.consultations.patientSaid")}</span> {c.patientNote}
+                  </p>
+                )}
+                {c.clinicianNote && (
+                  <p className="small">
+                    <span className="muted">{t("clinician.consultations.youSaid")}</span> {c.clinicianNote}
+                  </p>
+                )}
+                <div style={{ marginTop: 10 }}>
+                  <RespondForm consultationId={c.id} canAccept={false} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="card card-pad-lg bo-section">
+        <h3 className="h-card">{t("clinician.consultations.history")}</h3>
+        {history.length === 0 ? (
+          <p className="small muted" style={{ marginTop: 12 }}>
+            {t("clinician.consultations.noHistory")}
+          </p>
+        ) : (
+          <div className="tbl-wrap" style={{ marginTop: 14 }}>
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>{t("clinician.consultations.col.when")}</th>
+                  <th>{t("clinician.consultations.col.patient")}</th>
+                  <th>{t("clinician.consultations.col.status")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="card card-pad-lg bo-section">
-        <CardTitle demo={demo}>{t("clinician.consultations.quality")}</CardTitle>
-        <p className="small muted mt-4">{t("clinician.consultations.qualityNote")}</p>
-        <div className="grid g3" style={{ marginTop: 20 }}>
-          <div className="stat">
-            <div className="stat-n">92%</div>
-            <div className="stat-l">{t("clinician.consultations.stat.specificPlan")}</div>
+              </thead>
+              <tbody>
+                {history.map((c) => (
+                  <tr key={c.id}>
+                    <td className="small">
+                      <LocalDateTime iso={c.scheduledAt.toISOString()} />
+                    </td>
+                    <td className="small">{patient(c)}</td>
+                    <td>{badge(c)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <div className="stat">
-            <div className="stat-n">88%</div>
-            <div className="stat-l">{t("clinician.consultations.stat.understoodSituation")}</div>
-          </div>
-          <div className="stat">
-            <div className="stat-n">2.1%</div>
-            <div className="stat-l">{t("clinician.consultations.stat.escalated")}</div>
-          </div>
-        </div>
+        )}
       </div>
     </>
   );

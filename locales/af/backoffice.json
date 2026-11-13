@@ -421,33 +421,52 @@
       "note": "<b>Om 'n fase te bevestig, sluit die hersiening af.</b> Maak die rekord oop en stel die fase in — selfs na dieselfde een — met 'n kort rede. Die verandering word in die pasiënt se fasegeskiedenis en die ouditlog aangeteken."
     },
     "consultations": {
-      "notConnected": "<b>Konsultasiebesprekings is nog nie aan die klinikusportaal gekoppel nie.</b> Die syfers en rye hieronder is die prototipe se demonstrasiedata, sodat u kan sien hoe hierdie oortjie sal werk.",
       "kpi": {
-        "upcoming": "Komende hierdie week",
-        "callsMonth": "Oproepe hierdie maand",
-        "utilisation": "Gleufbenutting",
-        "utilisationSub": "teiken 70–85%",
-        "rating": "Gemiddelde pasiëntgradering"
+        "requests": "Versoeke wat vir u wag",
+        "upcoming": "Komende oproepe",
+        "awaitingPatient": "Wag vir die pasiënt",
+        "completed": "Voltooide oproepe"
       },
-      "upcoming": "Komende konsultasies",
+      "requests": "Versoeke wat vir u wag",
+      "noRequests": "Geen versoeke wag vir u nie.",
+      "upcoming": "Komende oproepe",
+      "noUpcoming": "Geen komende oproepe nie.",
+      "history": "Geskiedenis",
+      "noHistory": "Nog geen vorige oproepe nie.",
+      "patientSaid": "Pasiënt se nota:",
+      "youSaid": "U boodskap:",
       "col": {
         "when": "Wanneer",
         "patient": "Pasiënt",
-        "stage": "Fase",
-        "type": "Tipe",
-        "language": "Taal"
+        "status": "Status"
       },
-      "type": {
-        "followUp": "Opvolg",
-        "review": "Fasehersiening",
-        "first": "Eerste konsultasie"
+      "status": {
+        "requested": "Versoek",
+        "confirmed": "Bevestig",
+        "reschedule_proposed": "Nuwe tyd aan pasiënt gestuur",
+        "declined": "Afgewys",
+        "cancelled": "Deur pasiënt gekanselleer",
+        "completed": "Voltooi"
       },
-      "quality": "Konsultasiegehalte",
-      "qualityNote": "Gemeet aan wat pasiënte daarna rapporteer, nie aan die aantal oproepe nie. Ons beloon klinici nie volgens deurset nie.",
-      "stat": {
-        "specificPlan": "\"Ek het 'n spesifieke plan gekry\"",
-        "understoodSituation": "\"Hulle het my situasie verstaan\"",
-        "escalated": "Oproepe na 'n geneesheer verwys"
+      "respond": {
+        "accept": "Aanvaar",
+        "other": "Stel 'n ander tyd voor of wys af",
+        "note": "Boodskap aan die pasiënt (opsioneel)",
+        "notePlaceholder": "Byvoorbeeld: ek is daardie oggend in die kliniek",
+        "newTime": "Nuwe datum en tyd",
+        "newTimeHint": "In u eie tydsone. Slegs nodig om 'n ander tyd voor te stel.",
+        "reschedule": "Stel hierdie tyd voor",
+        "decline": "Wys af"
+      },
+      "errors": {
+        "not_signed_in": "Meld asseblief weer aan.",
+        "forbidden": "U kan dit nie doen nie.",
+        "no_clinician": "Hierdie pasiënt het geen toegewysde klinikus nie.",
+        "invalid_time": "Kies 'n nuwe tyd wat minstens een uur van nou af en binne die volgende vier maande is.",
+        "invalid_note": "U boodskap is te lank.",
+        "too_many": "Hierdie pasiënt het reeds te veel oop oproepe.",
+        "not_found": "Hierdie oproep kan nie meer verander word nie.",
+        "failed": "Iets het verkeerd geloop. Probeer asseblief weer."
       }
     },
     "content": {
