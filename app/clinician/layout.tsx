@@ -25,6 +25,7 @@ export default async function ClinicianLayout({ children }: LayoutProps<"/clinic
       userName={actor.fullName}
       backLabel={t("common.backToSite")}
       signOutLabel={t("common.signOut")}
+      menuLabel={t("common.menu")}
       tabsLabel={t("common.tabsLabel")}
       tabs={TABS.map((tab) => ({ href: tab.href, icon: tab.icon, label: t(`clinician.tabs.${tab.key}`) }))}
     >
