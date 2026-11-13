@@ -5,7 +5,6 @@
  * User-facing labels are translated in locales/<locale>/contact.json.
  *
  * Not available yet, so deliberately not shown anywhere:
- * TODO(content): WhatsApp number (the icon on /contact is a placeholder without a link)
  * TODO(content): KvK (Chamber of Commerce) number
  * TODO(content): VAT (btw) number
  * TODO(content): BIG / AGB registration of Dr Petrova
@@ -54,8 +53,8 @@ export const clinic = {
     { id: "instagram", url: "https://www.instagram.com/acuvitae_beauty/" },
     { id: "facebook", url: "https://m.facebook.com/INJECTABLESACUPUNCTURE/?ref=bookmarks" },
     { id: "linkedin", url: "https://www.linkedin.com/in/margarita-petrova-06103525/" },
-    // Placeholder: shown as an icon without a link until the WhatsApp number is known.
-    { id: "whatsapp", url: null },
+    // Click-to-chat with +31 6 51232918 (wa.me takes the number in international format, digits only).
+    { id: "whatsapp", url: "https://wa.me/31651232918" },
   ] as const,
 } as const;
 
@@ -105,6 +104,7 @@ export function clinicJsonLd() {
       opens: d.opens,
       closes: d.closes,
     })),
-    sameAs: clinic.social.flatMap((s) => (s.url ? [s.url] : [])),
+    // Social profiles only: the WhatsApp entry is a chat link, not a profile.
+    sameAs: clinic.social.flatMap((s) => (s.id === "whatsapp" ? [] : [s.url])),
   };
 }

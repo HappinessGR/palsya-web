@@ -50,15 +50,9 @@ export default async function ContactPage() {
               <ul className="contact-social">
                 {clinic.social.map((s) => (
                   <li key={s.id}>
-                    {s.url ? (
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t(`social.${s.id}`)}>
-                        <Icon name={s.id} size={22} />
-                      </a>
-                    ) : (
-                      <span role="img" aria-label={t(`social.${s.id}`)}>
-                        <Icon name={s.id} size={22} />
-                      </span>
-                    )}
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t(`social.${s.id}`)}>
+                      <Icon name={s.id} size={22} />
+                    </a>
                   </li>
                 ))}
               </ul>
