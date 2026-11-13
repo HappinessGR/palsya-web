@@ -3,27 +3,30 @@ import { requirePagePermission } from "../../src/lib/authz";
 import { BackOfficeShell } from "../components/backoffice/BackOfficeShell";
 
 const TABS = [
-  { key: "overview", href: "/admin" },
-  { key: "clinicians", href: "/admin/clinicians" },
-  { key: "patients", href: "/admin/patients" },
-  { key: "content", href: "/admin/content" },
-  { key: "analytics", href: "/admin/analytics" },
-  { key: "finance", href: "/admin/finance" },
-  { key: "compliance", href: "/admin/compliance" },
-  { key: "users", href: "/admin/users" },
+  { key: "overview", icon: "home", href: "/admin" },
+  { key: "clinicians", icon: "stethoscope", href: "/admin/clinicians" },
+  { key: "patients", icon: "users", href: "/admin/patients" },
+  { key: "content", icon: "book-open", href: "/admin/content" },
+  { key: "analytics", icon: "bar-chart", href: "/admin/analytics" },
+  { key: "finance", icon: "credit", href: "/admin/finance" },
+  { key: "compliance", icon: "shield", href: "/admin/compliance" },
+  { key: "users", icon: "user", href: "/admin/users" },
 ] as const;
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-  await requirePagePermission("users:read");
+  const actor = await requirePagePermission("users:read");
   const t = await getTranslations("backoffice");
 
   return (
     <BackOfficeShell
       heading={t("admin.heading")}
+      welcome={t("admin.welcome", { name: actor.fullName })}
       intro={t("admin.intro")}
+      userName={actor.fullName}
       backLabel={t("common.backToSite")}
+      signOutLabel={t("common.signOut")}
       tabsLabel={t("common.tabsLabel")}
-      tabs={TABS.map((tab) => ({ href: tab.href, label: t(`admin.tabs.${tab.key}`) }))}
+      tabs={TABS.map((tab) => ({ href: tab.href, icon: tab.icon, label: t(`admin.tabs.${tab.key}`) }))}
     >
       {children}
     </BackOfficeShell>

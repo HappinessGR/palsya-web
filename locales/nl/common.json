@@ -55,7 +55,8 @@
       "stripe": "Betalingen via Stripe"
     },
     "clinic": {
-      "phone": "Telefoon"
+      "phone": "Telefoon",
+      "email": "E-mail"
     }
   },
   "medicalDisclaimer": "Palsya is een programma ter ondersteuning van revalidatie. Het stelt geen diagnose en vervangt geen medische zorg. Laat altijd eerst een arts een diagnose stellen voordat u begint, en neem bij oogpijn, roodheid of veranderingen in uw zicht dezelfde dag contact op met een arts.",

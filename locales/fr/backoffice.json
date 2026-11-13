@@ -2,6 +2,7 @@
   "common": {
     "demo": "Données de démonstration",
     "backToSite": "Retour au site",
+    "signOut": "Se déconnecter",
     "tabsLabel": "Sections",
     "stageLabel": "Étape {n}",
     "stageAbbrev": "É{n}",
@@ -66,6 +67,7 @@
       "description": "Espace d'administration Palsya : cliniciens, supervision des patients, contenu, analytique, finances et conformité."
     },
     "heading": "Espace d'administration",
+    "welcome": "Bienvenue sur le tableau de bord d’administration, {name}",
     "intro": "Gestion des cliniciens, supervision des patients, contenu, analytique, finances et conformité.",
     "tabs": {
       "overview": "Vue d'ensemble",
@@ -364,6 +366,7 @@
       "description": "Vos patients, vos revues, vos consultations et les guides que vous validez."
     },
     "heading": "Portail clinicien",
+    "welcome": "Bienvenue sur le tableau de bord du clinicien, {name}",
     "intro": "Vos patients, les revues qui vous attendent, les consultations et les guides que vous validez. Vous ne voyez que les patients qui vous sont attribués.",
     "tabs": {
       "overview": "Vue d'ensemble",

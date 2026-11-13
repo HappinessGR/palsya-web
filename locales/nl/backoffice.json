@@ -2,6 +2,7 @@
   "common": {
     "demo": "Demonstratiegegevens",
     "backToSite": "Terug naar de site",
+    "signOut": "Uitloggen",
     "tabsLabel": "Onderdelen",
     "stageLabel": "Fase {n}",
     "stageAbbrev": "F{n}",
@@ -66,6 +67,7 @@
       "description": "Palsya-backoffice: behandelaars, patiëntentoezicht, inhoud, analyses, financiën en compliance."
     },
     "heading": "Backoffice",
+    "welcome": "Welkom bij het beheerdersdashboard, {name}",
     "intro": "Beheer van behandelaars, patiëntentoezicht, inhoud, analyses, financiën en compliance.",
     "tabs": {
       "overview": "Overzicht",
@@ -364,6 +366,7 @@
       "description": "Uw patiënten, beoordelingen, consulten en de gidsen die u goedkeurt."
     },
     "heading": "Portaal voor behandelaars",
+    "welcome": "Welkom bij het behandelaarsdashboard, {name}",
     "intro": "Uw patiënten, de beoordelingen die op u wachten, consulten en de gidsen die u goedkeurt. U ziet alleen patiënten die aan u zijn toegewezen.",
     "tabs": {
       "overview": "Overzicht",

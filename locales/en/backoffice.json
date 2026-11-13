@@ -2,6 +2,7 @@
   "common": {
     "demo": "Demonstration data",
     "backToSite": "Back to the site",
+    "signOut": "Sign out",
     "tabsLabel": "Sections",
     "stageLabel": "Stage {n}",
     "stageAbbrev": "S{n}",
@@ -66,6 +67,7 @@
       "description": "Palsya back office: clinicians, patient oversight, content, analytics, finance and compliance."
     },
     "heading": "Back office",
+    "welcome": "Welcome to the admin dashboard, {name}",
     "intro": "Clinician management, patient oversight, content, analytics, finance and compliance.",
     "tabs": {
       "overview": "Overview",
@@ -364,6 +366,7 @@
       "description": "Your patients, reviews, consultations and the guides you sign off."
     },
     "heading": "Clinician portal",
+    "welcome": "Welcome to the clinician dashboard, {name}",
     "intro": "Your patients, the reviews waiting on you, consultations and the guides you sign off. You only ever see patients assigned to you.",
     "tabs": {
       "overview": "Overview",

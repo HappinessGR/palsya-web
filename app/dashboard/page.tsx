@@ -2,6 +2,7 @@ import { currentUser } from "@clerk/nextjs/server";
 import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../i18n/metadata";
 import { getDashboardData } from "./data";
+import { getShellData } from "./shell-data";
 import { stage as stageFor } from "../lib/programme";
 import { SessionCard } from "./components/SessionCard";
 import { PhaseBandCard } from "./components/PhaseBandCard";
@@ -27,13 +28,16 @@ export default async function DashboardPage() {
   const data = user ? await getDashboardData(user.id) : null;
   const stage = stageFor(data?.stageNum ?? 1);
   const tod = timeOfDay();
+  // Clerk's first name, else the first word of the stored name (never an email address).
+  const storedName = user ? (await getShellData()).name : "";
+  const name = user?.firstName || (storedName.includes("@") ? "" : storedName.split(/\s+/)[0]);
 
   return (
     <div className="page">
       <div className="row-between" style={{ alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
         <div className="greet">
           <h2>
-            {user?.firstName ? t(`greeting.named.${tod}`, { name: user.firstName }) : t(`greeting.anonymous.${tod}`)}
+            {name ? t(`greeting.named.${tod}`, { name }) : t(`greeting.anonymous.${tod}`)}
           </h2>
           <p>{t("daysInStage", { days: data?.daysInStage ?? 0, stage: stage.n })}</p>
         </div>

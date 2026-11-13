@@ -55,7 +55,8 @@
       "stripe": "Pagos a través de Stripe"
     },
     "clinic": {
-      "phone": "Teléfono"
+      "phone": "Teléfono",
+      "email": "Correo electrónico"
     }
   },
   "medicalDisclaimer": "Palsya es un programa de apoyo a la rehabilitación. No diagnostica ni sustituye a la atención médica. Obtenga siempre un diagnóstico de un médico antes de empezar y, si tiene dolor o enrojecimiento en el ojo o cambios en la visión, contacte con un médico ese mismo día.",

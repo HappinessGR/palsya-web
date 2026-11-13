@@ -2,6 +2,7 @@
   "common": {
     "demo": "Dados de demonstração",
     "backToSite": "Voltar ao site",
+    "signOut": "Terminar sessão",
     "tabsLabel": "Secções",
     "stageLabel": "Fase {n}",
     "stageAbbrev": "F{n}",
@@ -66,6 +67,7 @@
       "description": "Gestão interna da Palsya: clínicos, supervisão de doentes, conteúdo, análise, finanças e conformidade."
     },
     "heading": "Gestão interna",
+    "welcome": "Bem-vindo(a) ao painel de administração, {name}",
     "intro": "Gestão de clínicos, supervisão de doentes, conteúdo, análise, finanças e conformidade.",
     "tabs": {
       "overview": "Resumo",
@@ -364,6 +366,7 @@
       "description": "Os seus doentes, revisões, consultas e os guias que aprova."
     },
     "heading": "Portal de clínicos",
+    "welcome": "Bem-vindo(a) ao painel do profissional de saúde, {name}",
     "intro": "Os seus doentes, as revisões que aguardam por si, as consultas e os guias que aprova. Só vê os doentes que lhe estão atribuídos.",
     "tabs": {
       "overview": "Resumo",

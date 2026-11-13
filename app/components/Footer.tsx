@@ -64,6 +64,12 @@ export async function Footer() {
                   {clinic.phone.display}
                 </a>
               </li>
+              <li>
+                <a href={`mailto:${clinic.email}`}>
+                  <span className="sr-only">{t("footer.clinic.email")}: </span>
+                  {clinic.email}
+                </a>
+              </li>
             </ul>
           </div>
 

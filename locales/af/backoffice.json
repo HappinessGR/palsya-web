@@ -2,6 +2,7 @@
   "common": {
     "demo": "Demonstrasiedata",
     "backToSite": "Terug na die webwerf",
+    "signOut": "Meld af",
     "tabsLabel": "Afdelings",
     "stageLabel": "Fase {n}",
     "stageAbbrev": "F{n}",
@@ -66,6 +67,7 @@
       "description": "Palsya se agterkantoor: klinici, pasiënttoesig, inhoud, ontleding, finansies en nakoming."
     },
     "heading": "Agterkantoor",
+    "welcome": "Welkom by die admin-paneelbord, {name}",
     "intro": "Klinikusbestuur, pasiënttoesig, inhoud, ontleding, finansies en nakoming.",
     "tabs": {
       "overview": "Oorsig",
@@ -364,6 +366,7 @@
       "description": "U pasiënte, hersienings, konsultasies en die gidse wat u goedkeur."
     },
     "heading": "Klinikusportaal",
+    "welcome": "Welkom by die klinikus-paneelbord, {name}",
     "intro": "U pasiënte, die hersienings wat op u wag, konsultasies en die gidse wat u goedkeur. U sien slegs pasiënte wat aan u toegewys is.",
     "tabs": {
       "overview": "Oorsig",

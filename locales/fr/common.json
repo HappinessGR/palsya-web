@@ -55,7 +55,8 @@
       "stripe": "Paiements via Stripe"
     },
     "clinic": {
-      "phone": "Téléphone"
+      "phone": "Téléphone",
+      "email": "E-mail"
     }
   },
   "medicalDisclaimer": "Palsya est un programme d'accompagnement à la rééducation. Il ne pose pas de diagnostic et ne remplace pas les soins médicaux. Faites toujours établir un diagnostic par un médecin avant de commencer, et consultez un médecin le jour même en cas de douleur à l'œil, de rougeur ou de modification de la vue.",

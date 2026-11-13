@@ -2,6 +2,7 @@
   "common": {
     "demo": "Demodaten",
     "backToSite": "Zurück zur Website",
+    "signOut": "Abmelden",
     "tabsLabel": "Bereiche",
     "stageLabel": "Phase {n}",
     "stageAbbrev": "P{n}",
@@ -66,6 +67,7 @@
       "description": "Palsya-Backoffice: Fachkräfte, Patientenaufsicht, Inhalte, Analysen, Finanzen und Compliance."
     },
     "heading": "Backoffice",
+    "welcome": "Willkommen im Admin-Dashboard, {name}",
     "intro": "Verwaltung von Fachkräften, Patientenaufsicht, Inhalte, Analysen, Finanzen und Compliance.",
     "tabs": {
       "overview": "Übersicht",
@@ -364,6 +366,7 @@
       "description": "Ihre Patienten, Überprüfungen, Beratungen und die Ratgeber, die Sie freigeben."
     },
     "heading": "Portal für Fachkräfte",
+    "welcome": "Willkommen im Behandler-Dashboard, {name}",
     "intro": "Ihre Patienten, die Überprüfungen, die auf Sie warten, Beratungen und die Ratgeber, die Sie freigeben. Sie sehen nur Patienten, die Ihnen zugewiesen sind.",
     "tabs": {
       "overview": "Übersicht",
