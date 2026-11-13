@@ -55,7 +55,9 @@
     "eyebrow": "The programme",
     "title": "Three stages, because week two and month five are not the same problem",
     "readGuide": "Read the full guide",
-    "stage": "Stage {n} · {name}"
+    "stage": "Stage {n} · {name}",
+    "readMore": "Read more",
+    "readLess": "Show less"
   },
   "gettingStarted": {
     "eyebrow": "Getting started",

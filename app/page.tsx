@@ -6,6 +6,7 @@ import { SiteHeader } from "./components/SiteHeader";
 import { Footer } from "./components/Footer";
 import { FaceIllustration } from "./components/FaceIllustration";
 import { Icon } from "./components/Icon";
+import { ReadMore } from "./components/ReadMore";
 import { extras, fmtDateMD, money, plans, testimonials, type Plan } from "./lib/content";
 import { stages } from "./lib/programme";
 import { pageMetadata } from "../i18n/metadata";
@@ -248,7 +249,9 @@ export default async function Home() {
               {stages.slice(0, 3).map((s) => (
                 <div key={s.n} className="tl-mark" style={{ "--pc": `var(--${s.colour})` } as React.CSSProperties}>
                   <div className="tl-when">{t("stages.stage", { n: s.n, name: tst(`${s.n}.name`) })}</div>
-                  <div className="tl-what">{tst(`${s.n}.short`)}</div>
+                  <ReadMore more={t("stages.readMore")} less={t("stages.readLess")}>
+                    <div className="tl-what">{tst(`${s.n}.short`)}</div>
+                  </ReadMore>
                 </div>
               ))}
             </div>

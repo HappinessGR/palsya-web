@@ -55,7 +55,9 @@
     "eyebrow": "Die program",
     "title": "Drie fases, want week twee en maand vyf is nie dieselfde probleem nie",
     "readGuide": "Lees die volledige gids",
-    "stage": "Fase {n} · {name}"
+    "stage": "Fase {n} · {name}",
+    "readMore": "Lees meer",
+    "readLess": "Wys minder"
   },
   "gettingStarted": {
     "eyebrow": "Aan die gang kom",

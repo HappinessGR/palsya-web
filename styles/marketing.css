@@ -201,7 +201,16 @@
   background: #fff; border: 3px solid var(--pc, var(--brand));
 }
 .tl-when { font-size: var(--t-xs); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--pc, var(--brand-ink)); }
-.tl-what { font-size: var(--t-sm); color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
+.tl-what { font-size: var(--t-sm); color: var(--ink-2); margin-top: 5px; line-height: 1.5; white-space: pre-line; }
+
+/* Long text collapsed to a few lines, opened by a "Read more" button (app/components/ReadMore.tsx) */
+.readmore-body:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.readmore-btn {
+  margin-top: var(--s-2); padding: 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: var(--t-sm); font-weight: 650; color: var(--brand-ink);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.readmore-btn:hover { color: var(--ink); }
 @media (max-width: 860px) {
   .tl-track { display: none; }
   .tl-marks { grid-template-columns: 1fr; gap: var(--s-5); }

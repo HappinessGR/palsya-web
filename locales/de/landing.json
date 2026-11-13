@@ -55,7 +55,9 @@
     "eyebrow": "Das Programm",
     "title": "Drei Phasen, denn Woche zwei und Monat fünf sind nicht dasselbe Problem",
     "readGuide": "Ganzen Ratgeber lesen",
-    "stage": "Phase {n} · {name}"
+    "stage": "Phase {n} · {name}",
+    "readMore": "Mehr lesen",
+    "readLess": "Weniger anzeigen"
   },
   "gettingStarted": {
     "eyebrow": "Der Einstieg",

@@ -55,7 +55,9 @@
     "eyebrow": "Le programme",
     "title": "Trois étapes, parce que la deuxième semaine et le cinquième mois ne posent pas le même problème",
     "readGuide": "Lire le guide complet",
-    "stage": "Étape {n} · {name}"
+    "stage": "Étape {n} · {name}",
+    "readMore": "Lire la suite",
+    "readLess": "Afficher moins"
   },
   "gettingStarted": {
     "eyebrow": "Pour commencer",

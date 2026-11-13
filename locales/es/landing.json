@@ -55,7 +55,9 @@
     "eyebrow": "El programa",
     "title": "Tres fases, porque la segunda semana y el quinto mes no son el mismo problema",
     "readGuide": "Leer la guía completa",
-    "stage": "Fase {n} · {name}"
+    "stage": "Fase {n} · {name}",
+    "readMore": "Leer más",
+    "readLess": "Mostrar menos"
   },
   "gettingStarted": {
     "eyebrow": "Primeros pasos",
