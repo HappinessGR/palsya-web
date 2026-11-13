@@ -157,5 +157,17 @@
       "settings": "Settings",
       "session": "Session"
     }
+  },
+  "welcomeBack": {
+    "meta": {
+      "title": "Welcome back — Palsya",
+      "description": "Your programme has kept your place."
+    },
+    "title": "Welcome back.",
+    "sinceSession": "It has been {days, plural, one {# day} other {# days}} since your last session.",
+    "sinceVisit": "It has been {days, plural, one {# day} other {# days}} since you were last here.",
+    "keptPlace": "Your programme has kept your place — here is where you left off.",
+    "stage": "Stage {stage} · {name}",
+    "cta": "Return to my programme"
   }
 }

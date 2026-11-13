@@ -157,5 +157,17 @@
       "settings": "Paramètres",
       "session": "Séance"
     }
+  },
+  "welcomeBack": {
+    "meta": {
+      "title": "Bon retour — Palsya",
+      "description": "Votre programme a gardé votre place."
+    },
+    "title": "Bon retour parmi nous.",
+    "sinceSession": "Cela fait {days, plural, one {# jour} other {# jours}} depuis votre dernière séance.",
+    "sinceVisit": "Cela fait {days, plural, one {# jour} other {# jours}} depuis votre dernière visite.",
+    "keptPlace": "Votre programme a gardé votre place — voici où vous en étiez.",
+    "stage": "Étape {stage} · {name}",
+    "cta": "Revenir à mon programme"
   }
 }

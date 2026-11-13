@@ -157,5 +157,17 @@
       "settings": "Instellings",
       "session": "Sessie"
     }
+  },
+  "welcomeBack": {
+    "meta": {
+      "title": "Welkom terug — Palsya",
+      "description": "Jou program het jou plek gehou."
+    },
+    "title": "Welkom terug.",
+    "sinceSession": "Dit is {days, plural, one {# dag} other {# dae}} sedert jou laaste sessie.",
+    "sinceVisit": "Dit is {days, plural, one {# dag} other {# dae}} sedert jy laas hier was.",
+    "keptPlace": "Jou program het jou plek gehou — hier is waar jy opgehou het.",
+    "stage": "Fase {stage} · {name}",
+    "cta": "Terug na my program"
   }
 }

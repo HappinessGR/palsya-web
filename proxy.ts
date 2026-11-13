@@ -8,6 +8,7 @@ const isProtectedPage = createRouteMatcher([
   "/clinician(.*)",
   "/admin(.*)",
   "/onboarding(.*)",
+  "/welcome-back",
   "/auth/continue",
   "/me",
 ]);

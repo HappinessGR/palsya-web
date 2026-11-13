@@ -157,5 +157,17 @@
       "settings": "Definições",
       "session": "Sessão"
     }
+  },
+  "welcomeBack": {
+    "meta": {
+      "title": "Olá de novo — Palsya",
+      "description": "O seu programa guardou o seu lugar."
+    },
+    "title": "Olá de novo.",
+    "sinceSession": "Passaram {days, plural, one {# dia} other {# dias}} desde a sua última sessão.",
+    "sinceVisit": "Passaram {days, plural, one {# dia} other {# dias}} desde a sua última visita.",
+    "keptPlace": "O seu programa guardou o seu lugar — é aqui que tinha ficado.",
+    "stage": "Fase {stage} · {name}",
+    "cta": "Voltar ao meu programa"
   }
 }

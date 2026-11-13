@@ -157,5 +157,17 @@
       "settings": "Einstellungen",
       "session": "Sitzung"
     }
+  },
+  "welcomeBack": {
+    "meta": {
+      "title": "Willkommen zurück — Palsya",
+      "description": "Ihr Programm hat Ihren Platz gehalten."
+    },
+    "title": "Willkommen zurück.",
+    "sinceSession": "Seit Ihrer letzten Einheit {days, plural, one {ist # Tag} other {sind # Tage}} vergangen.",
+    "sinceVisit": "Seit Ihrem letzten Besuch {days, plural, one {ist # Tag} other {sind # Tage}} vergangen.",
+    "keptPlace": "Ihr Programm hat Ihren Platz gehalten — hier machen Sie weiter, wo Sie aufgehört haben.",
+    "stage": "Phase {stage} · {name}",
+    "cta": "Zurück zu meinem Programm"
   }
 }

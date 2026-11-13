@@ -157,5 +157,17 @@
       "settings": "Ajustes",
       "session": "Sesión"
     }
+  },
+  "welcomeBack": {
+    "meta": {
+      "title": "Te damos la bienvenida de nuevo — Palsya",
+      "description": "Tu programa ha guardado tu lugar."
+    },
+    "title": "Te damos la bienvenida de nuevo.",
+    "sinceSession": "Han pasado {days, plural, one {# día} other {# días}} desde tu última sesión.",
+    "sinceVisit": "Han pasado {days, plural, one {# día} other {# días}} desde tu última visita.",
+    "keptPlace": "Tu programa ha guardado tu lugar — aquí es donde lo dejaste.",
+    "stage": "Fase {stage} · {name}",
+    "cta": "Volver a mi programa"
   }
 }

@@ -42,6 +42,10 @@ export const patientProfiles = pgTable(
     preferredLanguage: text('preferred_language').notNull().default('en'),
     consultLanguage: text('consult_language'),
     assignedClinicianId: uuid('assigned_clinician_id').references(() => users.id, { onDelete: 'set null' }),
+    // When the patient last opened the programme (refreshed at most hourly by
+    // app/dashboard/layout.tsx). Drives the "welcome back" screen after more
+    // than 7 days away (src/lib/patient-activity.ts). Null until the first visit.
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
