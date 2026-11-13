@@ -244,7 +244,8 @@ export default async function Home() {
               <i />
             </div>
             <div className="tl-marks">
-              {stages.map((s) => (
+              {/* The landing page shows stages 1-3 only; the programme itself still has five. */}
+              {stages.slice(0, 3).map((s) => (
                 <div key={s.n} className="tl-mark" style={{ "--pc": `var(--${s.colour})` } as React.CSSProperties}>
                   <div className="tl-when">{t("stages.stage", { n: s.n, name: tst(`${s.n}.name`) })}</div>
                   <div className="tl-what">{tst(`${s.n}.short`)}</div>

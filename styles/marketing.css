@@ -190,10 +190,10 @@
 .tl-track { position: relative; height: 6px; background: var(--surface-2); border-radius: var(--r-full); margin: var(--s-8) 0 var(--s-6); }
 .tl-track > i {
   position: absolute; inset: 0 auto 0 0; border-radius: var(--r-full);
-  background: linear-gradient(90deg, var(--p1), var(--p2) 30%, var(--p3) 60%, var(--p4));
+  background: linear-gradient(90deg, var(--p1), var(--p2) 45%, var(--p3));
   width: 82%;
 }
-.tl-marks { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-4); }
+.tl-marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
 .tl-mark { position: relative; padding-top: var(--s-5); }
 .tl-mark::before {
   content: ""; position: absolute; top: -30px; left: 0;
