@@ -7,6 +7,7 @@ import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
 import { extras, money, plans, type Plan } from "../lib/content";
 import { FaqAnswer } from "../components/FaqAnswer";
+import { PageBand } from "../components/PageBand";
 import { findFaqItem } from "../lib/faq";
 import { createResubscribeCheckoutSession, getBillingStatus } from "../../lib/billing/trial-subscription.service";
 import { pageMetadata } from "../../i18n/metadata";
@@ -126,19 +127,10 @@ export default async function PricingPage() {
     <>
       <SiteHeader />
 
-      <section className="section-sm">
-        <div className="wrap center">
-          <p className="eyebrow">{t("hero.eyebrow")}</p>
-          <h1 className="display" style={{ fontSize: "var(--t-4xl)", marginTop: 12 }}>
-            {t("hero.title")}
-          </h1>
-          <p className="lead" style={{ maxWidth: "56ch", margin: "18px auto 0" }}>
-            {t("hero.lead")}
-          </p>
-        </div>
-      </section>
+      <main id="main">
+      <PageBand center overlap eyebrow={t("hero.eyebrow")} title={t("hero.title")} lead={t("hero.lead")} />
 
-      <section style={{ paddingBottom: "var(--s-9)" }}>
+      <section className="pull-up" style={{ paddingBottom: "var(--s-9)" }}>
         <div className="wrap">
           <div className="price-grid">
             {plans.map((p) => (
@@ -150,7 +142,7 @@ export default async function PricingPage() {
 
       <section className="section-sm section-tint">
         <div className="wrap-mid">
-          <h2 className="display h-sec center">{t("table.title")}</h2>
+          <h2 className="band-section-title center">{t("table.title")}</h2>
           <div className="tbl-wrap" style={{ marginTop: 32 }}>
             <table className="tbl">
               <thead>
@@ -216,7 +208,7 @@ export default async function PricingPage() {
 
       <section className="section-sm section-tint">
         <div className="wrap-read">
-          <h2 className="display h-sec center">{t("faq.title")}</h2>
+          <h2 className="band-section-title center">{t("faq.title")}</h2>
           <div className="stack" style={{ marginTop: 28 }}>
             {pricingFaq.map((item) => (
               <details className="acc faq-item" key={item.id}>
@@ -237,6 +229,7 @@ export default async function PricingPage() {
           </p>
         </div>
       </section>
+      </main>
 
       <Footer />
     </>

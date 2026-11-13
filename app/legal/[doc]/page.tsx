@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "../../components/SiteHeader";
 import { Footer } from "../../components/Footer";
+import { PageBand } from "../../components/PageBand";
 import { contactEmails, legalUpdated } from "../../lib/content";
 import { pageMetadata } from "../../../i18n/metadata";
 
@@ -36,41 +37,41 @@ export default async function LegalPage({ params }: Props) {
     <>
       <SiteHeader />
 
-      <section className="article-hd">
-        <div className="wrap-read">
-          <h1>{t(`${doc}.h`)}</h1>
-          <p className="lead" style={{ marginTop: 14 }}>
-            {t.has(`${doc}.sub`) && <>{t(`${doc}.sub`)} </>}
-            {t("lastUpdated", { date: new Date(legalUpdated[doc]) })}
-          </p>
-        </div>
-      </section>
-
-      <section className="article-body">
-        <div className="wrap-read">
-          <div className="prose">
-            {SECTIONS[doc].map((s) => (
-              <Fragment key={s}>
-                <h2>{t(`${doc}.${s}.h`)}</h2>
-                <SectionBody doc={doc} s={s} t={t} />
-              </Fragment>
-            ))}
-          </div>
-
-          <div className="row-wrap" style={{ marginTop: 40 }}>
+      <main id="main">
+        <PageBand
+          variant="slim"
+          title={t(`${doc}.h`)}
+          lead={
+            <>
+              {t.has(`${doc}.sub`) && <>{t(`${doc}.sub`)} </>}
+              {t("lastUpdated", { date: new Date(legalUpdated[doc]) })}
+            </>
+          }
+        >
+          <ul className="band-pills">
             {DOCS.map((k) => (
-              <Link
-                key={k}
-                className={k === doc ? "btn btn-sm" : "btn btn-sm btn-ghost"}
-                href={`/legal/${k}`}
-                aria-current={k === doc ? "page" : undefined}
-              >
-                {t(`tabs.${k}`)}
-              </Link>
+              <li key={k}>
+                <Link className="band-pill" href={`/legal/${k}`} aria-current={k === doc ? "page" : undefined}>
+                  {t(`tabs.${k}`)}
+                </Link>
+              </li>
             ))}
+          </ul>
+        </PageBand>
+
+        <section className="article-body">
+          <div className="wrap-read">
+            <div className="prose">
+              {SECTIONS[doc].map((s) => (
+                <Fragment key={s}>
+                  <h2>{t(`${doc}.${s}.h`)}</h2>
+                  <SectionBody doc={doc} s={s} t={t} />
+                </Fragment>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </>

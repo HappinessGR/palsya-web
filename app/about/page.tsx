@@ -5,6 +5,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
 import { ClinicianCard } from "../components/ClinicianCard";
+import { CtaBand, PageBand } from "../components/PageBand";
 import { clinic, clinicJsonLd } from "../lib/clinic";
 import { clinicians, founder, founderOgImage, siteUrl } from "../lib/team";
 import { pageMetadata } from "../../i18n/metadata";
@@ -18,8 +19,9 @@ export async function generateMetadata() {
 }
 
 /**
- * About: hero → our story → meet the founder (photo + bio + pull quote) →
- * our clinicians (cards from app/lib/team.ts) → call to action.
+ * About: dark band (intro + the founder's photo) → our story → meet the
+ * founder (bio + pull quote) → our clinicians (cards from app/lib/team.ts) →
+ * call to action on the band.
  */
 export default async function AboutPage() {
   const t = await getTranslations("about");
@@ -65,17 +67,27 @@ export default async function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText }} />
 
       <main id="main">
-        <section className="section-sm">
-          <div className="wrap-read">
-            <p className="eyebrow">{t("hero.eyebrow")}</p>
-            <h1 className="display" style={{ fontSize: "var(--t-4xl)", marginTop: 12 }}>
-              {t("hero.title")}
-            </h1>
-            <p className="lead" style={{ marginTop: 18 }}>
-              {t("hero.intro")}
-            </p>
-          </div>
-        </section>
+        <PageBand
+          variant="split"
+          eyebrow={t("hero.eyebrow")}
+          title={t("hero.title")}
+          lead={t("hero.intro")}
+          aside={
+            founder.photo && (
+              <div className="band-photo">
+                <Image
+                  src={founder.photo.src}
+                  alt={tt(p("photoAlt"))}
+                  width={founder.photo.width}
+                  height={founder.photo.height}
+                  sizes="(max-width: 900px) 260px, 360px"
+                  style={{ objectPosition: founder.photo.position }}
+                  preload
+                />
+              </div>
+            )
+          }
+        />
 
         <section className="section-sm" aria-labelledby="about-story">
           <div className="wrap-read prose">
@@ -88,23 +100,10 @@ export default async function AboutPage() {
         </section>
 
         <section className="section-sm section-tint" aria-labelledby="about-founder">
-          <div className="wrap about-founder">
-            {founder.photo && (
-              <div className="about-founder-photo">
-                <Image
-                  src={founder.photo.src}
-                  alt={tt(p("photoAlt"))}
-                  width={founder.photo.width}
-                  height={founder.photo.height}
-                  sizes="(max-width: 860px) 100vw, 45vw"
-                  style={{ objectPosition: founder.photo.position }}
-                  preload
-                />
-              </div>
-            )}
-            <div className="about-founder-text">
+          <div className="wrap-read">
+            <div>
               <p className="eyebrow">{t("founder.eyebrow")}</p>
-              <h2 className="display h-sec" id="about-founder" style={{ marginTop: 10 }}>
+              <h2 className="band-section-title" id="about-founder" style={{ marginTop: 10 }}>
                 {founder.name}
               </h2>
               <p className="about-founder-title">{tt(p("title"))}</p>
@@ -130,7 +129,7 @@ export default async function AboutPage() {
 
         <section className="section-sm" id="clinicians" aria-labelledby="about-clinicians">
           <div className="wrap">
-            <h2 className="display h-sec" id="about-clinicians">
+            <h2 className="band-section-title" id="about-clinicians">
               {t("clinicians.title")}
             </h2>
             <p className="lead" style={{ marginTop: 10 }}>
@@ -146,25 +145,15 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        <section className="section-sm section-tint" aria-labelledby="about-cta">
-          <div className="wrap-mid center">
-            <h2 className="display h-sec" id="about-cta">
-              {t("cta.title")}
-            </h2>
-            <p className="lead" style={{ marginTop: 12 }}>
-              {t("cta.body")}
-            </p>
-            <div className="about-cta-actions">
-              <Link className="btn btn-lg" href="/sign-up">
-                {t("cta.start")}
-                <Icon name="arrow-right" size={18} />
-              </Link>
-              <Link className="btn btn-lg btn-ghost" href="/contact">
-                {t("cta.contact")}
-              </Link>
-            </div>
-          </div>
-        </section>
+        <CtaBand id="about-cta" title={t("cta.title")} body={t("cta.body")}>
+          <Link className="btn btn-lg band-btn" href="/sign-up">
+            {t("cta.start")}
+            <Icon name="arrow-right" size={18} />
+          </Link>
+          <Link className="btn btn-lg band-btn-ghost" href="/contact">
+            {t("cta.contact")}
+          </Link>
+        </CtaBand>
       </main>
 
       <Footer />

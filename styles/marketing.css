@@ -204,7 +204,7 @@
 .tl-what { font-size: var(--t-sm); color: var(--ink-2); margin-top: 5px; line-height: 1.5; white-space: pre-line; }
 
 /* Long text collapsed to a few lines, opened by a "Read more" button (app/components/ReadMore.tsx) */
-.readmore-body:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.readmore-body:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 4); line-clamp: var(--lines, 4); overflow: hidden; }
 .readmore-btn {
   margin-top: var(--s-2); padding: 0; background: none; border: 0; cursor: pointer;
   font: inherit; font-size: var(--t-sm); font-weight: 650; color: var(--brand-ink);
@@ -501,4 +501,127 @@
   .faq-topics ul { display: flex; flex-wrap: wrap; gap: var(--s-2); }
   .faq-topics a { border: 1px solid var(--line); border-radius: var(--r-full); padding: 6px 12px; background: var(--canvas); }
   .faq-topics a svg { display: none; }
+}
+
+/* ---------------- Page band (every public page except the landing page) ----------------
+   The look of the contact page, shared: a dark green band with white text and a
+   sand accent, then white content. Markup comes from app/components/PageBand.tsx.
+   Sand (#f2c99d) and white on --brand-ink both pass AA. */
+.band {
+  --band: var(--brand-ink);
+  --band-accent: #f2c99d;
+  position: relative; color: #fff; padding-block: var(--s-10);
+  /* Three soft circles so the band is not a flat rectangle. */
+  background:
+    radial-gradient(circle at 94% -12%, rgba(242,201,157,.2) 0 230px, transparent 231px),
+    radial-gradient(circle at 103% 84%, rgba(255,255,255,.07) 0 300px, transparent 301px),
+    radial-gradient(circle at -5% 112%, rgba(255,255,255,.05) 0 260px, transparent 261px),
+    var(--band);
+}
+.band a { color: #fff; }
+.band :focus-visible { outline: 3px solid var(--band-accent); outline-offset: 2px; }
+.band-slim { padding-block: var(--s-9); }
+.band-overlap { padding-bottom: calc(var(--s-10) + 110px); }
+.band-eyebrow {
+  margin: 0 0 var(--s-3); font-size: var(--t-sm); font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--band-accent);
+}
+.band-h1, .band-h2 {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em;
+  line-height: 1.1; color: #fff; margin: 0; max-width: 24ch;
+}
+.band-h1 { font-size: var(--t-4xl); }
+.band-h2 { font-size: var(--t-3xl); }
+.band-meta { margin: var(--s-3) 0 0; font-weight: 650; color: var(--band-accent); }
+.band-meta-sub { margin: 4px 0 0; font-size: var(--t-sm); color: rgba(255,255,255,.8); }
+.band-lead { margin: var(--s-5) 0 0; font-size: var(--t-lg); line-height: 1.65; color: rgba(255,255,255,.92); max-width: 62ch; }
+.band-lead a { text-decoration: underline; text-underline-offset: 3px; }
+.band-actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.band a.band-back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--s-5);
+  font-size: var(--t-sm); font-weight: 600; color: var(--band-accent); text-decoration: none;
+}
+.band a.band-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.band-center { text-align: center; }
+.band-center .band-h1, .band-center .band-h2, .band-center .band-lead { margin-inline: auto; }
+.band-center .band-actions, .band-center .band-pills { justify-content: center; }
+
+.band-split-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: var(--s-10); align-items: center; }
+.band-photo {
+  width: 100%; max-width: 360px; margin-inline: auto; aspect-ratio: 1 / 1;
+  border-radius: 50%; overflow: hidden; background: rgba(255,255,255,.08);
+  border: 6px solid rgba(255,255,255,.16); box-shadow: 0 0 0 12px rgba(242,201,157,.16);
+}
+.band-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.band a.btn.band-btn, .btn.band-btn { background: var(--band-accent, #f2c99d); color: var(--ink); border-color: transparent; }
+.band a.btn.band-btn:hover, .btn.band-btn:hover { background: #ecb985; color: var(--ink); }
+.btn.band-btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+.btn.band-btn-ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* Pills on the band: jump links (FAQ topics) and tabs (legal documents). */
+.band-pills { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.band a.band-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px;
+  border: 1px solid rgba(255,255,255,.4); border-radius: var(--r-full);
+  font-size: var(--t-sm); font-weight: 600; text-decoration: none; transition: background .15s, color .15s;
+}
+.band a.band-pill:hover, .band a.band-pill[aria-current="page"] { background: var(--band-accent); color: var(--ink); border-color: transparent; }
+
+.band-cta { padding-block: var(--s-9); }
+/* The section after a .band-overlap band: its cards ride up over the bottom edge of the band. */
+.pull-up { position: relative; margin-top: -110px; }
+.band-section-title { font-family: var(--font-display); font-weight: 700; letter-spacing: -.012em; font-size: var(--t-3xl); color: var(--brand-ink); margin: 0; }
+
+@media (max-width: 900px) {
+  .band-split-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+  .band-photo { max-width: 260px; }
+}
+@media (max-width: 640px) {
+  .band { padding-block: var(--s-8); }
+  .band-overlap { padding-bottom: calc(var(--s-8) + 110px); }
+  .band-h1 { font-size: var(--t-3xl); }
+  .band-h2, .band-section-title { font-size: var(--t-2xl); }
+  .band-lead { font-size: var(--t-md); }
+}
+
+/* How it works: numbered steps down a line. */
+.steps-tl { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); position: relative; }
+.steps-tl::before {
+  content: ""; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px;
+  background: linear-gradient(var(--brand), var(--brand-tint-2));
+}
+.steps-tl > li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.step-n {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand-ink); color: #fff; font-weight: 700; font-size: var(--t-lg);
+  box-shadow: 0 0 0 6px var(--canvas);
+}
+.step-hd { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+@media (max-width: 560px) {
+  .steps-tl::before { left: 17px; }
+  .steps-tl > li { grid-template-columns: 36px minmax(0, 1fr); gap: var(--s-3); }
+  .step-n { width: 36px; height: 36px; font-size: var(--t-base); }
+}
+
+/* Stories: quote cards in two columns of uneven height. */
+.story-grid { columns: 2; column-gap: var(--s-6); }
+.story-card {
+  break-inside: avoid; margin-bottom: var(--s-6); border-top: 4px solid #f2c99d;
+  display: flex; flex-direction: column; gap: var(--s-4);
+}
+.story-card::before { content: "\201C"; font-family: Georgia, serif; font-size: 4.5rem; line-height: .55; height: 30px; color: #f2c99d; }
+.story-foot { display: flex; align-items: center; gap: 14px; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .story-grid { columns: 1; } }
+
+/* Team profile: bio beside a facts card. */
+.profile-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-9); align-items: start; }
+.profile-side { position: sticky; top: calc(var(--s-9) + 40px); }
+.profile-side .clinician-social { margin-top: var(--s-5); }
+@media (max-width: 900px) {
+  .profile-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+  .profile-side { position: static; }
+  /* The topic pills in the band replace the side list on narrow screens. */
+  .faq-layout > .faq-topics { display: none; }
 }

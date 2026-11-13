@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { SiteHeader } from "../../components/SiteHeader";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
+import { PageBand } from "../../components/PageBand";
 import { clinic } from "../../lib/clinic";
 import { clinicians, findClinician, founder, founderOgImage, siteUrl } from "../../lib/team";
 import { pageMetadata } from "../../../i18n/metadata";
@@ -49,6 +50,8 @@ export default async function ClinicianPage({ params }: Props) {
   const languageName = new Intl.DisplayNames([localeRegions[locale]], { type: "language" });
   const list = new Intl.ListFormat(localeRegions[locale], { style: "long", type: "conjunction" });
 
+  const hasFacts = c.languages.length > 0 || !!c.registrationNumber || c.socialLinks.length > 0;
+
   const base = siteUrl();
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -72,34 +75,42 @@ export default async function ClinicianPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <main id="main">
-        <section className="section-sm">
-          <div className="wrap about-founder">
-            {c.photo && (
-              <div className="about-founder-photo">
+        <PageBand
+          variant="split"
+          before={
+            <Link className="band-back" href="/about#clinicians">
+              <Icon name="arrow-left" size={14} />
+              {t("back")}
+            </Link>
+          }
+          title={c.name}
+          meta={
+            <>
+              <p className="band-meta">{t(`${key}.title`)}</p>
+              <p className="band-meta-sub">{t(`${key}.credentials`)}</p>
+            </>
+          }
+          aside={
+            c.photo && (
+              <div className="band-photo">
                 <Image
                   src={c.photo.src}
                   alt={t(`${key}.photoAlt`)}
                   width={c.photo.width}
                   height={c.photo.height}
-                  sizes="(max-width: 860px) 100vw, 45vw"
+                  sizes="(max-width: 900px) 260px, 360px"
                   style={{ objectPosition: c.photo.position }}
                   preload
                 />
               </div>
-            )}
-            <div className="about-founder-text">
-              <Link className="link-arrow small clinician-back" href="/about#clinicians">
-                <Icon name="arrow-left" size={14} />
-                {t("back")}
-              </Link>
-              <h1 className="display h-sec" style={{ marginTop: 14 }}>
-                {c.name}
-              </h1>
-              <p className="about-founder-title">{t(`${key}.title`)}</p>
-              <p className="small muted" style={{ margin: "2px 0 0" }}>
-                {t(`${key}.credentials`)}
-              </p>
-              <div className="prose" style={{ marginTop: 18 }}>
+            )
+          }
+        />
+
+        <section className="section-sm">
+          <div className={hasFacts ? "wrap profile-grid" : "wrap-read"}>
+            <div>
+              <div className="prose">
                 {Array.from({ length: c.fullBioParagraphs }, (_, i) => (
                   <p key={i}>{t(`${key}.fullBio.p${i + 1}`)}</p>
                 ))}
@@ -112,36 +123,6 @@ export default async function ClinicianPage({ params }: Props) {
                   <figcaption>{c.name}</figcaption>
                 </figure>
               )}
-
-              {(c.languages.length > 0 || c.registrationNumber) && (
-                <dl className="kv" style={{ marginTop: 22 }}>
-                  {c.languages.length > 0 && (
-                    <div>
-                      <dt>{t("languages")}</dt>
-                      <dd>{list.format(c.languages.map((l) => languageName.of(l) ?? l))}</dd>
-                    </div>
-                  )}
-                  {c.registrationNumber && (
-                    <div>
-                      <dt>{t("registration")}</dt>
-                      <dd>{c.registrationNumber}</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
-
-              {c.socialLinks.length > 0 && (
-                <ul className="clinician-social">
-                  {c.socialLinks.map((s) => (
-                    <li key={s.id}>
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t("social", { name: c.name, network: NETWORKS[s.id] })}>
-                        <Icon name={s.id} size={20} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
               <div className="about-cta-actions" style={{ justifyContent: "flex-start" }}>
                 <Link className="btn btn-lg" href="/sign-up">
                   {ta("cta.start")}
@@ -152,6 +133,38 @@ export default async function ClinicianPage({ params }: Props) {
                 </Link>
               </div>
             </div>
+
+            {hasFacts && (
+              <aside className="card card-pad-lg profile-side">
+                {(c.languages.length > 0 || c.registrationNumber) && (
+                  <dl className="kv">
+                    {c.languages.length > 0 && (
+                      <>
+                        <dt>{t("languages")}</dt>
+                        <dd>{list.format(c.languages.map((l) => languageName.of(l) ?? l))}</dd>
+                      </>
+                    )}
+                    {c.registrationNumber && (
+                      <>
+                        <dt>{t("registration")}</dt>
+                        <dd>{c.registrationNumber}</dd>
+                      </>
+                    )}
+                  </dl>
+                )}
+                {c.socialLinks.length > 0 && (
+                  <ul className="clinician-social">
+                    {c.socialLinks.map((s) => (
+                      <li key={s.id}>
+                        <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t("social", { name: c.name, network: NETWORKS[s.id] })}>
+                          <Icon name={s.id} size={20} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </aside>
+            )}
           </div>
         </section>
       </main>

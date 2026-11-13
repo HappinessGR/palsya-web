@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Shows the first few lines of long text with a "Read more" button that
@@ -8,7 +8,18 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
  * so on-page text editing still finds it. The button only appears when the
  * text is actually longer than the collapsed height.
  */
-export function ReadMore({ more, less, children }: { more: string; less: string; children: ReactNode }) {
+export function ReadMore({
+  more,
+  less,
+  lines,
+  children,
+}: {
+  more: string;
+  less: string;
+  /** Lines shown while collapsed (default 4). */
+  lines?: number;
+  children: ReactNode;
+}) {
   const id = useId();
   const body = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -28,7 +39,12 @@ export function ReadMore({ more, less, children }: { more: string; less: string;
 
   return (
     <div className="readmore">
-      <div ref={body} id={id} className={open ? "readmore-body open" : "readmore-body"}>
+      <div
+        ref={body}
+        id={id}
+        className={open ? "readmore-body open" : "readmore-body"}
+        style={lines ? ({ "--lines": lines } as CSSProperties) : undefined}
+      >
         {children}
       </div>
       {overflows && (
