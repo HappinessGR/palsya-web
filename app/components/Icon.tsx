@@ -73,7 +73,8 @@ const PATHS: Record<string, string> = {
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
   facebook: '<path d="M18 2.5h-3a5 5 0 0 0-5 5v3H7v4h3v7h4v-7h3l1-4h-4v-3a1 1 0 0 1 1-1h3z"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-  lightbulb: '<path d="M9 17h6"/><path d="M10 20h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3 10.1V17h6v-3.4A5.5 5.5 0 0 0 12 3.5z"/>',
+  whatsapp: '<path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.1 19.2z"/><path d="M9.2 8.2c-.5.5-.6 1.4-.2 2.3a8 8 0 0 0 4.5 4.5c.9.4 1.8.3 2.3-.2l.5-.7-1.9-1.2-.9.7a5 5 0 0 1-2.4-2.4l.7-.9-1.2-1.9z"/>',
+  lightbulb:'<path d="M9 17h6"/><path d="M10 20h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3 10.1V17h6v-3.4A5.5 5.5 0 0 0 12 3.5z"/>',
 };
 
 /**

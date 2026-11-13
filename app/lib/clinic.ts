@@ -5,8 +5,7 @@
  * User-facing labels are translated in locales/<locale>/contact.json.
  *
  * Not available yet, so deliberately not shown anywhere:
- * TODO(content): clinic email address
- * TODO(content): WhatsApp number
+ * TODO(content): WhatsApp number (the icon on /contact is a placeholder without a link)
  * TODO(content): KvK (Chamber of Commerce) number
  * TODO(content): VAT (btw) number
  * TODO(content): BIG / AGB registration of Dr Petrova
@@ -26,6 +25,7 @@ export const clinic = {
   timeZone: "Europe/Amsterdam",
 
   phone: { display: "020 463 82 43", tel: "+31204638243" },
+  email: "info@palsya.com",
 
   address: {
     street: "Valkenburgerstraat 188E", // i18n-ignore -- street address
@@ -54,6 +54,8 @@ export const clinic = {
     { id: "instagram", url: "https://www.instagram.com/acuvitae_beauty/" },
     { id: "facebook", url: "https://m.facebook.com/INJECTABLESACUPUNCTURE/?ref=bookmarks" },
     { id: "linkedin", url: "https://www.linkedin.com/in/margarita-petrova-06103525/" },
+    // Placeholder: shown as an icon without a link until the WhatsApp number is known.
+    { id: "whatsapp", url: null },
   ] as const,
 } as const;
 
@@ -86,6 +88,7 @@ export function clinicJsonLd() {
     "@type": "MedicalClinic",
     name: clinic.name,
     telephone: clinic.phone.tel,
+    email: clinic.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: clinic.address.street,
@@ -102,6 +105,6 @@ export function clinicJsonLd() {
       opens: d.opens,
       closes: d.closes,
     })),
-    sameAs: clinic.social.map((s) => s.url),
+    sameAs: clinic.social.flatMap((s) => (s.url ? [s.url] : [])),
   };
 }

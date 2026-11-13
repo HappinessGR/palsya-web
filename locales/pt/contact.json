@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Contacto | Palsya",
-    "description": "Contacte a Palsya: número de telefone, morada e horário de funcionamento da nossa clínica no centro de Amesterdão, e um formulário de contacto."
+    "description": "Contacte a Palsya: número de telefone, endereço de email e localização da nossa clínica no centro de Amesterdão, e um formulário de contacto."
   },
   "hero": {
     "eyebrow": "Contacto",
@@ -12,7 +12,8 @@
     "title": "Siga-nos",
     "instagram": "Palsya no Instagram (abre num novo separador)",
     "facebook": "Palsya no Facebook (abre num novo separador)",
-    "linkedin": "Dr Margarita Petrova no LinkedIn (abre num novo separador)"
+    "linkedin": "Dr Margarita Petrova no LinkedIn (abre num novo separador)",
+    "whatsapp": "Palsya no WhatsApp"
   },
   "urgent": {
     "strong": "Não utilize este formulário para assuntos urgentes.",
@@ -25,23 +26,11 @@
       "hint": "Ligue para colocar uma questão ou marcar uma consulta.",
       "call": "Ligar para {phone}"
     },
-    "address": {
-      "title": "Morada",
-      "open": "Abrir no Google Maps (abre num novo separador)"
-    },
-    "hours": {
-      "title": "Horário de funcionamento",
-      "closed": "Encerrado",
-      "range": "{opens} – {closes}",
-      "today": "Hoje"
+    "email": {
+      "title": "Email",
+      "hint": "Envie-nos um email com uma questão sobre o programa.",
+      "send": "Enviar um email para {email}"
     }
-  },
-  "map": {
-    "title": "Como chegar",
-    "consent": "O mapa é fornecido pela Google. Ao carregá-lo, são enviados dados como o seu endereço IP à Google.",
-    "show": "Mostrar mapa",
-    "open": "Abrir no Google Maps",
-    "frameTitle": "Mapa com a localização da Palsya em {address}"
   },
   "form": {
     "title": "Envie-nos uma mensagem",

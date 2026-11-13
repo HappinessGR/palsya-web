@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Icon } from "./Icon";
 import { BrandMark } from "./BrandMark";
 import { locales } from "../../i18n/config";
-import { clinic, clinicAddressLine, dateForTime, dateForWeekday, isOpen } from "../lib/clinic";
+import { clinic } from "../lib/clinic";
 
 const PRODUCT_LINKS = [
   { key: "howItWorks", href: "/how-it-works" },
@@ -25,9 +25,6 @@ const COMPANY_LINKS = [
 
 export async function Footer() {
   const t = await getTranslations("common");
-  const format = await getFormatter();
-  const time = (hhmm: string) =>
-    format.dateTime(dateForTime(hhmm), { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
   return (
     <footer className="foot">
@@ -67,23 +64,6 @@ export async function Footer() {
                   {clinic.phone.display}
                 </a>
               </li>
-              <li>
-                <a href={clinic.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  {clinicAddressLine}
-                </a>
-              </li>
-            </ul>
-            <p className="small strong foot-hours-title">{t("footer.clinic.hours")}</p>
-            <ul className="small">
-              {clinic.hours.filter(isOpen).map((d) => (
-                <li key={d.day}>
-                  {t("footer.clinic.day", {
-                    day: format.dateTime(dateForWeekday(d.day), { weekday: "long", timeZone: "UTC" }),
-                    opens: time(d.opens),
-                    closes: time(d.closes),
-                  })}
-                </li>
-              ))}
             </ul>
           </div>
 

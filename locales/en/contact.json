@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Contact | Palsya",
-    "description": "Contact Palsya: the phone number, address and opening hours of our practice in central Amsterdam, and a contact form."
+    "description": "Contact Palsya: the phone number, email address and location of our practice in central Amsterdam, and a contact form."
   },
   "hero": {
     "eyebrow": "Contact",
@@ -12,7 +12,8 @@
     "title": "Follow us",
     "instagram": "Palsya on Instagram (opens in a new tab)",
     "facebook": "Palsya on Facebook (opens in a new tab)",
-    "linkedin": "Dr Margarita Petrova on LinkedIn (opens in a new tab)"
+    "linkedin": "Dr Margarita Petrova on LinkedIn (opens in a new tab)",
+    "whatsapp": "Palsya on WhatsApp"
   },
   "urgent": {
     "strong": "Do not use this form for anything urgent.",
@@ -25,23 +26,11 @@
       "hint": "Call to ask a question or make an appointment.",
       "call": "Call {phone}"
     },
-    "address": {
-      "title": "Address",
-      "open": "Open in Google Maps (opens in a new tab)"
-    },
-    "hours": {
-      "title": "Opening hours",
-      "closed": "Closed",
-      "range": "{opens} – {closes}",
-      "today": "Today"
+    "email": {
+      "title": "Email",
+      "hint": "Email us with a question about the programme.",
+      "send": "Send an email to {email}"
     }
-  },
-  "map": {
-    "title": "How to find us",
-    "consent": "The map is provided by Google. Loading it sends data such as your IP address to Google.",
-    "show": "Show map",
-    "open": "Open in Google Maps",
-    "frameTitle": "Map showing Palsya at {address}"
   },
   "form": {
     "title": "Send us a message",

@@ -55,9 +55,7 @@
       "stripe": "Payments via Stripe"
     },
     "clinic": {
-      "phone": "Phone",
-      "hours": "Opening hours",
-      "day": "{day}: {opens} – {closes}"
+      "phone": "Phone"
     }
   },
   "medicalDisclaimer": "Palsya is a rehabilitation support programme. It does not diagnose, and it does not replace medical care. Always get a diagnosis from a doctor before starting, and contact a doctor about eye pain, redness, or changes in vision the same day.",

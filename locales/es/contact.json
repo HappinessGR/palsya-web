@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Contacto | Palsya",
-    "description": "Contacte con Palsya: teléfono, dirección y horario de nuestra consulta en el centro de Ámsterdam, y un formulario de contacto."
+    "description": "Contacte con Palsya: teléfono, correo electrónico y ubicación de nuestra consulta en el centro de Ámsterdam, y un formulario de contacto."
   },
   "hero": {
     "eyebrow": "Contacto",
@@ -12,7 +12,8 @@
     "title": "Síganos",
     "instagram": "Palsya en Instagram (se abre en una pestaña nueva)",
     "facebook": "Palsya en Facebook (se abre en una pestaña nueva)",
-    "linkedin": "Dr Margarita Petrova en LinkedIn (se abre en una pestaña nueva)"
+    "linkedin": "Dr Margarita Petrova en LinkedIn (se abre en una pestaña nueva)",
+    "whatsapp": "Palsya en WhatsApp"
   },
   "urgent": {
     "strong": "No utilice este formulario para asuntos urgentes.",
@@ -25,23 +26,11 @@
       "hint": "Llame para hacer una consulta o pedir cita.",
       "call": "Llamar al {phone}"
     },
-    "address": {
-      "title": "Dirección",
-      "open": "Abrir en Google Maps (se abre en una pestaña nueva)"
-    },
-    "hours": {
-      "title": "Horario de apertura",
-      "closed": "Cerrado",
-      "range": "{opens} – {closes}",
-      "today": "Hoy"
+    "email": {
+      "title": "Correo electrónico",
+      "hint": "Escríbanos con una consulta sobre el programa.",
+      "send": "Enviar un correo a {email}"
     }
-  },
-  "map": {
-    "title": "Cómo llegar",
-    "consent": "El mapa lo proporciona Google. Al cargarlo se envían a Google datos como su dirección IP.",
-    "show": "Mostrar mapa",
-    "open": "Abrir en Google Maps",
-    "frameTitle": "Mapa con la ubicación de Palsya en {address}"
   },
   "form": {
     "title": "Envíenos un mensaje",

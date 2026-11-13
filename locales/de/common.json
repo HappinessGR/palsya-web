@@ -55,9 +55,7 @@
       "stripe": "Zahlung über Stripe"
     },
     "clinic": {
-      "phone": "Telefon",
-      "hours": "Öffnungszeiten",
-      "day": "{day}: {opens} – {closes}"
+      "phone": "Telefon"
     }
   },
   "medicalDisclaimer": "Palsya ist ein Programm zur Unterstützung der Rehabilitation. Es stellt keine Diagnosen und ersetzt keine ärztliche Behandlung. Lassen Sie sich vor dem Start immer ärztlich untersuchen und wenden Sie sich bei Augenschmerzen, Rötung oder Sehveränderungen noch am selben Tag an eine Ärztin oder einen Arzt.",

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Contact | Palsya",
-    "description": "Contactez Palsya : numéro de téléphone, adresse et horaires d’ouverture de notre cabinet au centre d’Amsterdam, ainsi qu’un formulaire de contact."
+    "description": "Contactez Palsya : numéro de téléphone, adresse e-mail et emplacement de notre cabinet au centre d’Amsterdam, ainsi qu’un formulaire de contact."
   },
   "hero": {
     "eyebrow": "Contact",
@@ -12,7 +12,8 @@
     "title": "Suivez-nous",
     "instagram": "Palsya sur Instagram (s’ouvre dans un nouvel onglet)",
     "facebook": "Palsya sur Facebook (s’ouvre dans un nouvel onglet)",
-    "linkedin": "Dr Margarita Petrova sur LinkedIn (s’ouvre dans un nouvel onglet)"
+    "linkedin": "Dr Margarita Petrova sur LinkedIn (s’ouvre dans un nouvel onglet)",
+    "whatsapp": "Palsya sur WhatsApp"
   },
   "urgent": {
     "strong": "N’utilisez pas ce formulaire pour une demande urgente.",
@@ -25,23 +26,11 @@
       "hint": "Appelez-nous pour poser une question ou prendre rendez-vous.",
       "call": "Appeler le {phone}"
     },
-    "address": {
-      "title": "Adresse",
-      "open": "Ouvrir dans Google Maps (s’ouvre dans un nouvel onglet)"
-    },
-    "hours": {
-      "title": "Horaires d’ouverture",
-      "closed": "Fermé",
-      "range": "{opens} – {closes}",
-      "today": "Aujourd’hui"
+    "email": {
+      "title": "E-mail",
+      "hint": "Écrivez-nous pour toute question sur le programme.",
+      "send": "Envoyer un e-mail à {email}"
     }
-  },
-  "map": {
-    "title": "Comment nous trouver",
-    "consent": "La carte est fournie par Google. Son chargement transmet à Google des données telles que votre adresse IP.",
-    "show": "Afficher la carte",
-    "open": "Ouvrir dans Google Maps",
-    "frameTitle": "Carte indiquant Palsya au {address}"
   },
   "form": {
     "title": "Envoyez-nous un message",

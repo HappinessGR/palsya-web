@@ -55,9 +55,7 @@
       "stripe": "Pagamentos via Stripe"
     },
     "clinic": {
-      "phone": "Telefone",
-      "hours": "Horário de funcionamento",
-      "day": "{day}: {opens} – {closes}"
+      "phone": "Telefone"
     }
   },
   "medicalDisclaimer": "A Palsya é um programa de apoio à reabilitação. Não faz diagnósticos e não substitui os cuidados médicos. Obtenha sempre um diagnóstico de um médico antes de começar e contacte um médico no próprio dia se tiver dor, vermelhidão ou alterações da visão num olho.",

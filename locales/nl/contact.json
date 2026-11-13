@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Contact | Palsya",
-    "description": "Neem contact op met Palsya: telefoonnummer, adres en openingstijden van onze praktijk in het centrum van Amsterdam, en een contactformulier."
+    "description": "Neem contact op met Palsya: telefoonnummer, e-mailadres en locatie van onze praktijk in het centrum van Amsterdam, en een contactformulier."
   },
   "hero": {
     "eyebrow": "Contact",
@@ -12,7 +12,8 @@
     "title": "Volg ons",
     "instagram": "Palsya op Instagram (opent in een nieuw tabblad)",
     "facebook": "Palsya op Facebook (opent in een nieuw tabblad)",
-    "linkedin": "Dr Margarita Petrova op LinkedIn (opent in een nieuw tabblad)"
+    "linkedin": "Dr Margarita Petrova op LinkedIn (opent in een nieuw tabblad)",
+    "whatsapp": "Palsya op WhatsApp"
   },
   "urgent": {
     "strong": "Gebruik dit formulier niet voor spoedeisende zaken.",
@@ -25,23 +26,11 @@
       "hint": "Bel ons met een vraag of om een afspraak te maken.",
       "call": "Bel {phone}"
     },
-    "address": {
-      "title": "Adres",
-      "open": "Openen in Google Maps (opent in een nieuw tabblad)"
-    },
-    "hours": {
-      "title": "Openingstijden",
-      "closed": "Gesloten",
-      "range": "{opens} – {closes}",
-      "today": "Vandaag"
+    "email": {
+      "title": "E-mail",
+      "hint": "Mail ons met een vraag over het programma.",
+      "send": "Stuur een e-mail naar {email}"
     }
-  },
-  "map": {
-    "title": "Hoe u ons vindt",
-    "consent": "De kaart wordt geleverd door Google. Bij het laden worden gegevens zoals uw IP-adres naar Google verstuurd.",
-    "show": "Kaart tonen",
-    "open": "Openen in Google Maps",
-    "frameTitle": "Kaart met de locatie van Palsya op {address}"
   },
   "form": {
     "title": "Stuur ons een bericht",
