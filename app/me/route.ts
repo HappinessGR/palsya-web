@@ -1,13 +1,16 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { redirect } from "next/navigation";
 import { getActor } from "../../src/lib/authz";
 import { ROLE_HOME } from "../../src/lib/permissions";
 
 /**
  * "My dashboard": sends a signed-in user to their own area, decided by
  * users.role on the server — the header link never needs to know the role.
+ *
+ * The redirect is a path, not an absolute URL: behind the hosting proxy the
+ * request's own URL is the container's internal address (localhost:8080), so
+ * building the target from it sent browsers there.
  */
-export async function GET(req: NextRequest) {
+export async function GET() {
   const actor = await getActor();
-  const target = !actor ? "/login" : actor.blocked ? "/login?error=account_suspended" : ROLE_HOME[actor.role];
-  return NextResponse.redirect(new URL(target, req.url));
+  redirect(!actor ? "/login" : actor.blocked ? "/login?error=account_suspended" : ROLE_HOME[actor.role]);
 }
