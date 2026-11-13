@@ -138,6 +138,12 @@ export function BackOfficeShell({
           <h1>{current?.label ?? heading}</h1>
           <div className="topbar-r">
             <LanguageSwitcher />
+            <div className="bo-user">
+              <div className="avatar avatar-soft" aria-hidden="true">
+                {initials(userName)}
+              </div>
+              <span>{userName}</span>
+            </div>
           </div>
         </div>
         <main id="main">
