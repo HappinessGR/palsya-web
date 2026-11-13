@@ -53,7 +53,7 @@
   },
   "stages": {
     "eyebrow": "Le programme",
-    "title": "Cinq étapes, parce que la deuxième semaine et le cinquième mois ne posent pas le même problème",
+    "title": "Trois étapes, parce que la deuxième semaine et le cinquième mois ne posent pas le même problème",
     "readGuide": "Lire le guide complet",
     "stage": "Étape {n} · {name}"
   },

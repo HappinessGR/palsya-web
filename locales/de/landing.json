@@ -53,7 +53,7 @@
   },
   "stages": {
     "eyebrow": "Das Programm",
-    "title": "Fünf Phasen, denn Woche zwei und Monat fünf sind nicht dasselbe Problem",
+    "title": "Drei Phasen, denn Woche zwei und Monat fünf sind nicht dasselbe Problem",
     "readGuide": "Ganzen Ratgeber lesen",
     "stage": "Phase {n} · {name}"
   },

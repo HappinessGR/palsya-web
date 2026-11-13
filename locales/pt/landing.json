@@ -53,7 +53,7 @@
   },
   "stages": {
     "eyebrow": "O programa",
-    "title": "Cinco fases, porque a segunda semana e o quinto mês não são o mesmo problema",
+    "title": "Três fases, porque a segunda semana e o quinto mês não são o mesmo problema",
     "readGuide": "Ler o guia completo",
     "stage": "Fase {n} · {name}"
   },
