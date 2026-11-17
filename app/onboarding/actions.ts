@@ -70,16 +70,20 @@ export async function proceedFromStage(assessmentResponseId: string, override: b
     throw new Error("Cannot proceed past a blocking safety flag without an explicit override");
   }
 
-  await db.insert(safetyFlags).values(
-    result.flags.map((f) => ({
-      assessmentResponseId,
-      level: f.level,
-      flagId: f.id,
-      title: tAuditEn(flagKey(f) + ".title"),
-      body: tAuditEn(flagKey(f) + ".body", f.values),
-      overriddenAt: override && (f.level === "urgent" || f.level === "wait") ? new Date() : null,
-    })),
-  );
+  // Many patients have no safety flags at all, and Drizzle refuses an insert
+  // with no rows ("values() must be called with at least one value").
+  if (result.flags.length > 0) {
+    await db.insert(safetyFlags).values(
+      result.flags.map((f) => ({
+        assessmentResponseId,
+        level: f.level,
+        flagId: f.id,
+        title: tAuditEn(flagKey(f) + ".title"),
+        body: tAuditEn(flagKey(f) + ".body", f.values),
+        overriddenAt: override && (f.level === "urgent" || f.level === "wait") ? new Date() : null,
+      })),
+    );
+  }
 
   await db.insert(phaseAssignments).values({
     patientProfileId,
