@@ -54,7 +54,8 @@ to the server console.
 - `components/ui/`: shadcn primitives. Add more with the shadcn CLI and don't hand-edit them heavily.
 - `src/db/`: Drizzle client (`index.ts`), `relations.ts`, and tables in `schema/` (exported from `schema/index.ts`)
 - `src/lib/`: server logic: `authz.ts`, `permissions.ts`, `audit.ts`, `assessment.ts`, `clinician.ts`,
-  `user-admin.ts`, `password-reset.ts`, `patient-identity.ts`
+  `user-admin.ts`, `password-reset.ts`, `patient-identity.ts`, `scans.ts` (scan photos), `storage.ts` (private file storage)
+- `docs/mobile-api.md`: the API the mobile app uses (Clerk token sign-in, `/api/me`, `/api/scans`). Keep it in step with those routes.
 - `lib/`: `billing/` (Stripe trial and subscription) and `email/` (mailer and templates)
 - `i18n/`: next-intl config. `locales/<locale>/<namespace>.json`: messages.
 - `drizzle/`: generated migrations. Never edit an applied migration. Add a new one instead.

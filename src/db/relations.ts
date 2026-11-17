@@ -31,6 +31,14 @@ export const dbRelations = defineRelations(schema, (r) => ({
     dailySessions: r.many.dailySessions({ from: r.patientProfiles.id, to: r.dailySessions.patientProfileId }),
     clinicianNotes: r.many.clinicianNotes({ from: r.patientProfiles.id, to: r.clinicianNotes.patientProfileId }),
     consultations: r.many.consultations({ from: r.patientProfiles.id, to: r.consultations.patientProfileId }),
+    scans: r.many.scans({ from: r.patientProfiles.id, to: r.scans.patientProfileId }),
+  },
+  scans: {
+    patientProfile: r.one.patientProfiles({ from: r.scans.patientProfileId, to: r.patientProfiles.id }),
+    photos: r.many.scanPhotos({ from: r.scans.id, to: r.scanPhotos.scanId }),
+  },
+  scanPhotos: {
+    scan: r.one.scans({ from: r.scanPhotos.scanId, to: r.scans.id }),
   },
   assessmentResponses: {
     patientProfile: r.one.patientProfiles({ from: r.assessmentResponses.patientProfileId, to: r.patientProfiles.id }),

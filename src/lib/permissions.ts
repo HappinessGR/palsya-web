@@ -22,8 +22,10 @@ export type Permission =
   | "patients:assigned:notes"
   | "patients:assigned:stage"
   | "patients:assigned:consultations" // answer calls their patients ask for (src/lib/consultations.ts)
+  | "patients:assigned:photos" // view the scan photos of their patients (src/lib/scans.ts)
   // Admin.
   | "patients:all:read"
+  | "patients:all:photos" // view any patient's scan photos
   | "users:read"
   | "users:invite"
   | "users:role"
@@ -36,9 +38,16 @@ export type Permission =
 
 export const ROLE_PERMISSIONS: Record<AppRole, readonly Permission[]> = {
   patient: ["self:programme", "self:billing"],
-  clinician: ["patients:assigned:read", "patients:assigned:notes", "patients:assigned:stage", "patients:assigned:consultations"],
+  clinician: [
+    "patients:assigned:read",
+    "patients:assigned:notes",
+    "patients:assigned:stage",
+    "patients:assigned:consultations",
+    "patients:assigned:photos",
+  ],
   admin: [
     "patients:all:read",
+    "patients:all:photos",
     "users:read",
     "users:invite",
     "users:role",

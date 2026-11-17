@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .clerk/
+
+# scan photos kept on disk during local tests (STORAGE_DIR)
+.scan-storage/

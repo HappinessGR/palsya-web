@@ -27,7 +27,11 @@ export default clerkMiddleware(async (auth, req) => {
   if (password) {
     const { pathname, search } = req.nextUrl;
     const ok = req.cookies.get(PREVIEW_COOKIE)?.value === (await previewToken(password));
-    if (!ok && !bypassesPreview(pathname)) {
+    // The mobile app has no preview cookie. An API call that carries a Clerk
+    // session token is let through to the route, which still checks the token
+    // and the role itself (401/403); pages always need the cookie.
+    const tokenApiCall = pathname.startsWith("/api/") && /^Bearer \S/.test(req.headers.get("authorization") ?? "");
+    if (!ok && !tokenApiCall && !bypassesPreview(pathname)) {
       if (pathname.startsWith("/api/") || pathname.startsWith("/trpc/")) {
         return NextResponse.json({ error: "preview_locked" }, { status: 401 });
       }

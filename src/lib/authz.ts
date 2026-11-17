@@ -153,6 +153,18 @@ export async function authorizeApi(permission: Permission): Promise<ApiAuthResul
   return { ok: true, actor };
 }
 
+/**
+ * API guard for routes several roles share (e.g. a scan photo: the patient,
+ * their clinician or an admin). Only checks "signed in and not suspended";
+ * the route's library function must decide what this actor may see.
+ */
+export async function authorizeSignedInApi(): Promise<ApiAuthResult> {
+  const actor = await getActor();
+  if (!actor) return { ok: false, response: NextResponse.json({ error: "not_signed_in" }, { status: 401 }) };
+  if (actor.blocked) return { ok: false, response: NextResponse.json({ error: "forbidden" }, { status: 403 }) };
+  return { ok: true, actor };
+}
+
 /** Server-action guard: same rules as authorizeApi, as a plain result. */
 export async function authorizeAction(
   permission: Permission,

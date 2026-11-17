@@ -58,6 +58,12 @@ export const consultationStatusEnum = pgEnum('consultation_status', [
   'cancelled',
 ]);
 
+// Guided face scans (src/db/schema/scans.ts). The steps match the photo
+// steps of the website scan page (app/dashboard/scan/scanner.ts).
+export const scanStatusEnum = pgEnum('scan_status', ['draft', 'complete']);
+export const scanSourceEnum = pgEnum('scan_source', ['mobile', 'web']);
+export const scanStepEnum = pgEnum('scan_step', ['rest', 'brow', 'smile', 'eyes']);
+
 // Spec 5.4 preferences.
 export const textSizeEnum = pgEnum('text_size', ['normal', 'large', 'xl']);
 

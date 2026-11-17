@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../db";
 import { actionTypes, activityLog } from "../db/schema/activity";
 
-/** Codes seeded into action_types by the migrations under drizzle/ (roles_audit_password_reset, site_text_overrides, password_reset_sent, consultations). */
+/** Codes seeded into action_types by the migrations under drizzle/ (roles_audit_password_reset, site_text_overrides, password_reset_sent, consultations, scans). */
 export type AuditAction =
   | "role_changed"
   | "user_invited"
@@ -21,7 +21,10 @@ export type AuditAction =
   | "site_text_published"
   | "site_text_reverted"
   | "consultation_requested"
-  | "consultation_updated";
+  | "consultation_updated"
+  | "scan_completed"
+  | "scan_deleted"
+  | "scan_photo_viewed";
 
 const actionTypeIds = new Map<string, number>();
 

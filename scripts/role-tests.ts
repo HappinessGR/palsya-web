@@ -1,7 +1,8 @@
 /**
  * End-to-end checks for server-assigned roles, permissions and password reset.
  *
- *   MAIL_OUTBOX_DIR=.mail-outbox npx next start -p 3100   (other terminal, after `next build`; no -H: it proxies via localhost)
+ *   MAIL_OUTBOX_DIR=.mail-outbox STORAGE_DIR=.scan-storage npx next start -p 3100   (other terminal, after `next build`; no -H: it proxies via localhost)
+ *   (STORAGE_DIR keeps the scan-photo tests' files in a local folder; leave the S3_* variables unset for that run.)
  *   MAIL_OUTBOX_DIR=.mail-outbox npx tsx scripts/role-tests.ts [http://127.0.0.1:3100]
  *
  * Creates three throwaway accounts in the Clerk DEVELOPMENT instance
@@ -119,6 +120,20 @@ async function call(
   } catch {}
   return { status: res.status, location: location ? new URL(location, BASE).pathname : null, json, text };
 }
+/** A request with a raw (non-JSON) body, for photo uploads and downloads. */
+async function raw(pathname: string, as: string, method = "GET", body?: Uint8Array) {
+  const res = await fetch(BASE + pathname, {
+    method,
+    headers: { authorization: `Bearer ${await tokenFor(as)}`, ...(body ? { "content-type": "application/octet-stream" } : {}) },
+    body: body as BodyInit | undefined,
+  });
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  let json: Record<string, unknown> | null = null;
+  try {
+    json = JSON.parse(Buffer.from(bytes).toString("utf8"));
+  } catch {}
+  return { status: res.status, type: res.headers.get("content-type"), bytes, json };
+}
 const where = (r: { status: number; location: string | null }) =>
   r.location ? `${r.status}→${r.location}` : String(r.status);
 
@@ -231,6 +246,50 @@ async function main() {
   record("clinician", "change assigned patient's stage", "200", String(stageRes.status), stageRes.status === 200 || stageRes.status === 201);
   record("clinician", "clinician opens own patient page", "200", String((await call(`/clinician/patients/${pp.id}`, { as: clinician.id })).status));
 
+  // ── Mobile API: who am I, and scan photos (patient is assigned to the clinician here) ──
+  const me = await call("/api/me", { as: patient.id });
+  record("mobile", "GET /api/me with a Bearer token (patient)", "200 patient", `${me.status} ${me.json?.role}`);
+  record("mobile", "GET /api/me as clinician has no patient block", "clinician null", `${(await call("/api/me", { as: clinician.id })).json?.role} ${JSON.stringify((await call("/api/me", { as: clinician.id })).json?.patient)}`);
+  record("mobile", "GET /api/me signed out", "401", String((await call("/api/me")).status));
+  record("mobile", "GET /api/me with a made-up token", "401", String((await call("/api/me", { headers: { authorization: "Bearer not.a.token" } })).status));
+
+  const jpeg = new Uint8Array(2048).fill(7);
+  jpeg.set([0xff, 0xd8, 0xff, 0xe0]);
+  const noConsent = await call("/api/scans", { as: patient.id, method: "POST", body: {} });
+  record("scans", "start a scan without photo consent", "403 consent_required", `${noConsent.status} ${noConsent.json?.error}`);
+  await sql`insert into consent_records (user_id, consent_type, policy_version, granted) values (${patientRow.id}, 'photo_storage_analysis', 'role-tests', true)`;
+  record("scans", "clinician starts a scan", "403", String((await call("/api/scans", { as: clinician.id, method: "POST", body: {} })).status));
+  const created = await call("/api/scans", { as: patient.id, method: "POST", body: { source: "mobile" } });
+  const scanId = String((created.json?.scan as { id?: string } | undefined)?.id ?? "");
+  record("scans", "patient starts a scan", "201 draft", `${created.status} ${(created.json?.scan as { status?: string } | undefined)?.status}`);
+  const sUrl = `/api/scans/${scanId}`;
+  record("scans", "upload a file that is not an image", "415", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", new TextEncoder().encode("<html>not a photo</html>"))).status));
+  record("scans", "upload a photo over 8 MB", "413", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", new Uint8Array(8 * 1024 * 1024 + 1))).status));
+  record("scans", "upload to an unknown step", "400", String((await raw(`${sUrl}/photos/wink`, patient.id, "PUT", jpeg)).status));
+  record("scans", "another patient uploads into this scan", "404", String((await raw(`${sUrl}/photos/rest`, sneaky.id, "PUT", jpeg)).status));
+  record("scans", "upload first photo", "200", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", jpeg)).status));
+  record("scans", "complete with photos missing", "409 incomplete", (({ status, json }) => `${status} ${json?.error}`)(await call(`${sUrl}/complete`, { as: patient.id, method: "POST" })));
+  for (const step of ["brow", "smile", "eyes"]) await raw(`${sUrl}/photos/${step}`, patient.id, "PUT", jpeg);
+  record("scans", "assigned clinician cannot see a draft", "404", String((await call(sUrl, { as: clinician.id })).status));
+  const done = await call(`${sUrl}/complete`, { as: patient.id, method: "POST" });
+  record("scans", "complete with all four photos", "200 complete 4", `${done.status} ${(done.json?.scan as { status?: string } | undefined)?.status} ${((done.json?.scan as { photos?: unknown[] } | undefined)?.photos ?? []).length}`);
+  record("scans", "change a photo after completing", "409", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", jpeg)).status));
+  const mine = await raw(`${sUrl}/photos/smile`, patient.id);
+  record("scans", "patient downloads own photo", "200 image/jpeg same bytes", `${mine.status} ${mine.type} ${Buffer.from(mine.bytes).equals(Buffer.from(jpeg)) ? "same bytes" : "different"}`);
+  record("scans", "patient lists own scans", "1", String(((await call("/api/scans", { as: patient.id })).json?.scans as unknown[] | undefined)?.length));
+  record("scans", "another patient opens the scan", "404", String((await call(sUrl, { as: sneaky.id })).status));
+  record("scans", "another patient downloads a photo", "404", String((await raw(`${sUrl}/photos/smile`, sneaky.id)).status));
+  record("scans", "signed-out photo download", "401", String((await call(`${sUrl}/photos/smile`)).status));
+  record("scans", "assigned clinician lists the patient's scans", "200 1", (({ status, json }) => `${status} ${(json?.scans as unknown[] | undefined)?.length}`)(await call(`/api/patients/${pp.id}/scans`, { as: clinician.id })));
+  record("scans", "assigned clinician downloads a photo", "200", String((await raw(`${sUrl}/photos/rest`, clinician.id)).status));
+  record("scans", "admin downloads a photo", "200", String((await raw(`${sUrl}/photos/rest`, admin.id)).status));
+  const [sneakyPp] = await sql`select p.id from patient_profiles p join users u on u.id = p.user_id where u.clerk_user_id = ${sneaky.id}`;
+  record("scans", "clinician lists scans of a patient not assigned to them", "404", String((await call(`/api/patients/${sneakyPp.id}/scans`, { as: clinician.id })).status));
+  record("scans", "patient lists another patient's scans", "404", String((await call(`/api/patients/${pp.id}/scans`, { as: sneaky.id })).status));
+  record("scans", "clinician deletes a patient's scan", "403", String((await call(sUrl, { as: clinician.id, method: "DELETE" })).status));
+  record("scans", "patient deletes own scan", "204", String((await call(sUrl, { as: patient.id, method: "DELETE" })).status));
+  record("scans", "deleted scan is gone", "404", String((await call(sUrl, { as: patient.id })).status));
+
   // Invitations.
   const inviteStart = Date.now();
   const inv = await call("/api/admin/invitations", { as: admin.id, method: "POST", body: { email: EMAIL("invited"), role: "clinician", locale: "de" } });
@@ -263,7 +322,7 @@ async function main() {
   const audit = await sql`select t.code, count(*)::int n from activity_log a join action_types t on t.id = a.action_type_id
                           where a.created_at >= ${auditStart.toISOString()} group by 1 order by 1`;
   const codes = Object.fromEntries(audit.map((r) => [r.code, r.n]));
-  for (const code of ["role_changed", "patient_assigned", "clinician_note_added", "patient_stage_changed", "user_invited", "invitation_revoked", "password_reset_sent"]) {
+  for (const code of ["role_changed", "patient_assigned", "clinician_note_added", "patient_stage_changed", "user_invited", "invitation_revoked", "password_reset_sent", "scan_completed", "scan_photo_viewed", "scan_deleted"]) {
     record("audit", `activity_log has ${code}`, "≥1", (codes[code] ?? 0) >= 1 ? "≥1" : "0");
   }
 
