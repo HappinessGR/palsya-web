@@ -5,6 +5,7 @@ import type { UserJSON, DeletedObjectJSON } from "@clerk/nextjs/server";
 import { db } from "../../../../src/db";
 import { users, patientProfiles, staffProfiles } from "../../../../src/db/schema/users";
 import { deletedEmailSql, invitedRole, releaseDeletedEmail } from "../../../../src/lib/authz";
+import { cancelSubscriptionForDeletedUser } from "../../../../lib/billing/trial-subscription.service";
 
 // Closes the gap noted in app/dashboard/data.ts: without this webhook no
 // `users` row is ever created, so getPatientStage() always falls back to
@@ -103,6 +104,8 @@ export async function POST(req: NextRequest) {
             .update(users)
             .set({ deletedAt: new Date(), status: "suspended", email: deletedEmailSql, updatedAt: new Date() })
             .where(eq(users.clerkUserId, data.id));
+          // A deleted account must not keep being billed.
+          await cancelSubscriptionForDeletedUser(data.id);
         }
         break;
       }

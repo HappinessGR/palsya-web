@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "../components/SiteHeader";
-import { AuthSidePanel } from "../components/AuthSidePanel";
+import { LoginWelcomeCompact, LoginWelcomePanel } from "../components/LoginWelcomePanel";
 import { redirectSignedInToDashboard } from "../../src/lib/authz";
 import { pageMetadata } from "../../i18n/metadata";
 import { AuthTabsClient } from "./AuthTabsClient";
@@ -13,6 +13,7 @@ export async function generateMetadata() {
 const ERROR_KEYS = {
   account_suspended: "accountSuspended",
   not_signed_in: "notSignedIn",
+  session_ended: "sessionEnded", // signed out because the browser was closed (src/lib/browser-session.ts)
   generic: "generic",
 } as const;
 
@@ -36,16 +37,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     <>
       <SiteHeader />
       <div className="auth-wrap">
-        <AuthSidePanel
-          title={t("login.side.title")}
-          points={[
-            t("login.side.points.patients"),
-            t("login.side.points.clinicians"),
-            t("login.side.points.missedDays"),
-          ]}
-        />
+        <LoginWelcomePanel />
         <div className="auth-main">
           <div className="auth-card">
+            <LoginWelcomeCompact />
             <AuthTabsClient initialMode={mode === "signup" ? "signup" : "signin"} error={errorMessage} />
           </div>
         </div>

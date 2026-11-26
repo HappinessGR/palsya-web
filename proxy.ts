@@ -1,6 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { bypassesPreview, PREVIEW_COOKIE, previewPassword, previewToken } from "./src/lib/preview-gate";
+import { BROWSER_SESSION_COOKIE, SESSION_ENDED_PATH } from "./src/lib/browser-session";
 
 const isProtectedPage = createRouteMatcher([
   "/dashboard(.*)",
@@ -11,6 +12,7 @@ const isProtectedPage = createRouteMatcher([
   "/welcome-back",
   "/auth/continue",
   "/me",
+  "/billing(.*)",
 ]);
 
 // 1. Preview password (src/lib/preview-gate.ts): while SITE_PASSWORD is set,
@@ -46,9 +48,34 @@ export default clerkMiddleware(async (auth, req) => {
 
   if (isProtectedPage(req)) await auth.protect();
 
-  if (password) {
+  // 3. Signed out when the browser closes (src/lib/browser-session.ts). Pages only.
+  const { pathname } = req.nextUrl;
+  const isPage = !pathname.startsWith("/api/") && !pathname.startsWith("/trpc/") && !pathname.startsWith("/__clerk");
+  let setMarker = false;
+  if (isPage && !req.cookies.has(BROWSER_SESSION_COOKIE)) {
+    const { userId } = await auth();
+    if (userId && pathname !== SESSION_ENDED_PATH) {
+      const url = req.nextUrl.clone();
+      url.pathname = SESSION_ENDED_PATH;
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    // Signed out (or on the sign-out page): mark this browser session.
+    setMarker = !userId;
+  }
+
+  if (password || setMarker) {
     const res = NextResponse.next();
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (password) res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (setMarker) {
+      // No maxAge/expires: the browser deletes it when it closes.
+      res.cookies.set(BROWSER_SESSION_COOKIE, "1", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+      });
+    }
     return res;
   }
 });

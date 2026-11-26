@@ -1,21 +1,23 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { SiteHeader } from "../../components/SiteHeader";
-import { AuthSidePanel } from "../../components/AuthSidePanel";
 import { SignInForm } from "../../components/auth/SignInForm";
 
-export function SignInPageClient() {
+/** `side` and `compact` are the server-rendered welcome panel shared with /login. */
+export function SignInPageClient({ side, compact }: { side: ReactNode; compact: ReactNode }) {
   const t = useTranslations("auth.signIn");
 
   return (
     <>
       <SiteHeader />
       <div className="auth-wrap">
-        <AuthSidePanel title={t("side.title")} points={[t("side.points.history"), t("side.points.missedDays")]} />
+        {side}
         <div className="auth-main">
           <div className="auth-card">
+            {compact}
             <SignInForm
               intro={
                 <>

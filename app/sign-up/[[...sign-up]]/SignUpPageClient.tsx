@@ -1,32 +1,24 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { SiteHeader } from "../../components/SiteHeader";
-import { AuthSidePanel } from "../../components/AuthSidePanel";
 import { SelectedPlanCard } from "../../components/auth/SelectedPlanCard";
 import { SignUpForm } from "../../components/auth/SignUpForm";
 
-export function SignUpPageClient() {
+/** `side` and `compact` are the server-rendered welcome panel shared with /login. */
+export function SignUpPageClient({ side, compact }: { side: ReactNode; compact: ReactNode }) {
   const t = useTranslations("auth.signUp");
 
   return (
     <>
       <SiteHeader />
       <div className="auth-wrap">
-        <AuthSidePanel
-          title={t("side.title")}
-          points={[
-            t("side.points.matched"),
-            t("side.points.scans"),
-            t("side.points.consultations"),
-            t("side.points.cancel"),
-          ]}
-          quote={{ q: t("side.quote"), who: "Marek T., Kraków" }}
-        />
+        {side}
         <div className="auth-main">
           <div className="auth-card">
+            {compact}
             <SignUpForm
               intro={
                 <>
