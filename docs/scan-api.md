@@ -30,6 +30,8 @@ A scan starts as a `draft`. When all nine photos are in, the app completes it. A
 
 Photos must be **JPEG, PNG or HEIC**, at most **10 MB** (10,485,760 bytes). The server checks the file's real contents, not just its name or declared type.
 
+> **Size:** please shrink each photo before upload: a JPEG about **1600 px on the long side**, quality around 80, is usually 300–500 KB. That is plenty for a clinician to compare expressions, makes uploads quicker on mobile data, and keeps storage small. Full-size phone photos (often 3–5 MB) work too, up to the 10 MB limit.
+
 > **HEIC:** clinicians view scans in a web browser, and only Safari shows HEIC. Please send JPEG unless there's a strong reason not to (on iOS, ask the camera or image picker for JPEG, or convert before upload).
 
 ## Who can do what
@@ -48,7 +50,7 @@ Each time a clinician or admin is given view links, it is recorded in the audit 
 
 ## Upload flow
 
-The photo goes straight from the phone to private storage (Cloudflare R2, EU). It never passes through the Palsya server.
+The photo goes straight from the phone to private storage (an S3-compatible bucket in Frankfurt, EU). It never passes through the Palsya server.
 
 ```
 1. POST /api/scans                         → { scan }          start a draft scan (once per scan)
@@ -113,7 +115,7 @@ Response `200`:
 ```json
 {
   "upload": {
-    "uploadUrl": "https://<account>.eu.r2.cloudflarestorage.com/<bucket>/pending/…?X-Amz-Algorithm=…&X-Amz-Signature=…",
+    "uploadUrl": "https://<storage-host>/<bucket>/pending/…?X-Amz-Algorithm=…&X-Amz-Signature=…",
     "method": "PUT",
     "headers": { "Content-Type": "image/jpeg" },
     "uploadKey": "pending/7c1e…/5f0c…/rest-9f2c…e1.jpg",
@@ -192,7 +194,7 @@ If storage can't be reached you get `503 storage_unavailable` and **nothing is d
       "step": "rest",
       "contentType": "image/jpeg",
       "byteSize": 482113,
-      "url": "https://<account>.eu.r2.cloudflarestorage.com/<bucket>/scans/…?X-Amz-Signature=…",
+      "url": "https://<storage-host>/<bucket>/scans/…?X-Amz-Signature=…",
       "urlExpiresAt": "2026-11-24T09:21:02.000Z"
     }
   ]
@@ -225,9 +227,11 @@ Palsya API errors are `{ "error": "<code>" }`:
 | 503 | `storage_not_configured` | Photo storage isn't switched on for this server |
 | 503 | `storage_unavailable` | Storage couldn't be reached. Try again later. |
 
-Errors from the storage URLs themselves (the `PUT` and photo `GET`) come from Cloudflare R2 as XML, usually `403` (expired or tampered URL, wrong type or size) or `404` (the photo was deleted).
+Errors from the storage URLs themselves (the `PUT` and photo `GET`) come from the storage service as XML, usually `403` (expired or tampered URL, wrong type or size) or `404` (the photo was deleted).
 
 ## Changes from the first version
+
+- Photo storage moved to another S3-compatible service. Nothing changes for the app: keep using `uploadUrl` and photo `url` exactly as given, whatever their host.
 
 - A scan now has **nine** photos instead of four. The new steps are `eyes_down`, `smile_open`, `pucker`, `lower_lip` and `nose`, and `eyes` now comes before `smile` (see the table in [What a scan is](#what-a-scan-is)). Completing needs all nine. Older completed scans keep their four photos; `photos` only lists the steps that have one.
 

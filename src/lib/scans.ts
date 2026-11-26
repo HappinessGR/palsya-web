@@ -27,11 +27,12 @@ import {
  * scan complete. Used by the mobile app through app/api/scans (docs/scan-api.md).
  *
  * Photos never pass through our server:
- *   1. createUploadUrl: a presigned PUT to a `pending/` key in R2 (5 minutes)
- *   2. the app uploads the file straight to R2
+ *   1. createUploadUrl: a presigned PUT to a `pending/` key in storage (5 minutes)
+ *   2. the app uploads the file straight to storage
  *   3. confirmPhoto: we check the stored file's size and real type, copy it
- *      inside R2 to its final `scans/` key and record it. Unconfirmed
- *      `pending/` files are removed by the bucket's lifecycle rule after a day.
+ *      inside storage to its final `scans/` key and record it.
+ * Storage runs no lifecycle rules, so unconfirmed `pending/` files are removed
+ * here: when the scan is completed or deleted, and when a draft goes stale.
  * Photos are viewed through presigned GET URLs (5 minutes).
  *
  * Callers check that someone is signed in; every function here decides what
@@ -420,6 +421,13 @@ export async function completeScan(actor: Actor, scanId: unknown): Promise<ScanR
   if (!row) return { ok: false, error: "not_draft" };
 
   await logAction(actor.userId, "scan_completed", { type: "scan", id: row.id }, { source: row.source });
+  try {
+    // Uploads that were never confirmed: the scan can't take photos any more.
+    await deletePrefix(scanPrefixes(own.profileId, row.id)[1]);
+  } catch (e) {
+    if (!(e instanceof StorageError)) throw e;
+    console.error(`[scans] ${e.message}`); // the scan is complete either way
+  }
   return guarded(async () => ({ ok: true, value: (await withPhotos([row]))[0] }));
 }
 

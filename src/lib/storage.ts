@@ -11,44 +11,48 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 /**
- * Private file storage for patient photos: a Cloudflare R2 bucket in the EU
- * jurisdiction (facial photos are health data under GDPR, so they stay in the EU).
+ * Private file storage for patient photos: an S3-compatible bucket in the EU
+ * (facial photos are health data under GDPR, so they stay in the EU). In
+ * production this is Neon Object Storage on the production branch
+ * (aws-eu-central-1, Frankfurt), which needs path-style addressing.
  *
- *   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+ *   STORAGE_ENDPOINT, STORAGE_REGION, STORAGE_BUCKET,
+ *   STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY
  *
- * The bucket is private and has no public access or custom domain. Files are
- * reached only through short-lived presigned URLs, which are handed out after the
- * caller's permission check (src/lib/scans.ts). The image bytes never pass
- * through our server.
+ * The bucket is private. Files are reached only through short-lived presigned
+ * URLs, which are handed out after the caller's permission check
+ * (src/lib/scans.ts). The image bytes never pass through our server.
  *
  * Never log a key or a presigned URL. Storage errors become a StorageError
  * whose message holds only the error name.
  */
-
-/** The bucket must be created with jurisdiction "eu"; its S3 address has ".eu." in it. */
-const R2_JURISDICTION_HOST = "eu.r2.cloudflarestorage.com";
 
 type Driver = { client: S3Client; bucket: string } | null;
 let cached: Driver | undefined;
 
 function driver(): Driver {
   if (cached !== undefined) return cached;
-  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
-  if (R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET) {
-    cached = {
-      bucket: R2_BUCKET,
-      client: new S3Client({
-        endpoint: `https://${R2_ACCOUNT_ID}.${R2_JURISDICTION_HOST}`,
-        region: "auto",
-        credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
-        // Newer SDKs add CRC checksums to every request by default, which breaks
-        // presigned uploads on R2. Only send them where S3 requires them.
-        requestChecksumCalculation: "WHEN_REQUIRED",
-        responseChecksumValidation: "WHEN_REQUIRED",
-      }),
-    };
-  } else {
-    cached = null;
+  const { STORAGE_ENDPOINT, STORAGE_REGION, STORAGE_BUCKET, STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY } = process.env;
+  cached = null;
+  if (STORAGE_ENDPOINT && STORAGE_REGION && STORAGE_BUCKET && STORAGE_ACCESS_KEY_ID && STORAGE_SECRET_ACCESS_KEY) {
+    if (!STORAGE_REGION.startsWith("eu-") || !STORAGE_ENDPOINT.startsWith("https://")) {
+      // i18n-ignore -- server log message, never shown to users
+      console.error("[storage] refused: photo storage must be an https endpoint in an EU region (STORAGE_REGION eu-…)");
+    } else {
+      cached = {
+        bucket: STORAGE_BUCKET,
+        client: new S3Client({
+          endpoint: STORAGE_ENDPOINT,
+          region: STORAGE_REGION,
+          forcePathStyle: true,
+          credentials: { accessKeyId: STORAGE_ACCESS_KEY_ID, secretAccessKey: STORAGE_SECRET_ACCESS_KEY },
+          // Newer SDKs add CRC checksums to every request by default, which breaks
+          // presigned uploads. Only send them where S3 requires them.
+          requestChecksumCalculation: "WHEN_REQUIRED",
+          responseChecksumValidation: "WHEN_REQUIRED",
+        }),
+      };
+    }
   }
   return cached;
 }
@@ -95,8 +99,8 @@ async function run<T>(fn: (d: NonNullable<Driver>) => Promise<T>): Promise<T> {
 
 /**
  * A URL the app can PUT one file to, valid for `expiresIn` seconds. Content-Type
- * and Content-Length are part of the signature: R2 refuses an upload of another
- * type or size.
+ * and Content-Length are part of the signature. The stored size and real type
+ * are checked again when the upload is confirmed (confirmPhoto in scans.ts).
  */
 export async function presignPut(key: string, contentType: string, byteSize: number, expiresIn: number): Promise<string> {
   return run((d) =>
@@ -150,7 +154,7 @@ export async function readHead(key: string, length: number): Promise<Uint8Array 
   });
 }
 
-/** Copies a file inside the bucket. R2 does the copy; nothing is downloaded. */
+/** Copies a file inside the bucket. Storage does the copy; nothing is downloaded. */
 export async function copyObject(fromKey: string, toKey: string, contentType: string): Promise<void> {
   await run((d) =>
     d.client.send(

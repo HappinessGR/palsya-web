@@ -2,7 +2,7 @@
  * End-to-end checks for server-assigned roles, permissions and password reset.
  *
  *   MAIL_OUTBOX_DIR=.mail-outbox npx next start -p 3100   (other terminal, after `next build`; no -H: it proxies via localhost)
- *   The scan-photo tests upload to R2: point the R2_* variables in .env at the separate
+ *   The scan-photo tests upload to storage: point the STORAGE_* variables in .env at the separate
  *   EU test bucket (never the production bucket). Without them those tests are reported as failed.
  *   MAIL_OUTBOX_DIR=.mail-outbox npx tsx scripts/role-tests.ts [http://127.0.0.1:3100]
  *
@@ -140,7 +140,7 @@ function latestEmail(to: string, since: number) {
   return null;
 }
 
-// ─── Scan photos: presigned uploads to the R2 test bucket ─────────────────
+// ─── Scan photos: presigned uploads to the test bucket ─────────────────────
 type U = { id: string };
 type ScanJson = { id?: string; status?: string; photos?: { step: string; url: string; contentType: string }[] };
 type Ticket = { uploadUrl: string; method: string; headers: Record<string, string>; uploadKey: string };
@@ -208,7 +208,7 @@ async function scanTests(ctx: { patient: U; clinician: U; admin: U; sneaky: U; p
   record("scans", "upload-url for an unknown step", "400", String((await ticketFor(patient.id, scanId, "wink", "jpeg", 2048)).status));
   record("scans", "upload-url with a malformed body", "400", String((await call("/api/scans/upload-url", { as: patient.id, method: "POST", body: { scanId } })).status));
 
-  // A file that claims to be a JPEG but isn't: R2 accepts the bytes, confirm rejects and deletes them.
+  // A file that claims to be a JPEG but isn't: storage accepts the bytes, confirm rejects and deletes them.
   const html = fakeImage("html");
   const fakeTicket = (await ticketFor(patient.id, scanId, "rest", "jpeg", html.length)).json?.upload as Ticket;
   record("scans", "PUT a non-image to its presigned URL", "200", String(await putTo(fakeTicket, html)));
@@ -410,10 +410,10 @@ async function main() {
   record("mobile", "GET /api/me signed out", "401", String((await call("/api/me")).status));
   record("mobile", "GET /api/me with a made-up token", "401", String((await call("/api/me", { headers: { authorization: "Bearer not.a.token" } })).status));
 
-  // Photos go straight to the R2 test bucket (see the header): upload-url → PUT → confirm.
-  const r2Ready = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"].every((k) => process.env[k]);
-  record("scans", "R2 test bucket configured (R2_* in .env)", "yes", r2Ready ? "yes" : "no");
-  if (r2Ready) await scanTests({ patient, clinician, admin, sneaky, patientRow, pp });
+  // Photos go straight to the test bucket (see the header): upload-url → PUT → confirm.
+  const storageReady = ["STORAGE_ENDPOINT", "STORAGE_REGION", "STORAGE_BUCKET", "STORAGE_ACCESS_KEY_ID", "STORAGE_SECRET_ACCESS_KEY"].every((k) => process.env[k]);
+  record("scans", "test bucket configured (STORAGE_* in .env)", "yes", storageReady ? "yes" : "no");
+  if (storageReady) await scanTests({ patient, clinician, admin, sneaky, patientRow, pp });
 
   // Invitations.
   const inviteStart = Date.now();
