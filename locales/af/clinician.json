@@ -82,7 +82,7 @@
       "forbidden": "U kan nie veranderinge aan hierdie pasiënt maak nie.",
       "not_signed_in": "U sessie het verstryk. Meld asseblief weer aan.",
       "invalid_note": "Skryf 'n nota van 1 tot 5000 karakters.",
-      "invalid_stage": "Kies 'n fase van 1 tot 5.",
+      "invalid_stage": "Kies 'n fase van 1 tot 3.",
       "invalid_reason": "Die rede kan hoogstens 500 karakters lank wees.",
       "failed": "Iets het skeefgeloop. Probeer asseblief weer."
     }

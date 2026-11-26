@@ -4,7 +4,10 @@
  * highlight and the top-bar page title, so they can't drift apart.
  * Labels live in locales/<locale>/dashboard.json under shell.nav.*.
  */
-export type NavItem = { href: string; icon: string; key: string };
+import type { Feature } from "../../lib/billing/entitlements";
+
+/** `feature`: the plan feature the page needs (lib/billing/entitlements.ts); greyed out with a lock when not included. */
+export type NavItem = { href: string; icon: string; key: string; feature?: Feature };
 export type NavGroup = { key: string; items: NavItem[] };
 
 export const NAV_GROUPS: NavGroup[] = [
@@ -20,18 +23,18 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     key: "progress",
     items: [
-      { href: "/dashboard/scan", icon: "camera", key: "scan" },
-      { href: "/dashboard/progress", icon: "trending-up", key: "phaseProgress" },
-      { href: "/dashboard/timeline", icon: "image", key: "timeline" },
+      { href: "/dashboard/scan", icon: "camera", key: "scan", feature: "scans" },
+      { href: "/dashboard/progress", icon: "trending-up", key: "phaseProgress", feature: "progress" },
+      { href: "/dashboard/timeline", icon: "image", key: "timeline", feature: "progress" },
       { href: "/dashboard/report", icon: "file", key: "report" },
-      { href: "/dashboard/milestones", icon: "flag", key: "milestones" },
+      { href: "/dashboard/milestones", icon: "flag", key: "milestones", feature: "progress" },
     ],
   },
   {
     key: "historySupport",
     items: [
-      { href: "/dashboard/log", icon: "calendar", key: "log" },
-      { href: "/dashboard/consults", icon: "video", key: "consults" },
+      { href: "/dashboard/log", icon: "calendar", key: "log", feature: "progress" },
+      { href: "/dashboard/consults", icon: "video", key: "consults", feature: "consults" },
       { href: "/dashboard/library", icon: "book-open", key: "library" },
     ],
   },

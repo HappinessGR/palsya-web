@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "Geen kaart nodig vir 7 dae nie",
       "noInstall": "Niks om te installeer nie",
-      "cancel": "Kanselleer in twee klikke",
+      "cancel": "Kanselleer enige tyd aanlyn",
       "languages": "{count, number} tale"
     },
     "art": {
       "stage": "Fase {n} · {name}",
       "week": "Week {n}",
-      "baseline": "Basislyn · {date}",
-      "latest": "Nuutste · {date}",
-      "baselineAlt": "Basislyn-gesigskandering wat gesigsasimmetrie toon",
-      "latestAlt": "Nuutste gesigskandering wat verbeterde simmetrie toon",
+      "photoAlt": "Voor-en-na-foto’s van dieselfde gesig: die basislyn toon gesigsasimmetrie, die nuutste toon verbeterde simmetrie",
       "score": "Simmetrietelling <b>{from} → {to}</b>",
       "change": "{delta} in {weeks, plural, one {# week} other {# weke}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Kry u fase en u plan",
-      "body": "U word in een van vyf fases ingedeel, met die redenasie gewys. As u antwoorde ongewoon is, hersien 'n klinikus die indeling voordat u begin."
+      "body": "U word in een van drie fases ingedeel, met die redenasie gewys. As u antwoorde ongewoon is, hersien 'n klinikus die indeling voordat u begin."
     },
     "daily": {
       "title": "Tien tot twintig minute per dag",

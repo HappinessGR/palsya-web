@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "No card needed for 7 days",
       "noInstall": "Nothing to install",
-      "cancel": "Cancel in two clicks",
+      "cancel": "Cancel any time online",
       "languages": "{count, number} languages"
     },
     "art": {
       "stage": "Stage {n} · {name}",
       "week": "Week {n}",
-      "baseline": "Baseline · {date}",
-      "latest": "Latest · {date}",
-      "baselineAlt": "Baseline face scan showing facial asymmetry",
-      "latestAlt": "Latest face scan showing improved symmetry",
+      "photoAlt": "Before and after photos of the same face: the baseline shows facial asymmetry, the latest shows improved symmetry",
       "score": "Symmetry score <b>{from} → {to}</b>",
       "change": "{delta} in {weeks, plural, one {# week} other {# weeks}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Get your stage and your plan",
-      "body": "You are placed in one of five stages with the reasoning shown. If your answers are unusual, a clinician reviews the placement before you start."
+      "body": "You are placed in one of three stages with the reasoning shown. If your answers are unusual, a clinician reviews the placement before you start."
     },
     "daily": {
       "title": "Ten to twenty minutes a day",

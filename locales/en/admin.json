@@ -99,7 +99,17 @@
       "role_changed": "Role updated.",
       "status_changed": "Account status updated.",
       "assigned": "Clinician assignment updated.",
-      "reset_sent": "Password reset link sent. It works once, for 30 minutes."
+      "reset_sent": "Password reset link sent. It works once, for 30 minutes.",
+      "duplicate_resolved": "Marked as not a duplicate."
+    },
+    "duplicates": {
+      "summary": "{count, plural, one {# account may be} other {# accounts may be}} the same person as another account. Check them below.",
+      "badge": "Possible duplicate",
+      "reason": {
+        "email": "Same email address as {other} ({email}), apart from dots or a +tag.",
+        "card": "Same payment card as {other} ({email})."
+      },
+      "notDuplicate": "Not a duplicate"
     }
   },
   "invite": {

@@ -40,7 +40,7 @@
     "3": {
       "name": "Coördinatie",
       "short": "Er is beweging. Nu moet die gaan waar u haar naartoe stuurt.",
-      "window": "Meestal week 6–16",
+      "window": "Vanaf ongeveer week 6",
       "body": "In deze fase kunnen de meeste mensen bewegen, maar die beweging nog niet los van de rest maken — het oog wordt kleiner als u glimlacht, of de mondhoek trekt mee als u het oog sluit. Coördinatietraining leert u bewegingen los te koppelen. Dat gaat langzamer en voelt minder bevredigend dan krachttraining, en het is belangrijker.",
       "focus": {
         "f1": "Oogbeweging loskoppelen van mondbeweging",
@@ -54,39 +54,6 @@
         "a3": "Doorgaan als u al vermoeid bent"
       },
       "tapeMode": "Richtinggevend — de tape geeft een richtingsprikkel en ontmoedigt de meebeweging."
-    },
-    "4": {
-      "name": "Verfijnen",
-      "short": "Het gezicht werkt. We zoeken controle met weinig inspanning.",
-      "window": "Meestal maand 4–9",
-      "body": "Verfijnen gaat over de bewegingen die u maakt zonder erbij na te denken: praten, eten, gezichtsuitdrukkingen in een gesprek. De oefeningen komen dichter bij het echte leven en verder van de spiegel af, en omgaan met spanning wordt net zo belangrijk als activeren.",
-      "focus": {
-        "f1": "Mimiek tijdens het praten",
-        "f2": "Symmetrie bij de inspanning van een gesprek, niet bij maximale inspanning",
-        "f3": "Stijfheid en overmatig aanspannen loslaten",
-        "f4": "Uithoudingsvermogen over de hele dag"
-      },
-      "avoid": {
-        "a1": "Houdingen met maximale kracht vasthouden",
-        "a2": "Stijfheid negeren omdat er beweging is"
-      },
-      "tapeMode": "Af en toe — voor specifieke taken of bij vermoeidheid, niet dagelijks."
-    },
-    "5": {
-      "name": "Onderhouden",
-      "short": "Vasthouden wat u hebt opgebouwd, en het gebruiken.",
-      "window": "Vanaf ongeveer maand 9",
-      "body": "Het herstel vlakt af, maar gaat meestal niet achteruit. Een kortere onderhoudsroutine beschermt de bewegingsruimte en voorkomt dat stijfheid terugsluipt, met af en toe een scan zodat eventuele verschuiving vroeg wordt opgemerkt en niet pas laat wordt ontdekt.",
-      "focus": {
-        "f1": "Korte dagelijkse onderhoudsroutine",
-        "f2": "Rekken en losmaken",
-        "f3": "Af en toe een scan om stabiliteit te bevestigen",
-        "f4": "Weer volledig actief worden"
-      },
-      "avoid": {
-        "a1": "Helemaal stoppen en ongemerkt bewegingsruimte verliezen"
-      },
-      "tapeMode": "Niet standaard. Beschikbaar voor vermoeiende dagen of speciale gelegenheden."
     }
   },
   "taping": {

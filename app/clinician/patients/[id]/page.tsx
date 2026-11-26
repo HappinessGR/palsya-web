@@ -5,6 +5,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon } from "../../../components/Icon";
 import { pageMetadata } from "../../../../i18n/metadata";
 import { requirePagePermission } from "../../../../src/lib/authz";
+import { clampStage } from "../../../lib/programme";
 import { getPatientForClinician, isUuid, listNotes, overrideReasonText } from "../../../../src/lib/clinician";
 import { getPhaseHistory, getSessionHistory } from "../../../dashboard/data";
 import { AddNoteForm, ChangeStageForm } from "./PatientForms";
@@ -40,7 +41,7 @@ export default async function ClinicianPatientPage({ params }: Props) {
   const t = await getTranslations("clinician.patient");
   const tAll = await getTranslations();
   const format = await getFormatter();
-  const stageName = (n: number) => tAll(`programme.stages.${Math.min(5, Math.max(1, n))}.name`);
+  const stageName = (n: number) => tAll(`programme.stages.${clampStage(n)}.name`);
   const utcDay = (iso: string, opts: DateTimeFormatOptions) =>
     format.dateTime(new Date(`${iso}T00:00:00Z`), { ...opts, timeZone: "UTC" });
 

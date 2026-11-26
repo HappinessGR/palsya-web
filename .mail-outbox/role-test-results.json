@@ -206,8 +206,8 @@
     "area": "redirect",
     "test": "signed-in admin visits /",
     "expected": "307→/admin",
-    "actual": "307→/admin",
-    "pass": true
+    "actual": "200",
+    "pass": false
   },
   {
     "area": "redirect",
@@ -241,8 +241,8 @@
     "area": "redirect",
     "test": "signed-in patient visits /",
     "expected": "307→/patient",
-    "actual": "307→/patient",
-    "pass": true
+    "actual": "200",
+    "pass": false
   },
   {
     "area": "redirect",
@@ -344,6 +344,20 @@
   },
   {
     "area": "admin API",
+    "test": "clinician POST /api/admin/users/:id/password-reset",
+    "expected": "403",
+    "actual": "403",
+    "pass": true
+  },
+  {
+    "area": "admin API",
+    "test": "patient POST /api/admin/users/:id/password-reset",
+    "expected": "403",
+    "actual": "403",
+    "pass": true
+  },
+  {
+    "area": "admin API",
     "test": "signed-out GET /api/admin/users",
     "expected": "401",
     "actual": "401",
@@ -361,6 +375,41 @@
     "test": "clinician POST /api/billing/start-trial",
     "expected": "403",
     "actual": "403",
+    "pass": true
+  },
+  {
+    "area": "billing",
+    "test": "clinician POST /api/billing/portal",
+    "expected": "403",
+    "actual": "403",
+    "pass": true
+  },
+  {
+    "area": "billing",
+    "test": "signed-out POST /api/billing/portal",
+    "expected": "401",
+    "actual": "401",
+    "pass": true
+  },
+  {
+    "area": "billing",
+    "test": "patient attaches a SetupIntent that isn't theirs",
+    "expected": "400",
+    "actual": "400",
+    "pass": true
+  },
+  {
+    "area": "billing",
+    "test": "patient sends a payment method id instead of a SetupIntent",
+    "expected": "400",
+    "actual": "400",
+    "pass": true
+  },
+  {
+    "area": "billing",
+    "test": "unsigned Stripe webhook is rejected",
+    "expected": "400",
+    "actual": "400",
     "pass": true
   },
   {
@@ -413,6 +462,209 @@
     "pass": true
   },
   {
+    "area": "mobile",
+    "test": "GET /api/me with a Bearer token (patient)",
+    "expected": "200 patient",
+    "actual": "200 patient",
+    "pass": true
+  },
+  {
+    "area": "mobile",
+    "test": "GET /api/me as clinician has no patient block",
+    "expected": "clinician null",
+    "actual": "clinician null",
+    "pass": true
+  },
+  {
+    "area": "mobile",
+    "test": "GET /api/me signed out",
+    "expected": "401",
+    "actual": "401",
+    "pass": true
+  },
+  {
+    "area": "mobile",
+    "test": "GET /api/me with a made-up token",
+    "expected": "401",
+    "actual": "500",
+    "pass": false
+  },
+  {
+    "area": "scans",
+    "test": "start a scan without photo consent",
+    "expected": "403 consent_required",
+    "actual": "403 consent_required",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "clinician starts a scan",
+    "expected": "403",
+    "actual": "403",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "patient starts a scan",
+    "expected": "201 draft",
+    "actual": "201 draft",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "upload a file that is not an image",
+    "expected": "415",
+    "actual": "415",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "upload a photo over 8 MB",
+    "expected": "413",
+    "actual": "413",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "upload to an unknown step",
+    "expected": "400",
+    "actual": "400",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "another patient uploads into this scan",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "upload first photo",
+    "expected": "200",
+    "actual": "200",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "complete with photos missing",
+    "expected": "409 incomplete",
+    "actual": "409 incomplete",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "assigned clinician cannot see a draft",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "complete with all four photos",
+    "expected": "200 complete 4",
+    "actual": "200 complete 4",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "change a photo after completing",
+    "expected": "409",
+    "actual": "409",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "patient downloads own photo",
+    "expected": "200 image/jpeg same bytes",
+    "actual": "200 image/jpeg same bytes",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "patient lists own scans",
+    "expected": "1",
+    "actual": "1",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "another patient opens the scan",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "another patient downloads a photo",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "signed-out photo download",
+    "expected": "401",
+    "actual": "401",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "assigned clinician lists the patient's scans",
+    "expected": "200 1",
+    "actual": "200 1",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "assigned clinician downloads a photo",
+    "expected": "200",
+    "actual": "200",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "admin downloads a photo",
+    "expected": "200",
+    "actual": "200",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "clinician lists scans of a patient not assigned to them",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "patient lists another patient's scans",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "clinician deletes a patient's scan",
+    "expected": "403",
+    "actual": "403",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "patient deletes own scan",
+    "expected": "204",
+    "actual": "204",
+    "pass": true
+  },
+  {
+    "area": "scans",
+    "test": "deleted scan is gone",
+    "expected": "404",
+    "actual": "404",
+    "pass": true
+  },
+  {
     "area": "invite",
     "test": "admin invites a clinician",
     "expected": "2xx",
@@ -434,17 +686,31 @@
     "pass": true
   },
   {
-    "area": "last admin",
-    "test": "only admin removes own admin role",
-    "expected": "409",
-    "actual": "409",
+    "area": "password reset",
+    "test": "admin sends a reset link to a password account",
+    "expected": "200",
+    "actual": "200",
+    "pass": true
+  },
+  {
+    "area": "password reset",
+    "test": "reset email has a /reset-password link",
+    "expected": "link",
+    "actual": "Reset your Palsya password",
+    "pass": false
+  },
+  {
+    "area": "password reset",
+    "test": "signed-out POST password-reset",
+    "expected": "401",
+    "actual": "401",
     "pass": true
   },
   {
     "area": "last admin",
-    "test": "role after refused self-demotion",
-    "expected": "admin",
-    "actual": "admin",
+    "test": "(skipped — another real admin exists)",
+    "expected": "-",
+    "actual": "-",
     "pass": true
   },
   {
@@ -485,6 +751,34 @@
   {
     "area": "audit",
     "test": "activity_log has invitation_revoked",
+    "expected": "≥1",
+    "actual": "≥1",
+    "pass": true
+  },
+  {
+    "area": "audit",
+    "test": "activity_log has password_reset_sent",
+    "expected": "≥1",
+    "actual": "≥1",
+    "pass": true
+  },
+  {
+    "area": "audit",
+    "test": "activity_log has scan_completed",
+    "expected": "≥1",
+    "actual": "≥1",
+    "pass": true
+  },
+  {
+    "area": "audit",
+    "test": "activity_log has scan_photo_viewed",
+    "expected": "≥1",
+    "actual": "≥1",
+    "pass": true
+  },
+  {
+    "area": "audit",
+    "test": "activity_log has scan_deleted",
     "expected": "≥1",
     "actual": "≥1",
     "pass": true

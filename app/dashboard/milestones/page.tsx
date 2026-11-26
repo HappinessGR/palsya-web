@@ -3,6 +3,7 @@ import { pageMetadata } from "../../../i18n/metadata";
 import { Icon } from "../../components/Icon";
 import { getProgressData, utcDate } from "../progress/_lib/data";
 import { PageHead, getReasonText } from "../progress/_lib/ui";
+import { lockedPage } from "../components/LockedFeature";
 
 export function generateMetadata() {
   return pageMetadata("appProgress.milestones.meta");
@@ -17,6 +18,10 @@ type Milestone = { key: string; date: Date; icon: string; title: string; body: s
  * (baseline scan, measurable change) wait until scans are stored.
  */
 export default async function MilestonesPage() {
+  // The free trial doesn't include this page (lib/billing/entitlements.ts).
+  const locked = await lockedPage("progress");
+  if (locked) return locked;
+
   const t = await getTranslations("appProgress");
   const tProgramme = await getTranslations("programme");
   const format = await getFormatter();

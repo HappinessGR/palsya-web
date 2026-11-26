@@ -17,6 +17,7 @@ import {
   tapingTechniques,
 } from "../db/schema/content-library";
 import { can } from "./permissions";
+import { stages, storedStage } from "../../app/lib/programme";
 import type { Actor } from "./authz";
 
 /**
@@ -160,7 +161,7 @@ export async function listPatients(scope: Scope): Promise<BoPatient[]> {
       patientProfileId: r.patientProfileId,
       fullName: r.fullName,
       initials: initialise(r.fullName),
-      stage: r.stage,
+      stage: storedStage(r.stage),
       day,
       createdAt: r.createdAt,
       clinicianId: r.clinicianId,
@@ -220,7 +221,7 @@ export function summarise(patients: BoPatient[], months = 6): PatientSummary {
     n: patients.filter((p) => p.createdAt.toISOString().slice(0, 7) === month).length,
   }));
 
-  const stageEngagement = [1, 2, 3, 4, 5].map((stage) => {
+  const stageEngagement = stages.map(({ n: stage }) => {
     const inStage = patients.filter((p) => p.stage === stage);
     return {
       stage,
@@ -374,7 +375,7 @@ export async function programmeItemsByStage(): Promise<
       .groupBy(routineItemStages.stage)
       .then(toMap),
   ]);
-  return [1, 2, 3, 4, 5].map((stage) => ({
+  return stages.map(({ n: stage }) => ({
     stage,
     exercises: ex.get(stage) ?? 0,
     taping: tp.get(stage) ?? 0,

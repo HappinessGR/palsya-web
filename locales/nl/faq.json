@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "Is er een gratis proefperiode?",
-          "a1": "Ja. Alle drie de abonnementen beginnen met een gratis proefperiode van 7 dagen met volledige toegang tot dat abonnement. Er wordt niets afgeschreven tot dag 8. Opzeggen vóór die tijd doet u met één klik in uw accountinstellingen: geen telefoontje, geen formulier, geen wachttijd. <pricing>Vergelijk de abonnementen</pricing>."
+          "a1": "Ja. Alle drie de abonnementen beginnen met een gratis proefperiode van 7 dagen, en u hebt geen kaart nodig om te starten. De proefperiode omvat de dagelijkse sessies en oefeningen, de naslagbibliotheek en uw voortgangsrapport. Gezichtsscans, voortgang bijhouden en videoconsulten beginnen met uw betaalde abonnement, en u kunt dat op elk moment eerder starten. Wilt u doorgaan, voeg dan vóór het einde van de proefperiode een kaart toe in uw account — tot dag 8 wordt er niets afgeschreven. Doet u dat niet, dan loopt de proefperiode gewoon af. U kunt altijd opzeggen via uw accountinstellingen: geen telefoontje, geen formulier, geen wachttijd. <pricing>Vergelijk de abonnementen</pricing>."
         },
         "afterPlan": {
           "q": "Wat gebeurt er als mijn abonnement van 3 maanden afloopt?",

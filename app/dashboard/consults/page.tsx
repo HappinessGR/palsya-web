@@ -6,6 +6,8 @@ import { listPatientConsultations, nowMs, type ConsultationStatus } from "../../
 import { Icon } from "../../components/Icon";
 import { LocalDateTime } from "../../components/LocalDateTime";
 import { BookCallForm, ConsultActions } from "./ConsultForms";
+import { getEntitlements } from "../../../lib/billing/entitlements";
+import { ConsultsLocked } from "../components/LockedFeature";
 import "../../../styles/appSupport.css";
 
 export function generateMetadata() {
@@ -47,7 +49,14 @@ export default async function ConsultsPage() {
   const actor = await requirePagePermission("self:programme");
   const t = await getTranslations("appSupport.consults");
   const tShell = await getTranslations("dashboard.shell");
-  const [clinician, consultations] = await Promise.all([getAssignedClinician(actor.userId), listPatientConsultations(actor)]);
+  const tLocked = await getTranslations("dashboard.locked");
+  const [clinician, consultations, ent] = await Promise.all([
+    getAssignedClinician(actor.userId),
+    listPatientConsultations(actor),
+    getEntitlements(actor.clerkUserId),
+  ]);
+  // Calls are part of Guided/Supported, up to the number the plan includes (lib/billing/entitlements.ts).
+  const canBook = ent.features.includes("consults") && ent.consults.remaining > 0;
 
   const now = nowMs();
   const isPast = (c: { scheduledAt: Date }) => c.scheduledAt.getTime() <= now;
@@ -68,7 +77,7 @@ export default async function ConsultsPage() {
             {t("pageSub")}
           </p>
         </div>
-        {clinician && (
+        {clinician && canBook && (
           <div className="row-wrap">
             <a className="btn btn-sm" href="#book">
               <Icon name="calendar" size={15} />
@@ -120,10 +129,15 @@ export default async function ConsultsPage() {
         {t("bookACall")}
       </h3>
       <div className="card card-pad-lg" style={{ marginTop: "var(--s-4)", marginBottom: "var(--s-6)" }}>
-        {clinician ? (
+        {!canBook ? (
+          <ConsultsLocked ent={ent} />
+        ) : clinician ? (
           <>
             <p className="small muted" style={{ marginBottom: 14, maxWidth: "64ch" }}>
               {t("form.intro", { name: clinician.name })}
+            </p>
+            <p className="small" style={{ marginBottom: 14 }}>
+              {tLocked("consultsRemaining", { remaining: ent.consults.remaining, included: ent.consults.included })}
             </p>
             <BookCallForm />
           </>

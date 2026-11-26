@@ -65,8 +65,6 @@
   --color-p1: var(--p1); --color-p1-tint: var(--p1-tint); --color-p1-ink: var(--p1-ink);
   --color-p2: var(--p2); --color-p2-tint: var(--p2-tint); --color-p2-ink: var(--p2-ink);
   --color-p3: var(--p3); --color-p3-tint: var(--p3-tint); --color-p3-ink: var(--p3-ink);
-  --color-p4: var(--p4); --color-p4-tint: var(--p4-tint); --color-p4-ink: var(--p4-ink);
-  --color-p5: var(--p5); --color-p5-tint: var(--p5-tint); --color-p5-ink: var(--p5-ink);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);

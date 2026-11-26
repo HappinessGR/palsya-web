@@ -93,7 +93,13 @@ export async function Footer() {
         </div>
 
         <div className="foot-note">
-          <span>{t("footer.copyright", { year: 2026 })}</span>
+          <span>
+            {t("footer.copyright", { year: 2026 })}
+            <span aria-hidden="true"> · </span>
+            <Link className="foot-staff" href="/staff">
+              {t("footer.links.staffSignIn")}
+            </Link>
+          </span>
           <div className="foot-trust">
             <span>
               <Icon name="shield" size={14} />

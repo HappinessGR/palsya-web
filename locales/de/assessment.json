@@ -377,7 +377,7 @@
     "synkinesisHeldBack": "Die Bewegungsqualität spräche für eine spätere Phase, aber häufige Synkinesien werden am besten zuerst mit Koordinationsarbeit angegangen.",
     "severeTightness": "Starke Verspannung schränkt den Bewegungsumfang mehr ein als die Schwäche, deshalb haben Lösen und Koordination Vorrang.",
     "eyeProtection": "Da sich das Augenlid nicht bewegt, bleibt der Augenschutz unabhängig von der Phase an erster Stelle Ihrer Tagesroutine.",
-    "maintenance": "Mehr als neun Monate seit Beginn, mit fast normaler Bewegung und wenig gekoppelten Bewegungen – jetzt geht es darum, den Bewegungsumfang zu erhalten, statt ihn aufzubauen.",
+    "maintenance": "Mehr als neun Monate seit Beginn, mit fast normaler Bewegung und wenig gekoppelten Bewegungen – jetzt geht es darum, den aufgebauten Bewegungsumfang zu erhalten.",
     "slowRecovery": "Die Genesung nach {cause, select, ramsay {einem Ramsay-Hunt-Syndrom} surgical {einer Operation} other {einer Verletzung}} verläuft meist langsamer und ungleichmäßiger als bei einer idiopathischen Fazialisparese. Einen langsamen Start werten wir daher nicht als schlechtes Zeichen.",
     "timeHoldBack": "Ihre Antworten allein sprächen für Phase {suggested}, aber {days, plural, one {# Tag} other {# Tage}} nach Beginn stufen wir eine Phase niedriger ein. Wer dem Nerv vorauseilt, riskiert, dass sich Ausweichbewegungen festsetzen.",
     "timeEarliest": "{days, plural, one {# Tag} other {# Tage}} nach Beginn ist Phase {stage} die früheste Einordnung, die klinisch sinnvoll ist.",

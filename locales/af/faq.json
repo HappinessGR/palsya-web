@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "Is daar ’n gratis proeftydperk?",
-          "a1": "Ja. Al drie planne begin met ’n gratis proeftydperk van 7 dae met volle toegang tot daardie plan. Niks word gehef voor dag 8 nie. Om voor dan te kanselleer, is een klik in u rekeninginstellings: geen oproep, geen vorm, geen wagtydperk nie. <pricing>Vergelyk die planne</pricing>."
+          "a1": "Ja. Al drie planne begin met 'n gratis proeftydperk van 7 dae, en u het nie 'n kaart nodig om te begin nie. Die proeftydperk sluit die daaglikse sessies en oefeninge, die naslaanbiblioteek en u vorderingsverslag in. Gesigskanderings, vorderingopsporing en videokonsultasies begin met u betaalde plan, en u kan dit enige tyd vroeër begin. Om voort te gaan, voeg 'n kaart in u rekening by voordat die proeftydperk eindig — niks word voor dag 8 gehef nie. As u dit nie doen nie, eindig die proeftydperk eenvoudig. U kan enige tyd in u rekeninginstellings kanselleer: geen oproep, geen vorm, geen wagtydperk nie. <pricing>Vergelyk die planne</pricing>."
         },
         "afterPlan": {
           "q": "Wat gebeur wanneer my plan van 3 maande eindig?",

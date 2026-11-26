@@ -30,5 +30,26 @@
     "replyIn": "Responder em: {language}",
     "replyHint": "Responda a este email para responder diretamente a {name}.",
     "phone": "Telefone: {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "o seu plano",
+    "subject": "O seu período gratuito da Palsya termina a {date, date, long}",
+    "preheaderNoCard": "Adicione um cartão para manter o seu programa.",
+    "preheaderCard": "Está tudo pronto — não precisa de fazer nada.",
+    "heading": "Olá {name}, o seu período gratuito está a terminar",
+    "bodyNoCard": "Os seus sete dias grátis terminam a {date, date, long}. Para manter o programa, as sessões e o progresso, adicione um cartão antes dessa data. Nada é cobrado até esse dia e, se preferir parar, não precisa de fazer nada — o período gratuito simplesmente termina.",
+    "bodyCard": "Os seus sete dias grátis terminam a {date, date, long}. Nesse dia serão cobrados {price} no seu {card} e o seu programa continua tal como está.",
+    "buttonNoCard": "Adicionar cartão",
+    "buttonCard": "Ver a sua subscrição",
+    "noCardNote": "Sem cartão, sem cobrança — é uma promessa.",
+    "cancelNote": "Mudou de ideias? Cancele a qualquer momento antes dessa data nas definições da conta e não será cobrado."
+  },
+  "paymentFailed": {
+    "subject": "O seu pagamento Palsya não foi aceite",
+    "preheader": "Atualize o seu cartão para manter o seu programa.",
+    "heading": "Olá {name}, o seu pagamento não foi aceite",
+    "body": "Tentámos cobrar o seu pagamento Palsya, mas o banco recusou-o. Normalmente é um cartão expirado ou um bloqueio temporário. A Stripe volta a tentar nos próximos dias; atualizar o cartão agora mantém o seu programa sem interrupções.",
+    "button": "Atualizar método de pagamento",
+    "help": "Dúvidas sobre uma cobrança? Responda a este email ou contacte {support}."
   }
 }

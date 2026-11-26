@@ -82,7 +82,7 @@
       "forbidden": "Não pode fazer alterações a este doente.",
       "not_signed_in": "A sua sessão terminou. Entre novamente.",
       "invalid_note": "Escreva uma nota com 1 a 5000 caracteres.",
-      "invalid_stage": "Escolha uma fase de 1 a 5.",
+      "invalid_stage": "Escolha uma fase de 1 a 3.",
       "invalid_reason": "O motivo pode ter até 500 caracteres.",
       "failed": "Algo correu mal. Tente novamente."
     }

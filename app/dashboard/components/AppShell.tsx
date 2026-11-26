@@ -26,10 +26,13 @@ function initials(name: string): string {
 export function AppShell({
   data,
   stageName,
+  banner,
   children,
 }: {
   data: ShellData;
   stageName: string;
+  /** Shown above every page's content (the trial "add a card" banner). */
+  banner?: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("dashboard.shell");
@@ -79,16 +82,24 @@ export function AppShell({
               <h6>{t(`groups.${g.key}`)}</h6>
               {g.items.map((item) => {
                 const on = isActive(pathname, item.href);
+                // Not in the patient's plan: greyed with a lock, still clickable to see what it offers.
+                const locked = !!item.feature && data.locked.includes(item.feature);
                 return (
                   <Link
                     key={item.href}
-                    className={on ? "side-link on" : "side-link"}
+                    className={["side-link", on && "on", locked && "side-link-locked"].filter(Boolean).join(" ")}
                     href={item.href}
                     aria-current={on ? "page" : undefined}
                     onClick={() => setOpen(false)}
                   >
                     <Icon name={item.icon} size={18} />
                     <span className="grow">{t(`nav.${item.key}`)}</span>
+                    {locked && (
+                      <span className="side-lock" title={t("lockedHint")}>
+                        <Icon name="lock" size={13} />
+                        <span className="sr-only">{t("lockedHint")}</span>
+                      </span>
+                    )}
                   </Link>
                 );
               })}
@@ -144,13 +155,23 @@ export function AppShell({
               <Icon name="help-circle" size={16} />
               <span className="hide-sm">{t("help")}</span>
             </Link>
-            <Link className="btn btn-sm" href="/dashboard/scan">
-              <Icon name="camera" size={16} />
-              <span className="hide-sm">{t("scan")}</span>
-            </Link>
+            {data.locked.includes("scans") ? (
+              <Link className="btn btn-sm btn-ghost side-link-locked" href="/dashboard/scan" title={t("lockedHint")}>
+                <Icon name="lock" size={14} />
+                <span className="hide-sm">{t("scan")}</span>
+              </Link>
+            ) : (
+              <Link className="btn btn-sm" href="/dashboard/scan">
+                <Icon name="camera" size={16} />
+                <span className="hide-sm">{t("scan")}</span>
+              </Link>
+            )}
           </div>
         </div>
-        <main id="main">{children}</main>
+        <main id="main">
+          {banner}
+          {children}
+        </main>
       </div>
 
       {open && <div className="scrim" onClick={() => setOpen(false)} />}

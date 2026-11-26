@@ -99,7 +99,17 @@
       "role_changed": "Rol bijgewerkt.",
       "status_changed": "Accountstatus bijgewerkt.",
       "assigned": "Toewijzing aan behandelaar bijgewerkt.",
-      "reset_sent": "Resetlink verstuurd. De link werkt één keer, 30 minuten lang."
+      "reset_sent": "Resetlink verstuurd. De link werkt één keer, 30 minuten lang.",
+      "duplicate_resolved": "Gemarkeerd als geen dubbel account."
+    },
+    "duplicates": {
+      "summary": "{count, plural, one {# account is mogelijk} other {# accounts zijn mogelijk}} van dezelfde persoon als een ander account. Controleer ze hieronder.",
+      "badge": "Mogelijk dubbel",
+      "reason": {
+        "email": "Hetzelfde e-mailadres als {other} ({email}), op punten of een +label na.",
+        "card": "Dezelfde betaalkaart als {other} ({email})."
+      },
+      "notDuplicate": "Geen dubbel account"
     }
   },
   "invite": {

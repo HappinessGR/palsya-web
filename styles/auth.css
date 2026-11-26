@@ -29,6 +29,75 @@
   .auth-side { display: none; }
 }
 
+/* ---- /login welcome panel (app/components/LoginWelcomePanel.tsx) ---- */
+.welcome-side {
+  position: relative; overflow: hidden; gap: var(--s-7);
+  background:
+    radial-gradient(70% 55% at 15% 8%, var(--brand-tint) 0%, rgba(230,245,243,0) 65%),
+    radial-gradient(60% 45% at 95% 100%, var(--warm-tint) 0%, rgba(253,241,228,0) 70%),
+    var(--surface);
+}
+.welcome-side::after {
+  content: ""; position: absolute; pointer-events: none;
+  width: 340px; height: 340px; right: -120px; top: -120px; border-radius: 50%;
+  border: 1px solid var(--brand-tint-2); box-shadow: 0 0 0 48px rgba(207,234,230,.18);
+}
+.welcome-side > * { position: relative; z-index: 1; max-width: 520px; }
+
+.welcome-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px 5px 10px; border-radius: var(--r-full);
+  background: var(--canvas); border: 1px solid var(--brand-tint-2);
+  color: var(--brand-ink); font-size: var(--t-sm); font-weight: 650;
+  box-shadow: var(--sh-1);
+}
+.welcome-pill svg { color: var(--brand); }
+.welcome-title { font-size: var(--t-4xl); line-height: 1.08; margin-top: var(--s-4); }
+.welcome-lead { margin: var(--s-4) 0 0; font-size: var(--t-lg); line-height: 1.6; color: var(--ink-2); max-width: 44ch; }
+
+.welcome-paths { display: grid; gap: var(--s-3); }
+.welcome-path {
+  display: flex; gap: var(--s-4); align-items: flex-start;
+  padding: var(--s-5); border-radius: var(--r-lg);
+  background: var(--canvas); border: 1px solid var(--line); box-shadow: var(--sh-1);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.welcome-path:hover { transform: translateY(-2px); box-shadow: var(--sh-2); border-color: var(--brand-tint-2); }
+.welcome-path-icon {
+  flex: none; width: 40px; height: 40px; border-radius: var(--r-md);
+  display: grid; place-items: center; background: var(--brand-tint); color: var(--brand-ink);
+}
+.welcome-path-warm .welcome-path-icon { background: var(--warm-tint); color: var(--warm-ink); }
+.welcome-path-warm:hover { border-color: var(--warm-line); }
+.welcome-path-title { font-size: var(--t-md); font-weight: 650; color: var(--ink); }
+.welcome-path-body { margin: 4px 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-2); }
+
+.welcome-quote { margin: 0; padding-left: var(--s-5); border-left: 3px solid var(--brand); }
+.welcome-quote blockquote { margin: 0; font-size: var(--t-md); line-height: 1.6; color: var(--ink); font-style: italic; }
+.welcome-quote-who { margin-top: var(--s-2); font-size: var(--t-sm); color: var(--ink-3); }
+.welcome-quote-who b { color: var(--ink-2); font-weight: 650; }
+
+.welcome-trust { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-sm); color: var(--ink-3); }
+.welcome-trust span { display: inline-flex; align-items: center; gap: 6px; }
+.welcome-trust svg { color: var(--brand); }
+
+/* Phones: the side panel is hidden, so a short greeting sits above the form. */
+.welcome-compact { display: none; }
+@media (max-width: 900px) {
+  .welcome-compact {
+    display: block; margin-bottom: var(--s-6); padding: var(--s-5);
+    border-radius: var(--r-lg); border: 1px solid var(--brand-tint-2);
+    background: linear-gradient(135deg, var(--brand-tint) 0%, var(--warm-tint) 100%);
+  }
+  .welcome-compact-title { margin: var(--s-3) 0 0; font-size: var(--t-2xl); line-height: 1.15; color: var(--ink); }
+  .welcome-compact-lead { margin: 6px 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-path { transition: none; }
+  .welcome-path:hover { transform: none; }
+}
+
 .sso-btn {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; padding: 12px 18px;

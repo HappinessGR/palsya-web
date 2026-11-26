@@ -7,6 +7,8 @@ import { patientProfiles, users } from "../db/schema/users";
 import type { Actor } from "./authz";
 import { logAction } from "./audit";
 import { can } from "./permissions";
+import { storedStage } from "../../app/lib/programme";
+import { getEntitlements } from "../../lib/billing/entitlements";
 
 /**
  * Consultation booking. A patient asks their assigned clinician for a call at
@@ -25,7 +27,15 @@ const MIN_LEAD_MS = 60 * 60 * 1000; // at least an hour from now
 const MAX_AHEAD_MS = 120 * 86_400_000; // at most ~4 months ahead
 
 export type ConsultationStatus = (typeof consultations.$inferSelect)["status"];
-export type ConsultError = "forbidden" | "no_clinician" | "invalid_time" | "invalid_note" | "too_many" | "not_found";
+export type ConsultError =
+  | "forbidden"
+  | "no_clinician"
+  | "invalid_time"
+  | "invalid_note"
+  | "too_many"
+  | "not_found"
+  | "plan_required" // the trial and the App plan include no calls
+  | "plan_limit"; // the plan's included calls for this period are used up
 export type ConsultResult = { ok: true } | { ok: false; error: ConsultError };
 
 const noteSchema = z
@@ -101,6 +111,11 @@ export async function listPatientConsultations(actor: Actor): Promise<PatientCon
 export async function requestConsultation(actor: Actor, whenValue: unknown, noteValue: unknown): Promise<ConsultResult> {
   const profile = await patientProfileOf(actor);
   if (!profile) return { ok: false, error: "forbidden" };
+
+  // Calls are part of the paid Guided/Supported plans, up to the number they include.
+  const ent = await getEntitlements(actor.clerkUserId);
+  if (!ent.features.includes("consults") || ent.consults.included === 0) return { ok: false, error: "plan_required" };
+  if (ent.consults.remaining <= 0) return { ok: false, error: "plan_limit" };
 
   const when = parseWhen(whenValue);
   if (!when) return { ok: false, error: "invalid_time" };
@@ -181,7 +196,7 @@ export interface ClinicianConsultation {
 /** Every consultation booked with the signed-in clinician, soonest first. */
 export async function listClinicianConsultations(actor: Actor): Promise<ClinicianConsultation[]> {
   if (actor.blocked || !can(actor.role, "patients:assigned:consultations")) return [];
-  return db
+  const rows = await db
     .select({
       id: consultations.id,
       status: consultations.status,
@@ -197,6 +212,7 @@ export async function listClinicianConsultations(actor: Actor): Promise<Clinicia
     .innerJoin(users, eq(users.id, patientProfiles.userId))
     .where(eq(consultations.clinicianId, actor.userId))
     .orderBy(asc(consultations.scheduledAt));
+  return rows.map((r) => ({ ...r, stage: storedStage(r.stage) }));
 }
 
 /**

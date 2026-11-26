@@ -99,7 +99,17 @@
       "role_changed": "Rol bygewerk.",
       "status_changed": "Rekeningstatus bygewerk.",
       "assigned": "Klinikustoewysing bygewerk.",
-      "reset_sent": "Herstelskakel gestuur. Dit werk een keer, vir 30 minute."
+      "reset_sent": "Herstelskakel gestuur. Dit werk een keer, vir 30 minute.",
+      "duplicate_resolved": "Gemerk as nie 'n duplikaat nie."
+    },
+    "duplicates": {
+      "summary": "{count, plural, one {# rekening behoort moontlik} other {# rekeninge behoort moontlik}} aan dieselfde persoon as 'n ander rekening. Gaan dit hieronder na.",
+      "badge": "Moontlike duplikaat",
+      "reason": {
+        "email": "Dieselfde e-posadres as {other} ({email}), behalwe vir punte of 'n +etiket.",
+        "card": "Dieselfde betaalkaart as {other} ({email})."
+      },
+      "notDuplicate": "Nie 'n duplikaat nie"
     }
   },
   "invite": {

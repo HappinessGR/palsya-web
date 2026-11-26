@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "Y a-t-il un essai gratuit ?",
-          "a1": "Oui. Les trois formules commencent par un essai gratuit de 7 jours avec un accès complet à la formule choisie. Rien n’est débité avant le 8e jour. Pour annuler avant, il suffit d’un clic dans les paramètres de votre compte : pas d’appel, pas de formulaire, pas de délai d’attente. <pricing>Comparer les formules</pricing>."
+          "a1": "Oui. Les trois formules commencent par un essai gratuit de 7 jours, et aucune carte n'est nécessaire pour démarrer. L'essai comprend les séances quotidiennes et les exercices, la bibliothèque de référence et votre rapport de progrès. Les scans du visage, le suivi des progrès et les vidéoconsultations commencent avec votre formule payante, que vous pouvez démarrer plus tôt à tout moment. Pour continuer, ajoutez une carte dans votre compte avant la fin de l'essai — rien n'est prélevé avant le 8e jour. Sinon, l'essai se termine simplement. Vous pouvez résilier à tout moment depuis les paramètres de votre compte : pas d'appel, pas de formulaire, pas de délai. <pricing>Comparer les formules</pricing>."
         },
         "afterPlan": {
           "q": "Que se passe-t-il à la fin de ma formule de 3 mois ?",

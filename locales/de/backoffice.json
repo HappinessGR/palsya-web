@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Mittelwert der letzten 28 Tage jeder Patientin bzw. jedes Patienten (oder weniger, wenn sie noch nicht so lange dabei sind).",
       "stage3Note": "Phase 3 ist die Koordinationsphase, in der sich die Zahlen langsam bewegen — und genau deshalb setzen wir dort den meisten Kontakt mit Fachkräften an.",
       "medianChange": "Median-Änderung des Symmetriewerts nach Startphase",
-      "medianChangeNote": "Veränderung über 90 Tage, in Wertpunkten. Dass Phase 5 nahe null liegt, ist erwartbar — die Erhaltungsphase soll die Zahl nicht bewegen.",
+      "medianChangeNote": "Veränderung über 90 Tage, in Wertpunkten.",
       "scanNote": "Scan-Ergebnisse werden noch nicht auf dem Server gespeichert, daher zeigt dieses Diagramm weiterhin die Zahlen des Prototyps."
     }
   },

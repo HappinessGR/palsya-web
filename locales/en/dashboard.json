@@ -156,7 +156,8 @@
       "library": "Reference library",
       "settings": "Settings",
       "session": "Session"
-    }
+    },
+    "lockedHint": "Included in your paid plan"
   },
   "welcomeBack": {
     "meta": {
@@ -169,5 +170,35 @@
     "keptPlace": "Your programme has kept your place — here is where you left off.",
     "stage": "Stage {stage} · {name}",
     "cta": "Return to my programme"
+  },
+  "trialBanner": {
+    "title": "Your free trial ends on {date}.",
+    "body": "Add a card to keep going — nothing is charged before then.",
+    "cta": "Add a card",
+    "dismiss": "Hide for now"
+  },
+  "locked": {
+    "badge": "Paid plan",
+    "title": {
+      "scans": "Face scans start with your plan",
+      "progress": "Progress tracking starts with your plan"
+    },
+    "body": {
+      "scans": "Take a guided face scan each week and see your symmetry score change over time.",
+      "progress": "See how far along your stage you are, your photo timeline, milestones and your session log."
+    },
+    "trialIncludes": "Your free trial includes the daily session, exercises, daily routine, taping technique, the reference library and your progress report.",
+    "startNow": "Start your plan now",
+    "starting": "Starting…",
+    "startNowHint": "Your card is charged today, the trial ends, and everything unlocks straight away.",
+    "addCard": "Add a card",
+    "addCardHint": "Add a card to start your plan. You can then start it straight away, or let it start when the trial ends.",
+    "startNowError": "We couldn't start your plan. Please try again, or check your card in Settings.",
+    "paymentNeedsAction": "Your bank didn't approve the payment. Please update your card in Settings → Subscription.",
+    "consultsTrial": "Calls with your clinician are included in the Guided and Supported plans. You can book them once your plan has started.",
+    "consultsNotIncluded": "Your App plan doesn't include calls. Switch to Guided or Supported to book a call with your clinician.",
+    "changePlan": "Change plan",
+    "consultsUsed": "You've used {used} of the {included} calls included in this plan period. More become available when your plan renews.",
+    "consultsRemaining": "{remaining} of {included} calls left in this plan period."
   }
 }

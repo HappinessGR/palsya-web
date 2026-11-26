@@ -55,7 +55,7 @@ to the server console.
 - `src/db/`: Drizzle client (`index.ts`), `relations.ts`, and tables in `schema/` (exported from `schema/index.ts`)
 - `src/lib/`: server logic: `authz.ts`, `permissions.ts`, `audit.ts`, `assessment.ts`, `clinician.ts`,
   `user-admin.ts`, `password-reset.ts`, `patient-identity.ts`, `scans.ts` (scan photos), `storage.ts` (private file storage)
-- `docs/mobile-api.md`: the API the mobile app uses (Clerk token sign-in, `/api/me`, `/api/scans`). Keep it in step with those routes.
+- `docs/mobile-api.md` (Clerk token sign-in, `/api/me`) and `docs/scan-api.md` (`/api/scans`, presigned R2 uploads): the API the mobile app uses. Keep them in step with those routes.
 - `lib/`: `billing/` (Stripe trial and subscription) and `email/` (mailer and templates)
 - `i18n/`: next-intl config. `locales/<locale>/<namespace>.json`: messages.
 - `drizzle/`: generated migrations. Never edit an applied migration. Add a new one instead.

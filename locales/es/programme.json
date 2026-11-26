@@ -40,7 +40,7 @@
     "3": {
       "name": "Coordinación",
       "short": "El movimiento ya existe. Ahora tiene que ir adonde usted lo envía.",
-      "window": "Normalmente, semanas 6–16",
+      "window": "A partir de la semana 6, aproximadamente",
       "body": "En esta fase, la mayoría de las personas pueden producir movimiento pero no aislarlo: el ojo se entrecierra al sonreír, o la comisura de la boca tira al cerrar el ojo. El trabajo de coordinación enseña a separar. Es más lento y menos gratificante que el trabajo de fuerza, y es más importante.",
       "focus": {
         "f1": "Separar el movimiento del ojo del de la boca",
@@ -54,39 +54,6 @@
         "a3": "Seguir trabajando más allá de la fatiga"
       },
       "tapeMode": "Guía: el vendaje da una indicación de dirección y frena el movimiento asociado."
-    },
-    "4": {
-      "name": "Refinamiento",
-      "short": "La cara funciona. Buscamos control con poco esfuerzo.",
-      "window": "Normalmente, meses 4–9",
-      "body": "El refinamiento se centra en los movimientos que hace sin pensar: hablar, comer, las expresiones durante una conversación. Los ejercicios se acercan a la vida real y se alejan del espejo, y controlar la tensión pasa a ser tan importante como activar.",
-      "focus": {
-        "f1": "Expresión al hablar",
-        "f2": "Simetría con el esfuerzo de una conversación, no con el máximo esfuerzo",
-        "f3": "Liberar la tirantez y el exceso de activación",
-        "f4": "Resistencia a lo largo del día"
-      },
-      "avoid": {
-        "a1": "Mantener posiciones al máximo esfuerzo",
-        "a2": "Ignorar la tirantez porque ya hay movimiento"
-      },
-      "tapeMode": "Ocasional: se usa para tareas concretas o cuando hay cansancio, no a diario."
-    },
-    "5": {
-      "name": "Mantenimiento",
-      "short": "Conservar lo que ha construido, y usarlo.",
-      "window": "Aproximadamente a partir del mes 9",
-      "body": "La recuperación se estabiliza, pero normalmente no retrocede. Una rutina de mantenimiento más corta protege la amplitud de movimiento y evita que la tirantez vuelva poco a poco, con escaneos periódicos para detectar pronto cualquier desviación en lugar de descubrirla tarde.",
-      "focus": {
-        "f1": "Rutina diaria breve de mantenimiento",
-        "f2": "Estiramientos y trabajo de liberación",
-        "f3": "Escaneos periódicos para confirmar la estabilidad",
-        "f4": "Volver a la actividad completa"
-      },
-      "avoid": {
-        "a1": "Dejarlo del todo y perder amplitud sin darse cuenta"
-      },
-      "tapeMode": "No es rutinario. Disponible para días de cansancio o eventos concretos."
     }
   },
   "taping": {

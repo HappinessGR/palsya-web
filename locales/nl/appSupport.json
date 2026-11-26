@@ -68,7 +68,9 @@
       "invalid_note": "Uw notitie is te lang.",
       "too_many": "U heeft al drie gesprekken in afwachting of geboekt. Annuleer er één om een nieuw gesprek aan te vragen.",
       "not_found": "Dit gesprek kan niet meer worden gewijzigd.",
-      "failed": "Er is iets misgegaan. Probeer het opnieuw."
+      "failed": "Er is iets misgegaan. Probeer het opnieuw.",
+      "plan_required": "Gesprekken zitten in de abonnementen Guided en Supported, zodra uw abonnement is gestart.",
+      "plan_limit": "U heeft alle gesprekken van deze abonnementsperiode gebruikt."
     }
   },
   "settings": {
@@ -142,9 +144,26 @@
       "firstCharge": "Eerste afschrijving",
       "renews": "Verlengt",
       "accessUntil": "Toegang tot",
-      "changePlan": "Abonnement wijzigen",
-      "cancelSubscription": "Abonnement opzeggen",
-      "cancelHint": "Online opzeggen is nog niet mogelijk. Neem contact op met support, dan zeggen wij het voor je op."
+      "cancelling": "Stopt aan het einde van de periode",
+      "planLabel": "Abonnement",
+      "trialEnds": "Proefperiode loopt af",
+      "paymentMethod": "Betaalmethode",
+      "cardOnFile": "{brand} eindigend op {last4}",
+      "noCard": "Nog geen kaart",
+      "addCardHint": "Voeg vóór {date} een kaart toe om na de proefperiode met uw programma door te gaan. Tot dan wordt er niets afgeschreven, en u kunt altijd opzeggen.",
+      "addCard": "Kaart toevoegen",
+      "replaceCard": "Kaart vervangen",
+      "cardLoading": "Openen…",
+      "cardSave": "Kaart opslaan",
+      "cardSaving": "Opslaan…",
+      "cardCancel": "Annuleren",
+      "cardSecure": "Uw kaartgegevens gaan rechtstreeks naar Stripe, onze betaalprovider. Palsya ziet of bewaart ze nooit.",
+      "cardError": "We konden uw kaart niet opslaan. Probeer het opnieuw.",
+      "manageBilling": "Betalingen beheren",
+      "portalOpening": "Openen…",
+      "portalError": "We konden de betaalpagina nu niet openen. Probeer het opnieuw.",
+      "subscriptionReset": "Je abonnement moet opnieuw worden ingesteld. Kies een abonnement om verder te gaan.",
+      "manageHint": "Opzeggen, abonnement wijzigen, uw kaart bijwerken of facturen downloaden — op de beveiligde betaalpagina van Stripe."
     },
     "privacy": {
       "yourConsents": "Je toestemmingen",

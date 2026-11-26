@@ -377,7 +377,7 @@
     "synkinesisHeldBack": "La qualité du mouvement suggérerait une étape plus avancée, mais une syncinésie fréquente se traite mieux d'abord par un travail de coordination.",
     "severeTightness": "Des raideurs importantes limitent l'amplitude davantage que la faiblesse : le relâchement et la coordination sont donc prioritaires.",
     "eyeProtection": "Comme la paupière ne bouge pas, la protection de l'œil reste en tête de votre routine quotidienne, quelle que soit l'étape.",
-    "maintenance": "Plus de neuf mois depuis l'apparition, avec un mouvement presque normal et peu de mouvements associés — le travail consiste désormais à maintenir l'amplitude plutôt qu'à la développer.",
+    "maintenance": "Plus de neuf mois depuis l'apparition, avec un mouvement presque normal et peu de mouvements associés — le travail consiste désormais à conserver l'amplitude acquise.",
     "slowRecovery": "La récupération après {cause, select, ramsay {un syndrome de Ramsay Hunt} surgical {une chirurgie} other {un traumatisme}} est généralement plus lente et moins régulière qu'après une paralysie de Bell : nous n'interpréterons donc pas un démarrage lent comme un mauvais signe.",
     "timeHoldBack": "Vos réponses seules suggéreraient l'étape {suggested}, mais à {days, plural, one {# jour} other {# jours}} de l'apparition, nous restons une étape en deçà. Avancer plus vite que le nerf, c'est ainsi que les compensations s'installent.",
     "timeEarliest": "À {days, plural, one {# jour} other {# jours}} de l'apparition, l'étape {stage} est l'orientation la plus précoce qui ait un sens sur le plan clinique.",

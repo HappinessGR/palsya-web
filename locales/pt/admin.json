@@ -99,7 +99,17 @@
       "role_changed": "Função atualizada.",
       "status_changed": "Estado da conta atualizado.",
       "assigned": "Atribuição de clínico atualizada.",
-      "reset_sent": "Link de redefinição enviado. Funciona uma vez, durante 30 minutos."
+      "reset_sent": "Link de redefinição enviado. Funciona uma vez, durante 30 minutos.",
+      "duplicate_resolved": "Marcado como não duplicado."
+    },
+    "duplicates": {
+      "summary": "{count, plural, one {# conta pode ser} other {# contas podem ser}} da mesma pessoa que outra conta. Verifique-as abaixo.",
+      "badge": "Possível duplicado",
+      "reason": {
+        "email": "Mesmo endereço de email que {other} ({email}), exceto pontos ou uma +etiqueta.",
+        "card": "Mesmo cartão de pagamento que {other} ({email})."
+      },
+      "notDuplicate": "Não é duplicado"
     }
   },
   "invite": {

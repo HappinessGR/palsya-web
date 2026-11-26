@@ -30,5 +30,26 @@
     "replyIn": "Responder en: {language}",
     "replyHint": "Responda a este correo para contestar directamente a {name}.",
     "phone": "Teléfono: {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "su plan",
+    "subject": "Su prueba gratuita de Palsya termina el {date, date, long}",
+    "preheaderNoCard": "Añada una tarjeta para mantener su programa.",
+    "preheaderCard": "Todo está listo: no tiene que hacer nada.",
+    "heading": "Hola, {name}: su prueba gratuita termina pronto",
+    "bodyNoCard": "Sus siete días gratis terminan el {date, date, long}. Para mantener su programa, sus sesiones y su progreso, añada una tarjeta antes de esa fecha. No se cobra nada hasta ese día y, si prefiere dejarlo, no tiene que hacer nada: la prueba simplemente termina.",
+    "bodyCard": "Sus siete días gratis terminan el {date, date, long}. Ese día se cobrarán {price} en su {card} y su programa seguirá igual.",
+    "buttonNoCard": "Añadir tarjeta",
+    "buttonCard": "Revisar su suscripción",
+    "noCardNote": "Sin tarjeta, sin cobro: se lo prometemos.",
+    "cancelNote": "¿Ha cambiado de idea? Cancele cuando quiera antes de esa fecha desde los ajustes de su cuenta y no se le cobrará."
+  },
+  "paymentFailed": {
+    "subject": "Su pago de Palsya no se ha completado",
+    "preheader": "Actualice su tarjeta para mantener su programa.",
+    "heading": "Hola, {name}: su pago no se ha completado",
+    "body": "Intentamos cobrar su pago de Palsya, pero su banco lo rechazó. Suele deberse a una tarjeta caducada o a un bloqueo temporal. Stripe lo volverá a intentar en los próximos días; si actualiza su tarjeta ahora, su programa sigue sin interrupciones.",
+    "button": "Actualizar método de pago",
+    "help": "¿Preguntas sobre un cobro? Responda a este email o escriba a {support}."
   }
 }

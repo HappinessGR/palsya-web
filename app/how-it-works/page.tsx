@@ -30,7 +30,7 @@ export default async function HowItWorksPage() {
       <SiteHeader />
 
       <main id="main">
-        <PageBand eyebrow={t("hero.eyebrow")} title={t("hero.title")} lead={t("hero.lead")} />
+        <PageBand title={t("hero.eyebrow")} subtitle={t("hero.title")} lead={t("hero.lead")} />
 
         <section className="section-sm">
           <div className="wrap-mid">

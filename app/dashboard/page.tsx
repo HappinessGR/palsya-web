@@ -29,7 +29,8 @@ export default async function DashboardPage() {
   const stage = stageFor(data?.stageNum ?? 1);
   const tod = timeOfDay();
   // Clerk's first name, else the first word of the stored name (never an email address).
-  const storedName = user ? (await getShellData()).name : "";
+  const shell = user ? await getShellData() : null;
+  const storedName = shell?.name ?? "";
   const name = user?.firstName || (storedName.includes("@") ? "" : storedName.split(/\s+/)[0]);
 
   return (
@@ -47,7 +48,7 @@ export default async function DashboardPage() {
 
       <div className="grid g2" style={{ marginTop: "var(--s-6)", alignItems: "start" }}>
         <PhaseBandCard stage={stage} daysInStage={data?.daysInStage ?? 0} recentPattern={data?.recentPattern ?? Array(21).fill("none")} />
-        <ScoreCard />
+        <ScoreCard scansLocked={shell?.locked.includes("scans") ?? false} />
       </div>
 
       <div className="grid g2" style={{ marginTop: "var(--s-6)", alignItems: "start" }}>

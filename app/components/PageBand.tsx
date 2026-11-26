@@ -15,6 +15,7 @@ import type { ReactNode } from "react";
 export function PageBand({
   eyebrow,
   title,
+  subtitle,
   meta,
   lead,
   before,
@@ -27,6 +28,8 @@ export function PageBand({
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
+  /** An h2 directly under the h1 (a secondary heading). */
+  subtitle?: ReactNode;
   /** Lines directly under the title (a job title, credentials). */
   meta?: ReactNode;
   lead?: ReactNode;
@@ -49,6 +52,7 @@ export function PageBand({
           {before}
           {eyebrow && <p className="band-eyebrow">{eyebrow}</p>}
           <h1 className="band-h1">{title}</h1>
+          {subtitle && <h2 className="band-sub">{subtitle}</h2>}
           {meta}
           {lead && <p className="band-lead">{lead}</p>}
           {actions && <div className="band-actions">{actions}</div>}

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preise — Palsya",
-    "description": "Sieben Tage kostenlos, danach Tarife über drei Monate: nur App oder mit zwei bzw. sechs Videosprechstunden. Keine Countdowns, Kündigung mit zwei Klicks."
+    "description": "Sieben Tage kostenlos, danach Drei-Monats-Tarife: nur die App oder mit zwei bzw. sechs Videokonsultationen. Keine Countdowns, jederzeit online kündigen."
   },
   "hero": {
     "eyebrow": "Preise",
@@ -14,14 +14,15 @@
     "perDay": "{price} pro Tag",
     "goToDashboard": "Zur Übersicht",
     "subscribe": "Abonnieren",
-    "startTrial": "{days, plural, one {# Tag} other {# Tage}} kostenlos starten"
+    "startTrial": "{days, plural, one {# Tag} other {# Tage}} kostenlos starten",
+    "updatePayment": "Zahlungsmethode aktualisieren"
   },
   "plans": {
     "app": {
       "name": "Nur App",
       "forWho": "Für Menschen, die die Struktur wollen und bereits bei einer Fachkraft in Behandlung sind, der sie Fragen stellen können.",
       "features": {
-        "programme": "Vollständiges begleitetes Programm, alle fünf Phasen",
+        "programme": "Vollständiges begleitetes Programm, alle drei Phasen",
         "sessions": "Tägliche Einheiten mit Anleitung zu Taping und Übungen",
         "scans": "Kamera-Scans und Verlauf des Symmetriewerts",
         "timeline": "Fotochronik und Fortschrittsberichte",
@@ -59,7 +60,7 @@
     "days": "{count, plural, one {# Tag} other {# Tage}}",
     "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
     "rows": {
-      "programme": "Vollständiges begleitetes Programm, fünf Phasen",
+      "programme": "Vollständiges begleitetes Programm, drei Phasen",
       "guidance": "Tägliche Anleitung zu Taping und Übungen",
       "scans": "Kamera-Scans und Verlauf des Symmetriewerts",
       "timeline": "Fotochronik und Vergleich",
@@ -77,7 +78,7 @@
   "extras": {
     "extension": {
       "title": "Nach den ersten drei Monaten",
-      "body": "Monatlich für {price} verlängern oder aufhören. Die meisten Menschen in Phase 4 oder 5 verlängern um zwei oder drei Monate und wechseln dann zu einer kurzen Erhaltungsroutine, die sie selbstständig machen."
+      "body": "Monatlich für {price} verlängern oder aufhören. Die meisten Menschen gegen Ende des Programms verlängern um zwei oder drei Monate und wechseln dann zu einer kurzen Erhaltungsroutine, die sie selbstständig machen."
     },
     "consult": {
       "title": "Zusätzliche Sprechstunden",
@@ -95,5 +96,23 @@
   "faq": {
     "title": "Fragen zur Bezahlung",
     "all": "Alle häufigen Fragen"
+  },
+  "notice": {
+    "trial_ended": {
+      "title": "Ihre kostenlose Testphase ist beendet.",
+      "body": "Wählen Sie einen Tarif, um dort weiterzumachen, wo Sie aufgehört haben — Ihr Fortschritt ist gespeichert."
+    },
+    "payment_failed": {
+      "title": "Ihre letzte Zahlung ist nicht durchgegangen.",
+      "body": "Aktualisieren Sie Ihre Karte, dann versuchen wir es erneut; Ihr Fortschritt ist gespeichert."
+    },
+    "no_plan": {
+      "title": "Wählen Sie einen Tarif, um zu beginnen.",
+      "body": "Jeder Tarif beginnt mit sieben kostenlosen Tagen, und für den Start brauchen Sie keine Karte."
+    },
+    "cancelled": {
+      "title": "Der Bezahlvorgang wurde abgebrochen.",
+      "body": "Es wurde nichts abgebucht. Wählen Sie einen Tarif, wann immer Sie bereit sind."
+    }
   }
 }

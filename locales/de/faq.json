@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "Gibt es einen kostenlosen Testzeitraum?",
-          "a1": "Ja. Alle drei Tarife beginnen mit 7 Tagen kostenlosem Test mit vollem Zugang zum jeweiligen Tarif. Abgebucht wird erst ab Tag 8. Kündigen können Sie vorher mit einem Klick in Ihren Kontoeinstellungen: kein Anruf, kein Formular, keine Wartefrist. <pricing>Tarife vergleichen</pricing>."
+          "a1": "Ja. Alle drei Tarife beginnen mit einer 7-tägigen kostenlosen Testphase, und für den Start brauchen Sie keine Karte. Die Testphase umfasst die täglichen Sitzungen und Übungen, die Referenzbibliothek und Ihren Fortschrittsbericht. Gesichtsscans, Fortschrittsverfolgung und Videoberatungen beginnen mit Ihrem bezahlten Tarif, den Sie jederzeit früher starten können. Um weiterzumachen, fügen Sie vor Ende der Testphase in Ihrem Konto eine Karte hinzu — bis Tag 8 wird nichts abgebucht. Andernfalls endet die Testphase einfach. Sie können jederzeit in Ihren Kontoeinstellungen kündigen: kein Anruf, kein Formular, keine Wartezeit. <pricing>Tarife vergleichen</pricing>."
         },
         "afterPlan": {
           "q": "Was passiert, wenn mein 3-Monats-Tarif endet?",

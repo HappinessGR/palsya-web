@@ -68,7 +68,9 @@
       "invalid_note": "Votre note est trop longue.",
       "too_many": "Vous avez déjà trois appels en attente ou réservés. Annulez-en un pour en demander un autre.",
       "not_found": "Cet appel ne peut plus être modifié.",
-      "failed": "Une erreur s’est produite. Veuillez réessayer."
+      "failed": "Une erreur s’est produite. Veuillez réessayer.",
+      "plan_required": "Les appels sont inclus dans les formules Guided et Supported, une fois votre formule démarrée.",
+      "plan_limit": "Vous avez utilisé tous les appels inclus dans cette période."
     }
   },
   "settings": {
@@ -142,9 +144,26 @@
       "firstCharge": "Premier prélèvement",
       "renews": "Se renouvelle",
       "accessUntil": "Accès jusqu'au",
-      "changePlan": "Changer de formule",
-      "cancelSubscription": "Annuler l'abonnement",
-      "cancelHint": "La résiliation en ligne n'est pas encore disponible. Contactez l'assistance et nous la ferons pour vous."
+      "cancelling": "Se termine en fin de période",
+      "planLabel": "Formule",
+      "trialEnds": "Fin de l'essai gratuit",
+      "paymentMethod": "Moyen de paiement",
+      "cardOnFile": "{brand} se terminant par {last4}",
+      "noCard": "Pas encore de carte",
+      "addCardHint": "Ajoutez une carte avant le {date} pour poursuivre votre programme après l'essai gratuit. Rien n'est prélevé d'ici là, et vous pouvez résilier à tout moment.",
+      "addCard": "Ajouter une carte",
+      "replaceCard": "Remplacer la carte",
+      "cardLoading": "Ouverture…",
+      "cardSave": "Enregistrer la carte",
+      "cardSaving": "Enregistrement…",
+      "cardCancel": "Annuler",
+      "cardSecure": "Les données de votre carte vont directement à Stripe, notre prestataire de paiement. Palsya ne les voit ni ne les conserve jamais.",
+      "cardError": "Nous n'avons pas pu enregistrer votre carte. Veuillez réessayer.",
+      "manageBilling": "Gérer la facturation",
+      "portalOpening": "Ouverture…",
+      "portalError": "Nous n'avons pas pu ouvrir la facturation pour le moment. Veuillez réessayer.",
+      "subscriptionReset": "Votre abonnement doit être configuré à nouveau. Choisissez une formule pour continuer.",
+      "manageHint": "Résiliez, changez de formule, mettez à jour votre carte ou téléchargez vos factures — sur la page de facturation sécurisée de Stripe."
     },
     "privacy": {
       "yourConsents": "Vos consentements",

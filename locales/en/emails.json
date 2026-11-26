@@ -30,5 +30,26 @@
     "replyIn": "Reply in: {language}",
     "replyHint": "Reply to this email to answer {name} directly.",
     "phone": "Phone: {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "your plan",
+    "subject": "Your free Palsya trial ends on {date, date, long}",
+    "preheaderNoCard": "Add a card to keep your programme going.",
+    "preheaderCard": "You're all set — nothing to do.",
+    "heading": "Hi {name}, your free trial ends soon",
+    "bodyNoCard": "Your seven free days end on {date, date, long}. To keep your programme, sessions and progress going, add a card before then. Nothing is charged until that day, and if you'd rather stop, you don't need to do anything — the trial simply ends.",
+    "bodyCard": "Your seven free days end on {date, date, long}. On that day {price} will be charged to your {card} and your programme carries on as it is.",
+    "buttonNoCard": "Add a card",
+    "buttonCard": "Review your subscription",
+    "noCardNote": "No card, no charge — that's a promise.",
+    "cancelNote": "Changed your mind? Cancel any time before then from your account settings and you won't be charged."
+  },
+  "paymentFailed": {
+    "subject": "Your Palsya payment didn't go through",
+    "preheader": "Update your card to keep your programme going.",
+    "heading": "Hi {name}, your payment didn't go through",
+    "body": "We tried to take your Palsya payment but your bank declined it. This is usually an expired card or a temporary block. Stripe will try again over the next few days; updating your card now keeps your programme running without a break.",
+    "button": "Update payment method",
+    "help": "Questions about a charge? Reply to this email or contact {support}."
   }
 }

@@ -99,7 +99,17 @@
       "role_changed": "Rolle aktualisiert.",
       "status_changed": "Kontostatus aktualisiert.",
       "assigned": "Zuweisung zur Fachkraft aktualisiert.",
-      "reset_sent": "Link zum Zurücksetzen gesendet. Er funktioniert einmal, 30 Minuten lang."
+      "reset_sent": "Link zum Zurücksetzen gesendet. Er funktioniert einmal, 30 Minuten lang.",
+      "duplicate_resolved": "Als kein Duplikat markiert."
+    },
+    "duplicates": {
+      "summary": "{count, plural, one {# Konto gehört möglicherweise} other {# Konten gehören möglicherweise}} derselben Person wie ein anderes Konto. Prüfen Sie sie unten.",
+      "badge": "Mögliches Duplikat",
+      "reason": {
+        "email": "Dieselbe E-Mail-Adresse wie {other} ({email}), bis auf Punkte oder ein +Kürzel.",
+        "card": "Dieselbe Zahlungskarte wie {other} ({email})."
+      },
+      "notDuplicate": "Kein Duplikat"
     }
   },
   "invite": {

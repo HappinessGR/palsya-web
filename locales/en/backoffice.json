@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Mean of each patient's last 28 days (or fewer, for patients newer than that).",
       "stage3Note": "Stage 3 is the coordination stage, where the numbers move slowly — and it is where we put the most clinician contact for exactly that reason.",
       "medianChange": "Median symmetry score change by starting stage",
-      "medianChangeNote": "Change over 90 days, in score points. Stage 5 sitting near zero is expected — maintenance is not meant to move the number.",
+      "medianChangeNote": "Change over 90 days, in score points.",
       "scanNote": "Scan results are not stored on the server yet, so this chart still shows the prototype's figures."
     }
   },

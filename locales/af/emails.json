@@ -30,5 +30,26 @@
     "replyIn": "Antwoord in: {language}",
     "replyHint": "Antwoord op hierdie e-pos om {name} direk te antwoord.",
     "phone": "Telefoon: {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "u plan",
+    "subject": "U gratis Palsya-proeftydperk eindig op {date, date, long}",
+    "preheaderNoCard": "Voeg 'n kaart by om u program voort te sit.",
+    "preheaderCard": "Alles is gereed — u hoef niks te doen nie.",
+    "heading": "Hallo {name}, u gratis proeftydperk eindig binnekort",
+    "bodyNoCard": "U sewe gratis dae eindig op {date, date, long}. Voeg voor dan 'n kaart by om u program, sessies en vordering te behou. Niks word tot daardie dag gehef nie, en as u liewer wil stop, hoef u niks te doen nie — die proeftydperk eindig eenvoudig.",
+    "bodyCard": "U sewe gratis dae eindig op {date, date, long}. Op daardie dag word {price} van u {card} gehef en u program gaan net so voort.",
+    "buttonNoCard": "Voeg 'n kaart by",
+    "buttonCard": "Kyk na u intekening",
+    "noCardNote": "Geen kaart, geen heffing nie — dis 'n belofte.",
+    "cancelNote": "Van plan verander? Kanselleer voor dan in u rekeninginstellings en u word niks gehef nie."
+  },
+  "paymentFailed": {
+    "subject": "U Palsya-betaling het nie deurgegaan nie",
+    "preheader": "Werk u kaart by om u program voort te sit.",
+    "heading": "Hallo {name}, u betaling het nie deurgegaan nie",
+    "body": "Ons het probeer om u Palsya-betaling te hef, maar u bank het dit geweier. Dit is gewoonlik 'n verstreke kaart of 'n tydelike blokkering. Stripe probeer weer oor die volgende paar dae; as u u kaart nou bywerk, gaan u program sonder onderbreking voort.",
+    "button": "Werk betaalmetode by",
+    "help": "Vrae oor 'n heffing? Antwoord op hierdie e-pos of kontak {support}."
   }
 }

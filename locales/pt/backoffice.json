@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Média dos últimos 28 dias de cada doente (ou menos, para doentes mais recentes do que isso).",
       "stage3Note": "A Fase 3 é a fase de coordenação, onde os números avançam devagar — e é onde colocamos mais contacto clínico, precisamente por essa razão.",
       "medianChange": "Alteração mediana da pontuação de simetria por fase inicial",
-      "medianChangeNote": "Alteração ao longo de 90 dias, em pontos de pontuação. A Fase 5 situar-se perto de zero é esperado — a manutenção não visa mover o número.",
+      "medianChangeNote": "Alteração ao longo de 90 dias, em pontos de pontuação.",
       "scanNote": "Os resultados das análises ainda não são guardados no servidor, por isso este gráfico continua a mostrar os números do protótipo."
     }
   },

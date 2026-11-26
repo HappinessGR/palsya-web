@@ -136,4 +136,4 @@ export function StageBadge({ stage, name }: { stage: number | null; name: string
   );
 }
 
-export const STAGE_COLOURS = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)"];
+export const STAGE_COLOURS = ["var(--p1)", "var(--p2)", "var(--p3)"];

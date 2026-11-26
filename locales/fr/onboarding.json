@@ -152,8 +152,7 @@
     "routineSummary": "{count} éléments, {minutes} minutes, soins des yeux compris.",
     "routineHint": "La protection de l'œil passe en premier, avant tout exercice.",
     "trialTitle": "Vos 7 jours gratuits commencent maintenant",
-    "trialSummary": "Le montant de {price} pour trois mois sera prélevé le {date}, sauf si vous résiliez avant. Nous vous enverrons un e-mail de rappel le 5e jour, soit l'inverse de ce qui se fait d'habitude.",
-    "changePlan": "Changer de formule",
+    "trialSummary": "{price} pour trois mois, sans carte nécessaire aujourd'hui. Ajoutez-en une avant le {date} pour continuer — rien n'est prélevé d'ici là. Nous vous enverrons un e-mail 3 jours avant la fin de votre essai.",
     "goToSession": "Aller à la séance du jour",
     "meta": {
       "title": "Tout est prêt — Palsya",
@@ -161,7 +160,8 @@
     },
     "titleNoName": "Tout est prêt",
     "sessionsFallback": "votre séance quotidienne",
-    "priceFallback": "votre formule"
+    "priceFallback": "votre formule",
+    "addCard": "Ajouter une carte"
   },
   "meta": {
     "title": "Bienvenue — Palsya",

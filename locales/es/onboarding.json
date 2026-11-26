@@ -152,8 +152,7 @@
     "routineSummary": "{count} elementos, {minutes} minutos, incluido el cuidado del ojo.",
     "routineHint": "La protección del ojo va primero, antes que cualquier ejercicio.",
     "trialTitle": "Sus 7 días gratis empiezan ahora",
-    "trialSummary": "{price} por tres meses, que se cobrarán el {date} salvo que cancele antes. Le enviaremos un correo el día 5 para recordárselo, justo lo contrario de lo que suele hacerse.",
-    "changePlan": "Cambiar de plan",
+    "trialSummary": "{price} por tres meses, sin necesidad de tarjeta hoy. Añada una antes del {date} para continuar; no se cobra nada hasta entonces. Le enviaremos un email 3 días antes de que termine su prueba.",
     "goToSession": "Ir a la sesión de hoy",
     "meta": {
       "title": "Todo listo — Palsya",
@@ -161,7 +160,8 @@
     },
     "titleNoName": "Todo listo",
     "sessionsFallback": "su sesión diaria",
-    "priceFallback": "El plan que ha elegido"
+    "priceFallback": "El plan que ha elegido",
+    "addCard": "Añadir tarjeta"
   },
   "meta": {
     "title": "Bienvenida — Palsya",

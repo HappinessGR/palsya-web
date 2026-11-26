@@ -82,7 +82,7 @@
       "forbidden": "Vous ne pouvez pas modifier ce patient.",
       "not_signed_in": "Votre session a expiré. Veuillez vous reconnecter.",
       "invalid_note": "Rédigez une note de 1 à 5000 caractères.",
-      "invalid_stage": "Choisissez une étape de 1 à 5.",
+      "invalid_stage": "Choisissez une étape de 1 à 3.",
       "invalid_reason": "Le motif ne peut pas dépasser 500 caractères.",
       "failed": "Un problème est survenu. Veuillez réessayer."
     }

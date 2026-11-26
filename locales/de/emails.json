@@ -30,5 +30,26 @@
     "replyIn": "Antwort auf: {language}",
     "replyHint": "Antworten Sie auf diese E-Mail, um {name} direkt zu antworten.",
     "phone": "Telefon: {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "Ihr Tarif",
+    "subject": "Ihre kostenlose Palsya-Testphase endet am {date, date, long}",
+    "preheaderNoCard": "Fügen Sie eine Karte hinzu, damit Ihr Programm weiterläuft.",
+    "preheaderCard": "Alles erledigt — Sie müssen nichts tun.",
+    "heading": "Hallo {name}, Ihre kostenlose Testphase endet bald",
+    "bodyNoCard": "Ihre sieben kostenlosen Tage enden am {date, date, long}. Damit Ihr Programm, Ihre Sitzungen und Ihr Fortschritt weiterlaufen, fügen Sie vorher eine Karte hinzu. Bis zu diesem Tag wird nichts abgebucht, und wenn Sie lieber aufhören möchten, müssen Sie nichts tun — die Testphase endet einfach.",
+    "bodyCard": "Ihre sieben kostenlosen Tage enden am {date, date, long}. An diesem Tag werden {price} von Ihrer {card} abgebucht, und Ihr Programm läuft unverändert weiter.",
+    "buttonNoCard": "Karte hinzufügen",
+    "buttonCard": "Abo ansehen",
+    "noCardNote": "Keine Karte, keine Abbuchung — versprochen.",
+    "cancelNote": "Doch anders entschieden? Kündigen Sie vorher in Ihren Kontoeinstellungen, dann wird nichts abgebucht."
+  },
+  "paymentFailed": {
+    "subject": "Ihre Palsya-Zahlung ist nicht durchgegangen",
+    "preheader": "Aktualisieren Sie Ihre Karte, damit Ihr Programm weiterläuft.",
+    "heading": "Hallo {name}, Ihre Zahlung ist nicht durchgegangen",
+    "body": "Wir haben versucht, Ihre Palsya-Zahlung abzubuchen, aber Ihre Bank hat sie abgelehnt. Meist liegt das an einer abgelaufenen Karte oder einer vorübergehenden Sperre. Stripe versucht es in den nächsten Tagen erneut; wenn Sie Ihre Karte jetzt aktualisieren, läuft Ihr Programm ohne Unterbrechung weiter.",
+    "button": "Zahlungsmethode aktualisieren",
+    "help": "Fragen zu einer Abbuchung? Antworten Sie auf diese E-Mail oder schreiben Sie an {support}."
   }
 }

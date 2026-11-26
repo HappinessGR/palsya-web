@@ -3,11 +3,11 @@
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { addNoteAction, changeStageAction, type ClinicianActionState } from "./actions";
+import { clampStage, stages } from "../../../lib/programme";
 
 const IDLE: ClinicianActionState = { status: "idle" };
 const NOTE_MAX = 5000;
 const REASON_MAX = 500;
-const STAGES = [1, 2, 3, 4, 5] as const;
 
 export function AddNoteForm({ patientProfileId }: { patientProfileId: string }) {
   const t = useTranslations("clinician.patient");
@@ -60,8 +60,8 @@ export function ChangeStageForm({ patientProfileId, current }: { patientProfileI
         <label className="label" htmlFor="stage-select">
           {t("stage.label")}
         </label>
-        <select id="stage-select" name="stage" className="select" defaultValue={String(current ?? 1)} required>
-          {STAGES.map((n) => (
+        <select id="stage-select" name="stage" className="select" defaultValue={String(clampStage(current ?? 1))} required>
+          {stages.map(({ n }) => (
             <option key={n} value={n}>
               {t("stage.option", { stage: n, name: tAll(`programme.stages.${n}.name`) })}
             </option>

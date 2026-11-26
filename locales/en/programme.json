@@ -40,7 +40,7 @@
     "3": {
       "name": "Coordination",
       "short": "Movement exists. Now it needs to go where you send it.",
-      "window": "Usually weeks 6–16",
+      "window": "From around week 6",
       "body": "At this stage most people can produce movement but not isolate it — the eye narrows when you smile, or the corner of the mouth pulls when you close the eye. Coordination work teaches separation. This is slower and less satisfying than strength work, and it matters more.",
       "focus": {
         "f1": "Separating eye movement from mouth movement",
@@ -54,39 +54,6 @@
         "a3": "Working past the point of fatigue"
       },
       "tapeMode": "Guide — tape gives a directional cue and discourages the linked movement."
-    },
-    "4": {
-      "name": "Refine",
-      "short": "The face works. We are after control at low effort.",
-      "window": "Usually months 4–9",
-      "body": "Refinement is about the movements you use without thinking: speaking, eating, expressions in conversation. The exercises get closer to real life and further from the mirror, and tension management becomes as important as activation.",
-      "focus": {
-        "f1": "Expression during speech",
-        "f2": "Symmetry at conversational effort, not maximum effort",
-        "f3": "Releasing tightness and over-recruitment",
-        "f4": "Endurance across the day"
-      },
-      "avoid": {
-        "a1": "Maximum-effort holds",
-        "a2": "Ignoring tightness because movement is present"
-      },
-      "tapeMode": "Occasional — used for specific tasks or tiredness, not daily."
-    },
-    "5": {
-      "name": "Maintain",
-      "short": "Holding what you have built, and using it.",
-      "window": "From around month 9",
-      "body": "Recovery flattens out but does not usually reverse. A shorter maintenance routine protects range and keeps tightness from creeping back, with periodic scans so any drift is caught early rather than discovered late.",
-      "focus": {
-        "f1": "Short daily maintenance routine",
-        "f2": "Stretching and release work",
-        "f3": "Periodic scans to confirm stability",
-        "f4": "Returning to full activity"
-      },
-      "avoid": {
-        "a1": "Stopping entirely and losing range quietly"
-      },
-      "tapeMode": "Not routine. Available for tiring days or specific events."
     }
   },
   "taping": {

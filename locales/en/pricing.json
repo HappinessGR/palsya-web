@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Pricing — Palsya",
-    "description": "Seven days free, then three-month plans: app only, or with two or six video consultations. No countdowns, cancel in two clicks."
+    "description": "Seven days free, then three-month plans: app only, or with two or six video consultations. No countdowns, cancel any time online."
   },
   "hero": {
     "eyebrow": "Pricing",
@@ -14,14 +14,15 @@
     "perDay": "{price} a day",
     "goToDashboard": "Go to dashboard",
     "subscribe": "Subscribe",
-    "startTrial": "Start {days, plural, one {# day} other {# days}} free"
+    "startTrial": "Start {days, plural, one {# day} other {# days}} free",
+    "updatePayment": "Update payment method"
   },
   "plans": {
     "app": {
       "name": "App only",
       "forWho": "For people who want the structure and are already under the care of a clinician they can ask questions of.",
       "features": {
-        "programme": "Full guided programme, all five stages",
+        "programme": "Full guided programme, all three stages",
         "sessions": "Daily sessions with taping and exercise guidance",
         "scans": "Camera scans and symmetry tracking",
         "timeline": "Photo timeline and progress reports",
@@ -59,7 +60,7 @@
     "days": "{count, plural, one {# day} other {# days}}",
     "hours": "{count, plural, one {# hour} other {# hours}}",
     "rows": {
-      "programme": "Full guided programme, five stages",
+      "programme": "Full guided programme, three stages",
       "guidance": "Daily taping and exercise guidance",
       "scans": "Camera scans and symmetry tracking",
       "timeline": "Photo timeline and comparison",
@@ -77,7 +78,7 @@
   "extras": {
     "extension": {
       "title": "After the first three months",
-      "body": "Extend month to month at {price}, or stop. Most people in Stage 4 or 5 extend for two or three months and then move to a short maintenance routine on their own."
+      "body": "Extend month to month at {price}, or stop. Most people near the end of the programme extend for two or three months and then move to a short maintenance routine on their own."
     },
     "consult": {
       "title": "Extra consultations",
@@ -95,5 +96,23 @@
   "faq": {
     "title": "Questions about paying",
     "all": "All frequently asked questions"
+  },
+  "notice": {
+    "trial_ended": {
+      "title": "Your free trial has ended.",
+      "body": "Choose a plan to pick up where you left off — your progress is saved."
+    },
+    "payment_failed": {
+      "title": "Your last payment didn't go through.",
+      "body": "Update your card and we'll try again; your progress is saved."
+    },
+    "no_plan": {
+      "title": "Choose a plan to start.",
+      "body": "Every plan begins with seven days free, and no card is needed to start."
+    },
+    "cancelled": {
+      "title": "Checkout was cancelled.",
+      "body": "Nothing was charged. Choose a plan whenever you're ready."
+    }
   }
 }

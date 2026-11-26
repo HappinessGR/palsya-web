@@ -156,7 +156,8 @@
       "library": "Biblioteca de referência",
       "settings": "Definições",
       "session": "Sessão"
-    }
+    },
+    "lockedHint": "Incluído no seu plano pago"
   },
   "welcomeBack": {
     "meta": {
@@ -169,5 +170,35 @@
     "keptPlace": "O seu programa guardou o seu lugar — é aqui que tinha ficado.",
     "stage": "Fase {stage} · {name}",
     "cta": "Voltar ao meu programa"
+  },
+  "trialBanner": {
+    "title": "O seu período gratuito termina a {date}.",
+    "body": "Adicione um cartão para continuar — nada é cobrado antes disso.",
+    "cta": "Adicionar cartão",
+    "dismiss": "Ocultar por agora"
+  },
+  "locked": {
+    "badge": "Plano pago",
+    "title": {
+      "scans": "As análises faciais começam com o seu plano",
+      "progress": "O acompanhamento do progresso começa com o seu plano"
+    },
+    "body": {
+      "scans": "Faça uma análise facial guiada todas as semanas e veja a sua pontuação de simetria evoluir.",
+      "progress": "Veja em que ponto da sua fase está, a sua cronologia de fotos, os marcos e o registo de sessões."
+    },
+    "trialIncludes": "O seu período gratuito inclui a sessão diária, os exercícios, a rotina diária, a técnica de ligadura, a biblioteca de referência e o seu relatório de progresso.",
+    "startNow": "Começar o meu plano agora",
+    "starting": "A começar…",
+    "startNowHint": "O seu cartão é cobrado hoje, o período gratuito termina e tudo fica disponível de imediato.",
+    "addCard": "Adicionar cartão",
+    "addCardHint": "Adicione um cartão para começar o seu plano. Pode começá-lo de imediato ou deixá-lo começar quando o período gratuito terminar.",
+    "startNowError": "Não foi possível começar o seu plano. Tente novamente ou verifique o seu cartão nas Definições.",
+    "paymentNeedsAction": "O seu banco não aprovou o pagamento. Atualize o seu cartão em Definições → Subscrição.",
+    "consultsTrial": "As chamadas com o seu clínico estão incluídas nos planos Guided e Supported. Pode marcá-las quando o seu plano tiver começado.",
+    "consultsNotIncluded": "O seu plano App não inclui chamadas. Mude para Guided ou Supported para marcar uma chamada com o seu clínico.",
+    "changePlan": "Mudar de plano",
+    "consultsUsed": "Já usou {used} das {included} chamadas incluídas neste período do plano. Ficam disponíveis mais quando o plano for renovado.",
+    "consultsRemaining": "Restam {remaining} de {included} chamadas neste período do plano."
   }
 }

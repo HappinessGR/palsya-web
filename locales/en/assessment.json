@@ -377,7 +377,7 @@
     "synkinesisHeldBack": "Movement quality would suggest a later stage, but frequent synkinesis is best addressed with coordination work first.",
     "severeTightness": "Severe tightness limits range more than weakness does, so release and coordination work take priority.",
     "eyeProtection": "Because the eyelid does not move, eye protection stays at the front of your daily routine regardless of stage.",
-    "maintenance": "More than nine months from onset with near-normal movement and little linked movement — the work now is maintaining range rather than building it.",
+    "maintenance": "More than nine months from onset with near-normal movement and little linked movement — the work now is keeping the range you have built.",
     "slowRecovery": "Recovery after {cause, select, ramsay {Ramsay Hunt syndrome} surgical {surgery} other {injury}} is typically slower and less even than after Bell's palsy, so we will not read a slow start as a poor sign.",
     "timeHoldBack": "Your answers alone would suggest Stage {suggested}, but at {days, plural, one {# day} other {# days}} from onset we hold back a stage. Advancing ahead of the nerve is how compensations get established.",
     "timeEarliest": "At {days, plural, one {# day} other {# days}} from onset, Stage {stage} is the earliest placement that makes clinical sense.",

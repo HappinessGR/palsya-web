@@ -68,7 +68,9 @@
       "invalid_note": "Your note is too long.",
       "too_many": "You already have three calls waiting or booked. Cancel one to ask for another.",
       "not_found": "This call can no longer be changed.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "plan_required": "Calls are included in the Guided and Supported plans, once your plan has started.",
+      "plan_limit": "You've used all the calls included in this plan period."
     }
   },
   "settings": {
@@ -142,9 +144,26 @@
       "firstCharge": "First charge",
       "renews": "Renews",
       "accessUntil": "Access until",
-      "changePlan": "Change plan",
-      "cancelSubscription": "Cancel subscription",
-      "cancelHint": "Cancelling online isn't available yet. Contact support and we'll cancel it for you."
+      "cancelling": "Cancels at period end",
+      "planLabel": "Plan",
+      "trialEnds": "Free trial ends",
+      "paymentMethod": "Payment method",
+      "cardOnFile": "{brand} ending in {last4}",
+      "noCard": "No card yet",
+      "addCardHint": "Add a card before {date} to keep your programme going after the free trial. Nothing is charged until then, and you can cancel any time.",
+      "addCard": "Add a card",
+      "replaceCard": "Replace card",
+      "cardLoading": "Opening…",
+      "cardSave": "Save card",
+      "cardSaving": "Saving…",
+      "cardCancel": "Cancel",
+      "cardSecure": "Your card details go straight to Stripe, our payment provider. Palsya never sees or stores them.",
+      "cardError": "We couldn't save your card. Please try again.",
+      "manageBilling": "Manage billing",
+      "portalOpening": "Opening…",
+      "portalError": "We couldn't open billing just now. Please try again.",
+      "subscriptionReset": "Your subscription needs to be set up again. Choose a plan to continue.",
+      "manageHint": "Cancel, change plan, update your card or download invoices — in Stripe's secure billing page."
     },
     "privacy": {
       "yourConsents": "Your consents",

@@ -152,8 +152,7 @@
     "routineSummary": "{count} Punkte, {minutes} Minuten, einschließlich Augenpflege.",
     "routineHint": "Der Augenschutz kommt zuerst, vor jeder Übung.",
     "trialTitle": "Ihre 7 kostenlosen Tage beginnen jetzt",
-    "trialSummary": "Für drei Monate: {price}, abgebucht am {date}, sofern Sie nicht vorher kündigen. An Tag 5 erinnern wir Sie per E-Mail daran – das Gegenteil dessen, wie es sonst meist läuft.",
-    "changePlan": "Tarif ändern",
+    "trialSummary": "{price} für drei Monate, heute ohne Karte. Fügen Sie vor dem {date} eine hinzu, um weiterzumachen — bis dahin wird nichts abgebucht. Wir schreiben Ihnen 3 Tage vor Ende Ihrer Testphase eine E-Mail.",
     "goToSession": "Zur heutigen Einheit",
     "meta": {
       "title": "Alles bereit — Palsya",
@@ -161,7 +160,8 @@
     },
     "titleNoName": "Alles bereit",
     "sessionsFallback": "Ihre tägliche Einheit",
-    "priceFallback": "Ihr gewählter Tarif"
+    "priceFallback": "Ihr gewählter Tarif",
+    "addCard": "Karte hinzufügen"
   },
   "meta": {
     "title": "Willkommen — Palsya",

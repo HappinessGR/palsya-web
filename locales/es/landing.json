@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "Sin tarjeta durante 7 días",
       "noInstall": "Nada que instalar",
-      "cancel": "Cancele en dos clics",
+      "cancel": "Cancele online cuando quiera",
       "languages": "{count, number} idiomas"
     },
     "art": {
       "stage": "Fase {n} · {name}",
       "week": "Semana {n}",
-      "baseline": "Punto de partida · {date}",
-      "latest": "Último · {date}",
-      "baselineAlt": "Escaneo facial inicial que muestra asimetría facial",
-      "latestAlt": "Último escaneo facial, que muestra una simetría mejorada",
+      "photoAlt": "Fotos de antes y después del mismo rostro: la inicial muestra asimetría facial y la más reciente, una simetría mejorada",
       "score": "Puntuación de simetría <b>{from} → {to}</b>",
       "change": "{delta} en {weeks, plural, one {# semana} other {# semanas}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Reciba su fase y su plan",
-      "body": "Se le asigna una de las cinco fases y se le muestra el razonamiento. Si sus respuestas son poco habituales, un clínico revisa la asignación antes de que empiece."
+      "body": "Se le asigna una de las tres fases y se le muestra el razonamiento. Si sus respuestas son poco habituales, un clínico revisa la asignación antes de que empiece."
     },
     "daily": {
       "title": "De diez a veinte minutos al día",

@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "Aucune carte pendant 7 jours",
       "noInstall": "Rien à installer",
-      "cancel": "Résiliation en deux clics",
+      "cancel": "Résiliez en ligne à tout moment",
       "languages": "{count, number} langues"
     },
     "art": {
       "stage": "Étape {n} · {name}",
       "week": "Semaine {n}",
-      "baseline": "Référence · {date}",
-      "latest": "Dernier · {date}",
-      "baselineAlt": "Scan facial de référence montrant une asymétrie du visage",
-      "latestAlt": "Dernier scan facial montrant une symétrie améliorée",
+      "photoAlt": "Photos avant et après du même visage : la référence montre une asymétrie faciale, la plus récente une symétrie améliorée",
       "score": "Score de symétrie <b>{from} → {to}</b>",
       "change": "{delta} en {weeks, plural, one {# semaine} other {# semaines}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Recevez votre étape et votre plan",
-      "body": "Vous êtes orienté vers l'une des cinq étapes, avec le raisonnement affiché. Si vos réponses sortent de l'ordinaire, un clinicien vérifie l'orientation avant que vous ne commenciez."
+      "body": "Vous êtes orienté vers l'une des trois étapes, avec le raisonnement affiché. Si vos réponses sortent de l'ordinaire, un clinicien vérifie l'orientation avant que vous ne commenciez."
     },
     "daily": {
       "title": "Dix à vingt minutes par jour",

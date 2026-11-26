@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "Há um período de teste gratuito?",
-          "a1": "Sim. Os três planos começam com um período de teste gratuito de 7 dias, com acesso total a esse plano. Nada é cobrado antes do dia 8. Para cancelar antes disso, basta um clique nas definições da sua conta: sem telefonemas, sem formulários, sem períodos de espera. <pricing>Compare os planos</pricing>."
+          "a1": "Sim. Os três planos começam com um período gratuito de 7 dias, e não precisa de cartão para começar. O período gratuito inclui as sessões diárias e os exercícios, a biblioteca de referência e o seu relatório de progresso. As análises faciais, o acompanhamento do progresso e as videoconsultas começam com o seu plano pago, e pode começá-lo mais cedo a qualquer momento. Para continuar, adicione um cartão na sua conta antes do fim do período gratuito — nada é cobrado até ao 8.º dia. Se não o fizer, o período gratuito simplesmente termina. Pode cancelar a qualquer momento nas definições da conta: sem chamadas, sem formulários, sem prazos de espera. <pricing>Comparar os planos</pricing>."
         },
         "afterPlan": {
           "q": "O que acontece quando o meu plano de 3 meses termina?",

@@ -5,6 +5,7 @@ import { Icon } from "../../components/Icon";
 import { stages } from "../../lib/programme";
 import { daysInStage, daysSince, getProgressData, observations, recentPattern, utcDate } from "./_lib/data";
 import { Arc, PageHead, Pattern, StageBadge, getReasonText } from "./_lib/ui";
+import { lockedPage } from "../components/LockedFeature";
 
 export function generateMetadata() {
   return pageMetadata("appProgress.progress.meta");
@@ -18,6 +19,10 @@ const SOURCE_KEY = {
 
 /** Ported from legacy V['app/progress'] — phase band, three-arc summary, session pattern, score timeline. */
 export default async function ProgressPage() {
+  // The free trial doesn't include this page (lib/billing/entitlements.ts).
+  const locked = await lockedPage("progress");
+  if (locked) return locked;
+
   const t = await getTranslations("appProgress");
   const tProgramme = await getTranslations("programme");
   const format = await getFormatter();

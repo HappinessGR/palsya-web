@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Media de los últimos 28 días de cada paciente (o menos, para pacientes más recientes).",
       "stage3Note": "La Fase 3 es la fase de coordinación, donde las cifras avanzan despacio, y es donde ponemos más contacto clínico precisamente por ese motivo.",
       "medianChange": "Cambio mediano de la puntuación de simetría según la fase inicial",
-      "medianChangeNote": "Cambio a lo largo de 90 días, en puntos de puntuación. Que la Fase 5 se sitúe cerca de cero es lo esperado: el mantenimiento no está pensado para mover la cifra.",
+      "medianChangeNote": "Cambio a lo largo de 90 días, en puntos de puntuación.",
       "scanNote": "Los resultados de los escaneos aún no se guardan en el servidor, así que este gráfico sigue mostrando las cifras del prototipo."
     }
   },

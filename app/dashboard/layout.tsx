@@ -1,11 +1,15 @@
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { auth } from "@clerk/nextjs/server";
 import { requirePagePermission } from "../../src/lib/authz";
 import { requireActiveSubscription } from "../../lib/billing/require-active-subscription";
+import { getBillingStatus } from "../../lib/billing/trial-subscription.service";
+import { trialDaysLeft } from "../../lib/billing/trial";
 import { getLastSeenAt, isReturningAfterAbsence, touchLastSeen } from "../../src/lib/patient-activity";
 import { getOrCreatePatientIdentity } from "../../src/lib/patient-identity";
 import { getOnboardingProgress, nextOnboardingPath } from "../onboarding/data";
 import { AppShell } from "./components/AppShell";
+import { TrialBanner } from "./components/TrialBanner";
 import { getShellData } from "./shell-data";
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
@@ -27,10 +31,19 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
   const data = await getShellData();
   const tProgramme = await getTranslations("programme");
 
+  // Free trial with no card yet: remind on every page until a card is added.
+  const { userId } = await auth();
+  const billing = userId ? await getBillingStatus(userId) : null;
+  let banner = null;
+  if (billing?.status === "trialing" && !billing.card && billing.trialEnd) {
+    const format = await getFormatter();
+    banner = <TrialBanner ends={format.dateTime(billing.trialEnd, { day: "numeric", month: "long" })} daysLeft={trialDaysLeft(billing.trialEnd)} />;
+  }
+
   return (
     // Sidebar (Stage card, programme nav, settings, sign out) + top bar
     // (page title, language, Help, Scan) around every patient page.
-    <AppShell data={data} stageName={tProgramme(`stages.${data.stageNum}.name`)}>
+    <AppShell data={data} stageName={tProgramme(`stages.${data.stageNum}.name`)} banner={banner}>
       {children}
     </AppShell>
   );

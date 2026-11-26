@@ -55,8 +55,6 @@
   --p1:            #8199a8;   --p1-tint: #eef2f5;   --p1-ink: #435463;
   --p2:            #14a89a;   --p2-tint: #e5f6f4;   --p2-ink: #08615a;
   --p3:            #2f9e6b;   --p3-tint: #e7f6ef;   --p3-ink: #175c3e;
-  --p4:            #57b947;   --p4-tint: #edf8e9;   --p4-ink: #2c6522;
-  --p5:            #dd8b2c;   --p5-tint: #fdf2e3;   --p5-ink: #834d0c;
 
   /* ---- Type ---- */
   --font-display: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;

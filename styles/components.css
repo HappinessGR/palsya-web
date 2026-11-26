@@ -94,8 +94,6 @@ a.card { text-decoration: none; color: inherit; display: block; }
 .badge-p1 { background: var(--p1-tint); color: var(--p1-ink); }
 .badge-p2 { background: var(--p2-tint); color: var(--p2-ink); }
 .badge-p3 { background: var(--p3-tint); color: var(--p3-ink); }
-.badge-p4 { background: var(--p4-tint); color: var(--p4-ink); }
-.badge-p5 { background: var(--p5-tint); color: var(--p5-ink); }
 
 .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
 
@@ -332,7 +330,7 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
   font-size: var(--t-base); font-weight: 500;
   animation: toastin .22s var(--ease);
 }
-.toast .dot { background: var(--p4); }
+.toast .dot { background: #57b947; } /* a calm green (was the old stage-4 colour) */
 .toast-warn .dot { background: var(--warn); }
 .toast-alert .dot { background: var(--alert); }
 @keyframes toastin { from { opacity: 0; transform: translateY(14px) } }

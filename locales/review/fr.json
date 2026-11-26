@@ -2963,5 +2963,80 @@
     "key": "legal.cookies.s3.p",
     "reason": "legal",
     "note": "Legal text; needs review by French-qualified legal reviewer."
+  },
+  {
+    "key": "appScan.scan.steps.eyes_down.title",
+    "reason": "clinical",
+    "note": "Photo protocol step 4: look down first, then close the eyes."
+  },
+  {
+    "key": "appScan.scan.steps.eyes_down.msg",
+    "reason": "clinical",
+    "note": "Photo protocol step 4: look down first, then close the eyes."
+  },
+  {
+    "key": "appScan.scan.steps.eyes_down.sub",
+    "reason": "clinical",
+    "note": "Photo protocol step 4: look down first, then close the eyes."
+  },
+  {
+    "key": "appScan.scan.steps.smile_open.title",
+    "reason": "clinical",
+    "note": "Photo protocol step 6: open smile."
+  },
+  {
+    "key": "appScan.scan.steps.smile_open.msg",
+    "reason": "clinical",
+    "note": "Photo protocol step 6: open smile."
+  },
+  {
+    "key": "appScan.scan.steps.smile_open.sub",
+    "reason": "clinical",
+    "note": "Photo protocol step 6: open smile."
+  },
+  {
+    "key": "appScan.scan.steps.pucker.title",
+    "reason": "clinical",
+    "note": "Photo protocol step 7: lip pucker / whistle."
+  },
+  {
+    "key": "appScan.scan.steps.pucker.msg",
+    "reason": "clinical",
+    "note": "Photo protocol step 7: lip pucker / whistle."
+  },
+  {
+    "key": "appScan.scan.steps.pucker.sub",
+    "reason": "clinical",
+    "note": "Photo protocol step 7: lip pucker / whistle."
+  },
+  {
+    "key": "appScan.scan.steps.lower_lip.title",
+    "reason": "clinical",
+    "note": "Photo protocol step 8: mouth corners down or show the lower teeth (depressor labii)."
+  },
+  {
+    "key": "appScan.scan.steps.lower_lip.msg",
+    "reason": "clinical",
+    "note": "Photo protocol step 8: mouth corners down or show the lower teeth (depressor labii)."
+  },
+  {
+    "key": "appScan.scan.steps.lower_lip.sub",
+    "reason": "clinical",
+    "note": "Photo protocol step 8: mouth corners down or show the lower teeth (depressor labii)."
+  },
+  {
+    "key": "appScan.scan.steps.nose.title",
+    "reason": "clinical",
+    "note": "Photo protocol step 9: nose wrinkle."
+  },
+  {
+    "key": "appScan.scan.steps.nose.msg",
+    "reason": "clinical",
+    "note": "Photo protocol step 9: nose wrinkle."
+  },
+  {
+    "key": "appScan.scan.steps.nose.sub",
+    "reason": "clinical",
+    "note": "Photo protocol step 9: nose wrinkle."
   }
 ]

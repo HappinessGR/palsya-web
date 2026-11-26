@@ -1,8 +1,9 @@
 /**
  * End-to-end checks for server-assigned roles, permissions and password reset.
  *
- *   MAIL_OUTBOX_DIR=.mail-outbox STORAGE_DIR=.scan-storage npx next start -p 3100   (other terminal, after `next build`; no -H: it proxies via localhost)
- *   (STORAGE_DIR keeps the scan-photo tests' files in a local folder; leave the S3_* variables unset for that run.)
+ *   MAIL_OUTBOX_DIR=.mail-outbox npx next start -p 3100   (other terminal, after `next build`; no -H: it proxies via localhost)
+ *   The scan-photo tests upload to R2: point the R2_* variables in .env at the separate
+ *   EU test bucket (never the production bucket). Without them those tests are reported as failed.
  *   MAIL_OUTBOX_DIR=.mail-outbox npx tsx scripts/role-tests.ts [http://127.0.0.1:3100]
  *
  * Creates three throwaway accounts in the Clerk DEVELOPMENT instance
@@ -19,6 +20,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createClerkClient } from "@clerk/backend";
 import { neon } from "@neondatabase/serverless";
+import { SCAN_STEPS } from "../src/lib/scan-steps";
 
 // The password-reset library is server-only; outside Next the "server-only"
 // marker package would throw, so map it to an empty stub for this process.
@@ -120,20 +122,6 @@ async function call(
   } catch {}
   return { status: res.status, location: location ? new URL(location, BASE).pathname : null, json, text };
 }
-/** A request with a raw (non-JSON) body, for photo uploads and downloads. */
-async function raw(pathname: string, as: string, method = "GET", body?: Uint8Array) {
-  const res = await fetch(BASE + pathname, {
-    method,
-    headers: { authorization: `Bearer ${await tokenFor(as)}`, ...(body ? { "content-type": "application/octet-stream" } : {}) },
-    body: body as BodyInit | undefined,
-  });
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  let json: Record<string, unknown> | null = null;
-  try {
-    json = JSON.parse(Buffer.from(bytes).toString("utf8"));
-  } catch {}
-  return { status: res.status, type: res.headers.get("content-type"), bytes, json };
-}
 const where = (r: { status: number; location: string | null }) =>
   r.location ? `${r.status}→${r.location}` : String(r.status);
 
@@ -150,6 +138,159 @@ function latestEmail(to: string, since: number) {
     if (mail.to === to) return mail as { to: string; subject: string; text: string; html: string };
   }
   return null;
+}
+
+// ─── Scan photos: presigned uploads to the R2 test bucket ─────────────────
+type U = { id: string };
+type ScanJson = { id?: string; status?: string; photos?: { step: string; url: string; contentType: string }[] };
+type Ticket = { uploadUrl: string; method: string; headers: Record<string, string>; uploadKey: string };
+
+/** Small fake images: only the first bytes matter for the type check. */
+function fakeImage(kind: "jpeg" | "png" | "heic" | "html", size = 2048): Uint8Array {
+  const b = new Uint8Array(size).fill(7);
+  if (kind === "jpeg") b.set([0xff, 0xd8, 0xff, 0xe0]);
+  if (kind === "png") b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (kind === "heic") b.set([0, 0, 0, 0x18, ...Buffer.from("ftypheic"), 0, 0, 0, 0, ...Buffer.from("mif1heic")]);
+  if (kind === "html") b.set(Buffer.from("<html>not a photo</html>"));
+  return b;
+}
+
+/** PUT to a presigned URL, as the app would (no Authorization header: the URL is the permission). */
+async function putTo(ticket: Ticket, bytes: Uint8Array, contentType = ticket.headers["Content-Type"]) {
+  const res = await fetch(ticket.uploadUrl, { method: "PUT", headers: { "Content-Type": contentType }, body: bytes as BodyInit });
+  await res.arrayBuffer();
+  return res.status;
+}
+
+async function scanTests(ctx: { patient: U; clinician: U; admin: U; sneaky: U; patientRow: { id: string }; pp: Record<string, unknown> }) {
+  const { patient, clinician, admin, sneaky, patientRow } = ctx;
+  const ppId = String(ctx.pp.id);
+  const ticketFor = async (as: string, scanId: string, step: string, kind: "jpeg" | "png" | "heic", byteSize: number) =>
+    call("/api/scans/upload-url", { as, method: "POST", body: { scanId, step, contentType: `image/${kind}`, byteSize } });
+  /** The whole flow for one photo: returns the PUT and confirm statuses. */
+  const upload = async (scanId: string, step: string, kind: "jpeg" | "png" | "heic") => {
+    const bytes = fakeImage(kind);
+    const t = await ticketFor(patient.id, scanId, step, kind, bytes.length);
+    const ticket = t.json?.upload as Ticket;
+    const put = ticket ? await putTo(ticket, bytes) : 0;
+    const confirm = await call(`/api/scans/${scanId}/photos`, { as: patient.id, method: "POST", body: { uploadKey: ticket?.uploadKey } });
+    return { ticketStatus: t.status, put, confirm, bytes };
+  };
+
+  // Not signed in.
+  record("scans", "signed-out upload-url", "401", String((await call("/api/scans/upload-url", { method: "POST", body: {} })).status));
+  record("scans", "signed-out list", "401", String((await call("/api/scans")).status));
+  record("scans", "signed-out start a scan", "401", String((await call("/api/scans", { method: "POST", body: {} })).status));
+
+  // No consent.
+  const noConsent = await call("/api/scans", { as: patient.id, method: "POST", body: {} });
+  record("scans", "start a scan without photo consent", "403 consent_required", `${noConsent.status} ${noConsent.json?.error}`);
+  const consent = (granted: boolean) =>
+    sql`insert into consent_records (user_id, consent_type, policy_version, granted) values (${patientRow.id}, 'photo_storage_analysis', 'role-tests', ${granted})`;
+  await consent(true);
+  record("scans", "clinician starts a scan", "403", String((await call("/api/scans", { as: clinician.id, method: "POST", body: {} })).status));
+  const created = await call("/api/scans", { as: patient.id, method: "POST", body: { source: "mobile" } });
+  const scanId = String((created.json?.scan as ScanJson | undefined)?.id ?? "");
+  record("scans", "patient starts a scan", "201 draft", `${created.status} ${(created.json?.scan as ScanJson | undefined)?.status}`);
+  const sUrl = `/api/scans/${scanId}`;
+
+  await consent(false); // newest record wins: consent withdrawn
+  const withdrawn = await ticketFor(patient.id, scanId, "rest", "jpeg", 2048);
+  record("scans", "upload-url after consent is withdrawn", "403 consent_required", `${withdrawn.status} ${withdrawn.json?.error}`);
+  await consent(true);
+
+  // Bad file type and size, refused before any upload.
+  const gif = await call("/api/scans/upload-url", { as: patient.id, method: "POST", body: { scanId, step: "rest", contentType: "image/gif", byteSize: 2048 } });
+  record("scans", "upload-url for a GIF", "415 invalid_image", `${gif.status} ${gif.json?.error}`);
+  const pdf = await call("/api/scans/upload-url", { as: patient.id, method: "POST", body: { scanId, step: "rest", contentType: "application/pdf", byteSize: 2048 } });
+  record("scans", "upload-url for a PDF", "415", String(pdf.status));
+  record("scans", "upload-url over 10 MB", "413", String((await ticketFor(patient.id, scanId, "rest", "jpeg", 10 * 1024 * 1024 + 1)).status));
+  record("scans", "upload-url for an unknown step", "400", String((await ticketFor(patient.id, scanId, "wink", "jpeg", 2048)).status));
+  record("scans", "upload-url with a malformed body", "400", String((await call("/api/scans/upload-url", { as: patient.id, method: "POST", body: { scanId } })).status));
+
+  // A file that claims to be a JPEG but isn't: R2 accepts the bytes, confirm rejects and deletes them.
+  const html = fakeImage("html");
+  const fakeTicket = (await ticketFor(patient.id, scanId, "rest", "jpeg", html.length)).json?.upload as Ticket;
+  record("scans", "PUT a non-image to its presigned URL", "200", String(await putTo(fakeTicket, html)));
+  const fakeConfirm = await call(`${sUrl}/photos`, { as: patient.id, method: "POST", body: { uploadKey: fakeTicket.uploadKey } });
+  record("scans", "confirm a file that is not really a JPEG", "415 invalid_image", `${fakeConfirm.status} ${fakeConfirm.json?.error}`);
+  const again = await call(`${sUrl}/photos`, { as: patient.id, method: "POST", body: { uploadKey: fakeTicket.uploadKey } });
+  record("scans", "the rejected file was deleted from storage", "409 upload_not_found", `${again.status} ${again.json?.error}`);
+
+  // The presigned URL is bound to the declared size and type.
+  const sizeTicket = (await ticketFor(patient.id, scanId, "rest", "jpeg", 2048)).json?.upload as Ticket;
+  const bigger = await putTo(sizeTicket, fakeImage("jpeg", 4096));
+  record("scans", "PUT more bytes than declared is refused by storage", "4xx", bigger >= 400 && bigger < 500 ? "4xx" : String(bigger));
+  const typed = await putTo(sizeTicket, fakeImage("jpeg"), "image/png");
+  record("scans", "PUT with another Content-Type is refused by storage", "4xx", typed >= 400 && typed < 500 ? "4xx" : String(typed));
+  record("scans", "confirm before anything was uploaded", "409", String((await call(`${sUrl}/photos`, { as: patient.id, method: "POST", body: { uploadKey: sizeTicket.uploadKey } })).status));
+  record("scans", "confirm a key from another scan", "400", String((await call(`${sUrl}/photos`, { as: patient.id, method: "POST", body: { uploadKey: `pending/${ppId}/00000000-0000-4000-8000-000000000000/rest-${"a".repeat(32)}.jpg` } })).status));
+
+  // Another patient.
+  record("scans", "another patient asks for an upload URL for this scan", "404", String((await ticketFor(sneaky.id, scanId, "rest", "jpeg", 2048)).status));
+
+  // Successful uploads: JPEG, PNG and HEIC.
+  const rest = await upload(scanId, "rest", "jpeg");
+  record("scans", "upload a JPEG (upload-url, PUT, confirm)", "200 200 200", `${rest.ticketStatus} ${rest.put} ${rest.confirm.status}`);
+  const restKey = (await sql`select storage_key from scan_photos where scan_id = ${scanId} and step = 'rest'`)[0]?.storage_key as string | undefined;
+  record("scans", "the row stores a storage key, not a URL", "scans/ key", restKey?.startsWith(`scans/${ppId}/${scanId}/`) && !restKey.includes("://") ? "scans/ key" : String(restKey));
+  const brow = await upload(scanId, "brow", "png");
+  record("scans", "upload a PNG", "200 200", `${brow.put} ${brow.confirm.status}`);
+  const smile = await upload(scanId, "smile", "heic");
+  record("scans", "upload a HEIC", "200 200 image/heic", `${smile.put} ${smile.confirm.status} ${(smile.confirm.json?.scan as ScanJson | undefined)?.photos?.find((p) => p.step === "smile")?.contentType}`);
+  const sneakyConfirm = await call(`${sUrl}/photos`, { as: sneaky.id, method: "POST", body: { uploadKey: "pending/x" } });
+  record("scans", "another patient confirms into this scan", "404", String(sneakyConfirm.status));
+  record("scans", "complete with photos missing", "409 incomplete", (({ status, json }) => `${status} ${json?.error}`)(await call(`${sUrl}/complete`, { as: patient.id, method: "POST" })));
+  // Every other step but the last, then completing with one photo short.
+  const lastStep = SCAN_STEPS[SCAN_STEPS.length - 1];
+  for (const step of SCAN_STEPS) if (!["rest", "brow", "smile", lastStep].includes(step)) await upload(scanId, step, "jpeg");
+  record("scans", `complete with ${SCAN_STEPS.length - 1} of ${SCAN_STEPS.length} photos`, "409 incomplete", (({ status, json }) => `${status} ${json?.error}`)(await call(`${sUrl}/complete`, { as: patient.id, method: "POST" })));
+  await upload(scanId, lastStep, "jpeg");
+  const replaced = await upload(scanId, "rest", "jpeg");
+  record("scans", "uploading a step again replaces it", "200", String(replaced.confirm.status));
+  const [{ n: photoRows }] = await sql`select count(*)::int n from scan_photos where scan_id = ${scanId}`;
+  record("scans", "one photo row per step after the replacement", String(SCAN_STEPS.length), String(photoRows));
+  const oldRest = await fetch((rest.confirm.json?.scan as ScanJson).photos!.find((p) => p.step === "rest")!.url);
+  record("scans", "the replaced photo's file is gone", "404", String(oldRest.status));
+
+  record("scans", "assigned clinician cannot see a draft", "404", String((await call(sUrl, { as: clinician.id })).status));
+  const done = await call(`${sUrl}/complete`, { as: patient.id, method: "POST" });
+  record("scans", "complete with every photo", `200 complete ${SCAN_STEPS.length}`, `${done.status} ${(done.json?.scan as ScanJson | undefined)?.status} ${(done.json?.scan as ScanJson | undefined)?.photos?.length}`);
+  record("scans", "upload-url after completing", "409", String((await ticketFor(patient.id, scanId, "rest", "jpeg", 2048)).status));
+
+  // Reading through signed view URLs.
+  const list = await call("/api/scans", { as: patient.id });
+  const listed = (list.json?.scans as ScanJson[] | undefined) ?? [];
+  record("scans", "patient lists own scans", "200 1", `${list.status} ${listed.length}`);
+  const smileUrl = listed[0]?.photos?.find((p) => p.step === "smile")?.url ?? "";
+  record("scans", "view URL is a signed storage URL", "signed", /X-Amz-Signature=/.test(smileUrl) && /X-Amz-Expires=300\b/.test(smileUrl) ? "signed" : "no");
+  const view = await fetch(smileUrl);
+  const viewBytes = new Uint8Array(await view.arrayBuffer());
+  record("scans", "patient opens own photo", "200 image/heic same bytes", `${view.status} ${view.headers.get("content-type")} ${Buffer.from(viewBytes).equals(Buffer.from(smile.bytes)) ? "same bytes" : "different"}`);
+  const keyOnly = smileUrl.split("?")[0];
+  record("scans", "the file without a signature", "4xx", (await fetch(keyOnly)).status >= 400 ? "4xx" : "readable");
+
+  record("scans", "another patient opens the scan", "404", String((await call(sUrl, { as: sneaky.id })).status));
+  record("scans", "another patient lists this patient's scans", "404", String((await call(`/api/patients/${ppId}/scans`, { as: sneaky.id })).status));
+  const clin = await call(`/api/patients/${ppId}/scans`, { as: clinician.id });
+  record("scans", "assigned clinician lists the patient's scans", "200 1 4", `${clin.status} ${(clin.json?.scans as ScanJson[] | undefined)?.length} ${(clin.json?.scans as ScanJson[] | undefined)?.[0]?.photos?.length}`);
+  const clinUrl = (clin.json?.scans as ScanJson[] | undefined)?.[0]?.photos?.[0]?.url;
+  record("scans", "assigned clinician opens a photo", "200", String(clinUrl ? (await fetch(clinUrl)).status : 0));
+  record("scans", "admin opens the scan", "200", String((await call(sUrl, { as: admin.id })).status));
+  const [sneakyPp] = await sql`select p.id from patient_profiles p join users u on u.id = p.user_id where u.clerk_user_id = ${sneaky.id}`;
+  record("scans", "clinician lists scans of a patient not assigned to them", "404", String((await call(`/api/patients/${sneakyPp.id}/scans`, { as: clinician.id })).status));
+
+  // Deleting.
+  record("scans", "signed-out delete", "401", String((await call(sUrl, { method: "DELETE" })).status));
+  record("scans", "clinician deletes a patient's scan", "403", String((await call(sUrl, { as: clinician.id, method: "DELETE" })).status));
+  record("scans", "another patient deletes the scan", "404", String((await call(sUrl, { as: sneaky.id, method: "DELETE" })).status));
+  const viewUrls = ((done.json?.scan as ScanJson | undefined)?.photos ?? []).map((p) => p.url);
+  record("scans", "patient deletes own scan", "204", String((await call(sUrl, { as: patient.id, method: "DELETE" })).status));
+  record("scans", "deleted scan is gone", "404", String((await call(sUrl, { as: patient.id })).status));
+  const [{ n: left }] = await sql`select (select count(*) from scans where id = ${scanId}) + (select count(*) from scan_photos where scan_id = ${scanId}) as n`;
+  record("scans", "its rows are gone", "0", String(Number(left)));
+  const after = await Promise.all(viewUrls.map((u) => fetch(u).then((r) => r.status)));
+  record("scans", "its files are gone from storage (old view URLs)", "404 404 404 404", after.join(" "));
 }
 
 // ─── Tests ────────────────────────────────────────────────────────────────
@@ -232,6 +373,22 @@ async function main() {
   record("admin API", "signed-out GET /api/admin/users", "401", String((await call("/api/admin/users")).status));
   record("roles", "users.role of patient after clinician tried to make them admin", "patient", (await dbRole(patient.id))?.role ?? "none");
   record("billing", "clinician POST /api/billing/start-trial", "403", String((await call("/api/billing/start-trial", { as: clinician.id, method: "POST", body: {} })).status));
+  record("billing", "clinician POST /api/billing/portal", "403", String((await call("/api/billing/portal", { as: clinician.id, method: "POST", body: {} })).status));
+  record("billing", "signed-out POST /api/billing/portal", "401", String((await call("/api/billing/portal", { method: "POST", body: {} })).status));
+  // A SetupIntent id that isn't this patient's (here: one that doesn't exist) must never become their card.
+  record(
+    "billing",
+    "patient attaches a SetupIntent that isn't theirs",
+    "400",
+    String((await call("/api/billing/payment-method", { as: patient.id, method: "POST", body: { setupIntentId: "seti_notyours123" } })).status),
+  );
+  record(
+    "billing",
+    "patient sends a payment method id instead of a SetupIntent",
+    "400",
+    String((await call("/api/billing/payment-method", { as: patient.id, method: "POST", body: { paymentMethodId: "pm_card_visa" } })).status),
+  );
+  record("billing", "unsigned Stripe webhook is rejected", "400", String((await call("/api/webhooks/stripe", { method: "POST", body: { id: "evt_fake" } })).status));
 
   // Clinician record-level access.
   const cUrl = `/api/clinician/patients/${pp.id}`;
@@ -253,42 +410,10 @@ async function main() {
   record("mobile", "GET /api/me signed out", "401", String((await call("/api/me")).status));
   record("mobile", "GET /api/me with a made-up token", "401", String((await call("/api/me", { headers: { authorization: "Bearer not.a.token" } })).status));
 
-  const jpeg = new Uint8Array(2048).fill(7);
-  jpeg.set([0xff, 0xd8, 0xff, 0xe0]);
-  const noConsent = await call("/api/scans", { as: patient.id, method: "POST", body: {} });
-  record("scans", "start a scan without photo consent", "403 consent_required", `${noConsent.status} ${noConsent.json?.error}`);
-  await sql`insert into consent_records (user_id, consent_type, policy_version, granted) values (${patientRow.id}, 'photo_storage_analysis', 'role-tests', true)`;
-  record("scans", "clinician starts a scan", "403", String((await call("/api/scans", { as: clinician.id, method: "POST", body: {} })).status));
-  const created = await call("/api/scans", { as: patient.id, method: "POST", body: { source: "mobile" } });
-  const scanId = String((created.json?.scan as { id?: string } | undefined)?.id ?? "");
-  record("scans", "patient starts a scan", "201 draft", `${created.status} ${(created.json?.scan as { status?: string } | undefined)?.status}`);
-  const sUrl = `/api/scans/${scanId}`;
-  record("scans", "upload a file that is not an image", "415", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", new TextEncoder().encode("<html>not a photo</html>"))).status));
-  record("scans", "upload a photo over 8 MB", "413", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", new Uint8Array(8 * 1024 * 1024 + 1))).status));
-  record("scans", "upload to an unknown step", "400", String((await raw(`${sUrl}/photos/wink`, patient.id, "PUT", jpeg)).status));
-  record("scans", "another patient uploads into this scan", "404", String((await raw(`${sUrl}/photos/rest`, sneaky.id, "PUT", jpeg)).status));
-  record("scans", "upload first photo", "200", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", jpeg)).status));
-  record("scans", "complete with photos missing", "409 incomplete", (({ status, json }) => `${status} ${json?.error}`)(await call(`${sUrl}/complete`, { as: patient.id, method: "POST" })));
-  for (const step of ["brow", "smile", "eyes"]) await raw(`${sUrl}/photos/${step}`, patient.id, "PUT", jpeg);
-  record("scans", "assigned clinician cannot see a draft", "404", String((await call(sUrl, { as: clinician.id })).status));
-  const done = await call(`${sUrl}/complete`, { as: patient.id, method: "POST" });
-  record("scans", "complete with all four photos", "200 complete 4", `${done.status} ${(done.json?.scan as { status?: string } | undefined)?.status} ${((done.json?.scan as { photos?: unknown[] } | undefined)?.photos ?? []).length}`);
-  record("scans", "change a photo after completing", "409", String((await raw(`${sUrl}/photos/rest`, patient.id, "PUT", jpeg)).status));
-  const mine = await raw(`${sUrl}/photos/smile`, patient.id);
-  record("scans", "patient downloads own photo", "200 image/jpeg same bytes", `${mine.status} ${mine.type} ${Buffer.from(mine.bytes).equals(Buffer.from(jpeg)) ? "same bytes" : "different"}`);
-  record("scans", "patient lists own scans", "1", String(((await call("/api/scans", { as: patient.id })).json?.scans as unknown[] | undefined)?.length));
-  record("scans", "another patient opens the scan", "404", String((await call(sUrl, { as: sneaky.id })).status));
-  record("scans", "another patient downloads a photo", "404", String((await raw(`${sUrl}/photos/smile`, sneaky.id)).status));
-  record("scans", "signed-out photo download", "401", String((await call(`${sUrl}/photos/smile`)).status));
-  record("scans", "assigned clinician lists the patient's scans", "200 1", (({ status, json }) => `${status} ${(json?.scans as unknown[] | undefined)?.length}`)(await call(`/api/patients/${pp.id}/scans`, { as: clinician.id })));
-  record("scans", "assigned clinician downloads a photo", "200", String((await raw(`${sUrl}/photos/rest`, clinician.id)).status));
-  record("scans", "admin downloads a photo", "200", String((await raw(`${sUrl}/photos/rest`, admin.id)).status));
-  const [sneakyPp] = await sql`select p.id from patient_profiles p join users u on u.id = p.user_id where u.clerk_user_id = ${sneaky.id}`;
-  record("scans", "clinician lists scans of a patient not assigned to them", "404", String((await call(`/api/patients/${sneakyPp.id}/scans`, { as: clinician.id })).status));
-  record("scans", "patient lists another patient's scans", "404", String((await call(`/api/patients/${pp.id}/scans`, { as: sneaky.id })).status));
-  record("scans", "clinician deletes a patient's scan", "403", String((await call(sUrl, { as: clinician.id, method: "DELETE" })).status));
-  record("scans", "patient deletes own scan", "204", String((await call(sUrl, { as: patient.id, method: "DELETE" })).status));
-  record("scans", "deleted scan is gone", "404", String((await call(sUrl, { as: patient.id })).status));
+  // Photos go straight to the R2 test bucket (see the header): upload-url → PUT → confirm.
+  const r2Ready = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"].every((k) => process.env[k]);
+  record("scans", "R2 test bucket configured (R2_* in .env)", "yes", r2Ready ? "yes" : "no");
+  if (r2Ready) await scanTests({ patient, clinician, admin, sneaky, patientRow, pp });
 
   // Invitations.
   const inviteStart = Date.now();
@@ -322,7 +447,7 @@ async function main() {
   const audit = await sql`select t.code, count(*)::int n from activity_log a join action_types t on t.id = a.action_type_id
                           where a.created_at >= ${auditStart.toISOString()} group by 1 order by 1`;
   const codes = Object.fromEntries(audit.map((r) => [r.code, r.n]));
-  for (const code of ["role_changed", "patient_assigned", "clinician_note_added", "patient_stage_changed", "user_invited", "invitation_revoked", "password_reset_sent", "scan_completed", "scan_photo_viewed", "scan_deleted"]) {
+  for (const code of ["role_changed", "patient_assigned", "clinician_note_added", "patient_stage_changed", "user_invited", "invitation_revoked", "password_reset_sent", "scan_completed", "scan_photo_links_issued", "scan_deleted"]) {
     record("audit", `activity_log has ${code}`, "≥1", (codes[code] ?? 0) >= 1 ? "≥1" : "0");
   }
 

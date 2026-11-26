@@ -37,6 +37,13 @@
   border-radius: var(--r-full); background: var(--warm); color: #fff;
   font-size: 11px; font-weight: 700; display: grid; place-items: center;
 }
+/* Not in the patient's plan (lib/billing/entitlements.ts): greyed, still clickable. */
+.side-link-locked { color: var(--ink-4); }
+.side-link-locked svg { color: var(--line-2, var(--ink-4)); }
+.side-lock { margin-left: auto; display: inline-flex; color: var(--ink-4); }
+.locked-card { max-width: 640px; margin: var(--s-8) auto 0; }
+.locked-inline { text-align: left; }
+
 .side-foot { margin-top: auto; padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .side-user {
   display: flex; align-items: center; gap: 10px; padding: 8px;
@@ -472,3 +479,17 @@ svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
 
 /* Hide button labels on small screens (legacy viz.css) */
 @media (max-width: 700px) { .hide-sm { display: none; } }
+
+/* Free trial with no card yet (app/dashboard/components/TrialBanner.tsx). */
+.trial-banner {
+  display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap;
+  margin: var(--s-5) var(--s-7) 0; max-width: calc(1180px - 2 * var(--s-7)); padding: var(--s-3) var(--s-4);
+  background: var(--brand-tint); border: 1px solid var(--brand-tint-2); border-radius: var(--r-md);
+  font-size: var(--t-sm); color: var(--ink-2);
+}
+.trial-banner p { margin: 0; min-width: 14rem; }
+.trial-banner b { color: var(--ink); }
+.trial-banner-icon { flex: none; color: var(--brand); }
+.trial-banner-urgent { background: var(--warn-tint); border-color: #f2dcb4; }
+.trial-banner-urgent .trial-banner-icon { color: var(--warn); }
+@media (max-width: 640px) { .trial-banner { margin-inline: var(--s-4); } }

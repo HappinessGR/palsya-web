@@ -1,8 +1,9 @@
 import { db } from "../../src/db";
 import { today } from "../../src/lib/assessment";
+import { clampStage } from "../lib/programme";
 
 /**
- * Returns the signed-in patient's recovery stage (1-5), defaulting to 1 —
+ * Returns the signed-in patient's recovery stage (1-3), defaulting to 1 —
  * matching the legacy prototype's own fallback (`state.phase ? state.phase.stage
  * : 1`). No Clerk-to-DB sync webhook exists yet (see users.ts), so today this
  * will resolve to the default for everyone; it picks up the real value
@@ -13,7 +14,7 @@ export async function getPatientStage(clerkUserId: string): Promise<number> {
     where: { clerkUserId },
     with: { patientProfile: true },
   });
-  return user?.patientProfile?.phase ?? 1;
+  return clampStage(user?.patientProfile?.phase ?? 1);
 }
 
 export interface DashboardData {
@@ -38,7 +39,7 @@ function isoDate(d: Date): string {
 export async function getDashboardData(clerkUserId: string): Promise<DashboardData> {
   const user = await db.query.users.findFirst({ where: { clerkUserId }, with: { patientProfile: true } });
   const patientProfileId = user?.patientProfile?.id;
-  const stageNum = user?.patientProfile?.phase ?? 1;
+  const stageNum = clampStage(user?.patientProfile?.phase ?? 1);
 
   if (!patientProfileId) {
     return { patientProfileId: "", stageNum, daysInStage: 0, todaySession: null, recentPattern: Array(PATTERN_DAYS).fill("none") };
@@ -135,7 +136,7 @@ export async function getPhaseHistory(patientProfileId: string): Promise<PhaseHi
     orderBy: { assignedAt: "desc" },
   });
   return rows.map((r) => ({
-    stage: r.stage,
+    stage: clampStage(r.stage),
     confidence: r.confidence,
     needsReview: r.needsReview,
     reasons: Array.isArray(r.reasons) ? (r.reasons as unknown[]) : [],

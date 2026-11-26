@@ -2,6 +2,7 @@ import { cache } from "react";
 import { currentUser } from "@clerk/nextjs/server";
 import { db } from "../../../../src/db";
 import { daysBetween, today } from "../../../../src/lib/assessment";
+import { clampStage } from "../../../lib/programme";
 
 /**
  * Everything the progress, report, milestones and session-log pages read.
@@ -62,7 +63,7 @@ export const getProgressData = cache(async (): Promise<ProgressData> => {
 
   return {
     name: row?.fullName || fallbackName,
-    stageNum: profile.phase ?? 1,
+    stageNum: clampStage(profile.phase ?? 1),
     onsetDate: profile.onsetDate ?? null,
     sessions: sessionRows.map((r) => ({
       date: r.date,
@@ -76,7 +77,7 @@ export const getProgressData = cache(async (): Promise<ProgressData> => {
       state: dayState(r),
     })),
     phases: phaseRows.map((p) => ({
-      stage: Math.min(5, Math.max(1, p.stage)),
+      stage: clampStage(p.stage),
       source: p.source,
       reasons: Array.isArray(p.reasons) ? (p.reasons as unknown[]) : [],
       assignedAt: p.assignedAt,

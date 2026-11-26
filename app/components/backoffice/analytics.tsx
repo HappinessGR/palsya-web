@@ -5,7 +5,7 @@ import { Icon } from "../Icon";
 import { Bars, CardTitle, Kpi, STAGE_COLOURS, StageBadge } from "./ui";
 
 // Legacy prototype figures (views-admin.js analytics()) — no scan results are stored yet.
-const DEMO_MEDIAN_CHANGE = [8.1, 16.4, 13.2, 7.6, 2.1];
+const DEMO_MEDIAN_CHANGE = [8.1, 16.4, 13.2];
 
 /**
  * Engagement analytics for a set of patients: the whole platform for the

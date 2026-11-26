@@ -1,13 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { useLocale, useTranslations } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { SiteHeader } from "./components/SiteHeader";
 import { Footer } from "./components/Footer";
-import { FaceIllustration } from "./components/FaceIllustration";
 import { Icon } from "./components/Icon";
 import { ReadMore } from "./components/ReadMore";
-import { extras, fmtDateMD, money, plans, testimonials, type Plan } from "./lib/content";
+import { extras, money, plans, testimonials, type Plan } from "./lib/content";
 import { stages } from "./lib/programme";
 import { pageMetadata } from "../i18n/metadata";
 import { locales, type Locale } from "../i18n/config";
@@ -130,20 +130,15 @@ export default async function Home() {
                 </span>
                 <span className="small faint">{t("hero.art.week", { n: 7 })}</span>
               </div>
-              <div className="grid g2" style={{ gap: 12 }}>
-                <div className="face-frame">
-                  <div className="small faint" style={{ marginBottom: 6 }}>
-                    {t("hero.art.baseline", { date: fmtDateMD("2026-07-06", locale) })}
-                  </div>
-                  <FaceIllustration droop={0.72} side="left" size={132} label={t("hero.art.baselineAlt")} />
-                </div>
-                <div className="face-frame">
-                  <div className="small faint" style={{ marginBottom: 6 }}>
-                    {t("hero.art.latest", { date: fmtDateMD("2026-08-24", locale) })}
-                  </div>
-                  <FaceIllustration droop={0.34} side="left" size={132} label={t("hero.art.latestAlt")} />
-                </div>
-              </div>
+              <Image
+                src="/images/home/hero-before-after.png"
+                width={900}
+                height={595}
+                alt={t("hero.art.photoAlt")}
+                priority
+                sizes="(max-width: 980px) 100vw, 560px"
+                style={{ width: "100%", height: "auto", borderRadius: "var(--r-lg)", border: "1px solid var(--line)" }}
+              />
               <div className="hero-art-cap">
                 <span>
                   {t.rich("hero.art.score", {
@@ -245,8 +240,7 @@ export default async function Home() {
               <i />
             </div>
             <div className="tl-marks">
-              {/* The landing page shows stages 1-3 only; the programme itself still has five. */}
-              {stages.slice(0, 3).map((s) => (
+              {stages.map((s) => (
                 <div key={s.n} className="tl-mark" style={{ "--pc": `var(--${s.colour})` } as React.CSSProperties}>
                   <div className="tl-when">{t("stages.stage", { n: s.n, name: tst(`${s.n}.name`) })}</div>
                   <ReadMore more={t("stages.readMore")} less={t("stages.readLess")}>

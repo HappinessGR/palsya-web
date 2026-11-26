@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Gemiddeld van elke pasiënt se laaste 28 dae (of minder, vir pasiënte wat nog nie so lank deelneem nie).",
       "stage3Note": "Fase 3 is die koördinasiefase, waar die syfers stadig beweeg — en presies daarom plaas ons die meeste klinikuskontak daar.",
       "medianChange": "Mediaanverandering in simmetrietelling volgens beginfase",
-      "medianChangeNote": "Verandering oor 90 dae, in tellingpunte. Dat fase 5 naby nul sit, word verwag — onderhoud is nie bedoel om die getal te laat beweeg nie.",
+      "medianChangeNote": "Verandering oor 90 dae, in tellingpunte.",
       "scanNote": "Skanderingsresultate word nog nie op die bediener gestoor nie, so hierdie grafiek wys steeds die prototipe se syfers."
     }
   },

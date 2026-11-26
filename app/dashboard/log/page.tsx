@@ -6,6 +6,7 @@ import { today } from "../../../src/lib/assessment";
 import { Icon } from "../../components/Icon";
 import { getProgressData, observations, utcDate, type SessionRow } from "../progress/_lib/data";
 import { PageHead } from "../progress/_lib/ui";
+import { lockedPage } from "../components/LockedFeature";
 
 export function generateMetadata() {
   return pageMetadata("appProgress.log.meta");
@@ -36,6 +37,10 @@ const ym = (y: number, m: number) => {
  * instead of the legacy modal, so the page stays a server component.
  */
 export default async function LogPage({ searchParams }: PageProps<"/dashboard/log">) {
+  // The free trial doesn't include this page (lib/billing/entitlements.ts).
+  const locked = await lockedPage("progress");
+  if (locked) return locked;
+
   const sp = await searchParams;
   const t = await getTranslations("appProgress");
   const format = await getFormatter();

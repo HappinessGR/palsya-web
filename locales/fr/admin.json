@@ -99,7 +99,17 @@
       "role_changed": "Rôle mis à jour.",
       "status_changed": "Statut du compte mis à jour.",
       "assigned": "Attribution au clinicien mise à jour.",
-      "reset_sent": "Lien de réinitialisation envoyé. Il fonctionne une fois, pendant 30 minutes."
+      "reset_sent": "Lien de réinitialisation envoyé. Il fonctionne une fois, pendant 30 minutes.",
+      "duplicate_resolved": "Marqué comme n'étant pas un doublon."
+    },
+    "duplicates": {
+      "summary": "{count, plural, one {# compte appartient peut-être} other {# comptes appartiennent peut-être}} à la même personne qu'un autre compte. Vérifiez-les ci-dessous.",
+      "badge": "Doublon possible",
+      "reason": {
+        "email": "Même adresse e-mail que {other} ({email}), aux points ou à un +libellé près.",
+        "card": "Même carte de paiement que {other} ({email})."
+      },
+      "notDuplicate": "Pas un doublon"
     }
   },
   "invite": {

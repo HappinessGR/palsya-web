@@ -73,7 +73,7 @@ export default async function ClinicianPatientsPage() {
                           <span className={`badge badge-p${p.stage}`}>
                             {t("patient.stageBadge", {
                               stage: p.stage,
-                              name: tAll(`programme.stages.${Math.min(5, Math.max(1, p.stage))}.name`),
+                              name: tAll(`programme.stages.${p.stage}.name`),
                             })}
                           </span>
                         ) : (

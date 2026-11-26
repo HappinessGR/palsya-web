@@ -152,8 +152,7 @@
     "routineSummary": "{count} items, {minutes} minutes, including eye care.",
     "routineHint": "Eye protection comes first, ahead of every exercise.",
     "trialTitle": "Your free 7 days start now",
-    "trialSummary": "{price} for three months, charged on {date} unless you cancel before then. We will email you on day 5 to remind you, which is the opposite of how this usually works.",
-    "changePlan": "Change plan",
+    "trialSummary": "{price} for three months, with no card needed today. Add one before {date} to carry on — nothing is charged until then. We'll email you 3 days before your trial ends.",
     "goToSession": "Go to today's session",
     "meta": {
       "title": "You are set up — Palsya",
@@ -161,7 +160,8 @@
     },
     "titleNoName": "You are set up",
     "sessionsFallback": "your daily session",
-    "priceFallback": "your selected plan"
+    "priceFallback": "your selected plan",
+    "addCard": "Add a card"
   },
   "meta": {
     "title": "Welcome — Palsya",

@@ -82,7 +82,7 @@
       "forbidden": "Sie können bei dieser Patientin oder diesem Patienten keine Änderungen vornehmen.",
       "not_signed_in": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
       "invalid_note": "Schreiben Sie eine Notiz mit 1 bis 5000 Zeichen.",
-      "invalid_stage": "Wählen Sie eine Phase von 1 bis 5.",
+      "invalid_stage": "Wählen Sie eine Phase von 1 bis 3.",
       "invalid_reason": "Der Grund darf höchstens 500 Zeichen lang sein.",
       "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
     }

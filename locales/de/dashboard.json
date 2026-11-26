@@ -156,7 +156,8 @@
       "library": "Referenzbibliothek",
       "settings": "Einstellungen",
       "session": "Sitzung"
-    }
+    },
+    "lockedHint": "In Ihrem bezahlten Tarif enthalten"
   },
   "welcomeBack": {
     "meta": {
@@ -169,5 +170,35 @@
     "keptPlace": "Ihr Programm hat Ihren Platz gehalten — hier machen Sie weiter, wo Sie aufgehört haben.",
     "stage": "Phase {stage} · {name}",
     "cta": "Zurück zu meinem Programm"
+  },
+  "trialBanner": {
+    "title": "Ihre kostenlose Testphase endet am {date}.",
+    "body": "Fügen Sie eine Karte hinzu, um weiterzumachen — bis dahin wird nichts abgebucht.",
+    "cta": "Karte hinzufügen",
+    "dismiss": "Vorerst ausblenden"
+  },
+  "locked": {
+    "badge": "Bezahlter Tarif",
+    "title": {
+      "scans": "Gesichtsscans beginnen mit Ihrem Tarif",
+      "progress": "Die Fortschrittsverfolgung beginnt mit Ihrem Tarif"
+    },
+    "body": {
+      "scans": "Machen Sie jede Woche einen angeleiteten Gesichtsscan und sehen Sie, wie sich Ihr Symmetriewert verändert.",
+      "progress": "Sehen Sie, wie weit Sie in Ihrer Phase sind, Ihre Foto-Zeitleiste, Meilensteine und Ihr Sitzungsprotokoll."
+    },
+    "trialIncludes": "Ihre kostenlose Testphase umfasst die tägliche Sitzung, die Übungen, die tägliche Routine, die Tapetechnik, die Referenzbibliothek und Ihren Fortschrittsbericht.",
+    "startNow": "Tarif jetzt starten",
+    "starting": "Wird gestartet…",
+    "startNowHint": "Ihre Karte wird heute belastet, die Testphase endet und alles ist sofort verfügbar.",
+    "addCard": "Karte hinzufügen",
+    "addCardHint": "Fügen Sie eine Karte hinzu, um Ihren Tarif zu starten. Sie können ihn dann sofort starten oder zum Ende der Testphase beginnen lassen.",
+    "startNowError": "Ihr Tarif konnte nicht gestartet werden. Bitte versuchen Sie es erneut oder prüfen Sie Ihre Karte in den Einstellungen.",
+    "paymentNeedsAction": "Ihre Bank hat die Zahlung nicht freigegeben. Bitte aktualisieren Sie Ihre Karte unter Einstellungen → Abonnement.",
+    "consultsTrial": "Gespräche mit Ihrer behandelnden Fachkraft sind in den Tarifen Guided und Supported enthalten. Sie können sie buchen, sobald Ihr Tarif begonnen hat.",
+    "consultsNotIncluded": "Ihr App-Tarif enthält keine Gespräche. Wechseln Sie zu Guided oder Supported, um ein Gespräch mit Ihrer behandelnden Fachkraft zu buchen.",
+    "changePlan": "Tarif wechseln",
+    "consultsUsed": "Sie haben {used} von {included} Gesprächen in diesem Tarifzeitraum genutzt. Neue kommen hinzu, wenn Ihr Tarif verlängert wird.",
+    "consultsRemaining": "Noch {remaining} von {included} Gesprächen in diesem Tarifzeitraum."
   }
 }

@@ -30,5 +30,26 @@
     "replyIn": "Antwoorden in: {language}",
     "replyHint": "Beantwoord deze e-mail om {name} rechtstreeks te antwoorden.",
     "phone": "Telefoon: {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "uw abonnement",
+    "subject": "Uw gratis proefperiode bij Palsya loopt af op {date, date, long}",
+    "preheaderNoCard": "Voeg een kaart toe om met uw programma door te gaan.",
+    "preheaderCard": "Alles is geregeld — u hoeft niets te doen.",
+    "heading": "Hallo {name}, uw proefperiode loopt bijna af",
+    "bodyNoCard": "Uw zeven gratis dagen lopen af op {date, date, long}. Voeg vóór die dag een kaart toe om uw programma, sessies en voortgang te behouden. Tot dan wordt er niets afgeschreven, en wilt u liever stoppen, dan hoeft u niets te doen — de proefperiode loopt gewoon af.",
+    "bodyCard": "Uw zeven gratis dagen lopen af op {date, date, long}. Op die dag wordt {price} afgeschreven van uw {card} en gaat uw programma gewoon door.",
+    "buttonNoCard": "Kaart toevoegen",
+    "buttonCard": "Uw abonnement bekijken",
+    "noCardNote": "Geen kaart, geen afschrijving — dat beloven we.",
+    "cancelNote": "Toch van gedachten veranderd? Zeg vóór die dag op via uw accountinstellingen en er wordt niets afgeschreven."
+  },
+  "paymentFailed": {
+    "subject": "Uw betaling aan Palsya is niet gelukt",
+    "preheader": "Werk uw kaart bij om met uw programma door te gaan.",
+    "heading": "Hallo {name}, uw betaling is niet gelukt",
+    "body": "We probeerden uw betaling voor Palsya af te schrijven, maar uw bank heeft die geweigerd. Meestal gaat het om een verlopen kaart of een tijdelijke blokkade. Stripe probeert het de komende dagen opnieuw; als u uw kaart nu bijwerkt, loopt uw programma zonder onderbreking door.",
+    "button": "Betaalmethode bijwerken",
+    "help": "Vragen over een afschrijving? Beantwoord deze e-mail of neem contact op via {support}."
   }
 }

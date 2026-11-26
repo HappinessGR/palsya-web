@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Icon } from "../../components/Icon";
 
-export async function ScoreCard() {
+export async function ScoreCard({ scansLocked = false }: { scansLocked?: boolean }) {
   const t = await getTranslations("dashboard.score");
   return (
     <div className="card card-pad-lg">
@@ -17,8 +17,9 @@ export async function ScoreCard() {
       </div>
 
       <div className="row-wrap" style={{ marginTop: "var(--s-5)" }}>
-        <Link className="btn" href="/dashboard/scan">
-          <Icon name="camera" size={17} />
+        {/* Scans start with the paid plan: greyed with a lock during the free trial. */}
+        <Link className={scansLocked ? "btn btn-ghost side-link-locked" : "btn"} href="/dashboard/scan">
+          <Icon name={scansLocked ? "lock" : "camera"} size={17} />
           {t("cta")}
         </Link>
       </div>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Preços — Palsya",
-    "description": "Sete dias grátis e depois planos de três meses: só a aplicação, ou com duas ou seis consultas por vídeo. Sem contagens decrescentes, cancele em dois cliques."
+    "description": "Sete dias grátis, depois planos de três meses: só a app, ou com duas ou seis videoconsultas. Sem contagens decrescentes, cancele a qualquer momento online."
   },
   "hero": {
     "eyebrow": "Preços",
@@ -14,14 +14,15 @@
     "perDay": "{price} por dia",
     "goToDashboard": "Ir para o painel",
     "subscribe": "Subscrever",
-    "startTrial": "Comece {days, plural, one {# dia} other {# dias}} grátis"
+    "startTrial": "Comece {days, plural, one {# dia} other {# dias}} grátis",
+    "updatePayment": "Atualizar método de pagamento"
   },
   "plans": {
     "app": {
       "name": "Só a aplicação",
       "forWho": "Para quem quer a estrutura e já é acompanhado por um clínico a quem pode fazer perguntas.",
       "features": {
-        "programme": "Programa guiado completo, todas as cinco fases",
+        "programme": "Programa guiado completo, todas as três fases",
         "sessions": "Sessões diárias com orientação para a fita adesiva e os exercícios",
         "scans": "Análises com a câmara e acompanhamento da simetria",
         "timeline": "Cronologia de fotografias e relatórios de progresso",
@@ -59,7 +60,7 @@
     "days": "{count, plural, one {# dia} other {# dias}}",
     "hours": "{count, plural, one {# hora} other {# horas}}",
     "rows": {
-      "programme": "Programa guiado completo, cinco fases",
+      "programme": "Programa guiado completo, três fases",
       "guidance": "Orientação diária para fita adesiva e exercícios",
       "scans": "Análises com a câmara e acompanhamento da simetria",
       "timeline": "Cronologia de fotografias e comparação",
@@ -77,7 +78,7 @@
   "extras": {
     "extension": {
       "title": "Depois dos primeiros três meses",
-      "body": "Prolongue mês a mês por {price}, ou pare. A maioria das pessoas na Fase 4 ou 5 prolonga dois ou três meses e depois passa para uma rotina curta de manutenção por conta própria."
+      "body": "Prolongue mês a mês por {price}, ou pare. A maioria das pessoas perto do fim do programa prolonga dois ou três meses e depois passa para uma rotina curta de manutenção por conta própria."
     },
     "consult": {
       "title": "Consultas adicionais",
@@ -95,5 +96,23 @@
   "faq": {
     "title": "Perguntas sobre pagamentos",
     "all": "Todas as perguntas frequentes"
+  },
+  "notice": {
+    "trial_ended": {
+      "title": "O seu período gratuito terminou.",
+      "body": "Escolha um plano para continuar onde parou — o seu progresso está guardado."
+    },
+    "payment_failed": {
+      "title": "O seu último pagamento não foi aceite.",
+      "body": "Atualize o seu cartão e tentamos novamente; o seu progresso está guardado."
+    },
+    "no_plan": {
+      "title": "Escolha um plano para começar.",
+      "body": "Todos os planos começam com sete dias grátis e não precisa de cartão para começar."
+    },
+    "cancelled": {
+      "title": "O pagamento foi cancelado.",
+      "body": "Nada foi cobrado. Escolha um plano quando estiver pronto."
+    }
   }
 }

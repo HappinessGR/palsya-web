@@ -30,5 +30,26 @@
     "replyIn": "Répondre en : {language}",
     "replyHint": "Répondez à cet e-mail pour répondre directement à {name}.",
     "phone": "Téléphone : {phone}"
+  },
+  "trialEnding": {
+    "yourPlan": "votre formule",
+    "subject": "Votre essai gratuit Palsya se termine le {date, date, long}",
+    "preheaderNoCard": "Ajoutez une carte pour poursuivre votre programme.",
+    "preheaderCard": "Tout est prêt — vous n'avez rien à faire.",
+    "heading": "Bonjour {name}, votre essai gratuit se termine bientôt",
+    "bodyNoCard": "Vos sept jours gratuits se terminent le {date, date, long}. Pour conserver votre programme, vos séances et vos progrès, ajoutez une carte avant cette date. Rien n'est prélevé d'ici là, et si vous préférez arrêter, vous n'avez rien à faire — l'essai se termine simplement.",
+    "bodyCard": "Vos sept jours gratuits se terminent le {date, date, long}. Ce jour-là, {price} seront prélevés sur votre {card} et votre programme continue comme avant.",
+    "buttonNoCard": "Ajouter une carte",
+    "buttonCard": "Voir votre abonnement",
+    "noCardNote": "Pas de carte, pas de prélèvement — c'est promis.",
+    "cancelNote": "Vous avez changé d'avis ? Résiliez avant cette date depuis les paramètres de votre compte et vous ne serez pas prélevé."
+  },
+  "paymentFailed": {
+    "subject": "Votre paiement Palsya n'a pas abouti",
+    "preheader": "Mettez à jour votre carte pour poursuivre votre programme.",
+    "heading": "Bonjour {name}, votre paiement n'a pas abouti",
+    "body": "Nous avons tenté de prélever votre paiement Palsya, mais votre banque l'a refusé. Il s'agit généralement d'une carte expirée ou d'un blocage temporaire. Stripe réessaiera dans les prochains jours ; mettre à jour votre carte dès maintenant évite toute interruption de votre programme.",
+    "button": "Mettre à jour le moyen de paiement",
+    "help": "Une question sur un prélèvement ? Répondez à cet e-mail ou écrivez à {support}."
   }
 }

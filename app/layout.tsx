@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <ClerkProvider>
-      <html lang={locale} className={jakarta.variable}>
+      <html lang={locale} className={jakarta.variable} data-scroll-behavior="smooth">
         <body>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <LocaleSync />

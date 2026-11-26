@@ -82,7 +82,7 @@
       "forbidden": "You can't make changes to this patient.",
       "not_signed_in": "Your session has ended. Please log in again.",
       "invalid_note": "Write a note of 1 to 5000 characters.",
-      "invalid_stage": "Choose a stage from 1 to 5.",
+      "invalid_stage": "Choose a stage from 1 to 3.",
       "invalid_reason": "The reason can be up to 500 characters.",
       "failed": "Something went wrong. Please try again."
     }

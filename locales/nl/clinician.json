@@ -82,7 +82,7 @@
       "forbidden": "U kunt geen wijzigingen aanbrengen bij deze patiënt.",
       "not_signed_in": "Uw sessie is beëindigd. Log opnieuw in.",
       "invalid_note": "Schrijf een notitie van 1 tot 5000 tekens.",
-      "invalid_stage": "Kies een fase van 1 tot en met 5.",
+      "invalid_stage": "Kies een fase van 1 tot en met 3.",
       "invalid_reason": "De reden mag maximaal 500 tekens bevatten.",
       "failed": "Er ging iets mis. Probeer het opnieuw."
     }

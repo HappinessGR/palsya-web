@@ -68,7 +68,9 @@
       "invalid_note": "A sua nota é demasiado longa.",
       "too_many": "Já tem três chamadas pendentes ou marcadas. Cancele uma para pedir outra.",
       "not_found": "Esta chamada já não pode ser alterada.",
-      "failed": "Algo correu mal. Tente novamente."
+      "failed": "Algo correu mal. Tente novamente.",
+      "plan_required": "As chamadas estão incluídas nos planos Guided e Supported, depois de o seu plano começar.",
+      "plan_limit": "Já usou todas as chamadas incluídas neste período do plano."
     }
   },
   "settings": {
@@ -142,9 +144,26 @@
       "firstCharge": "Primeira cobrança",
       "renews": "Renova",
       "accessUntil": "Acesso até",
-      "changePlan": "Mudar de plano",
-      "cancelSubscription": "Cancelar subscrição",
-      "cancelHint": "Ainda não é possível cancelar online. Contacte o apoio e cancelamos por si."
+      "cancelling": "Termina no fim do período",
+      "planLabel": "Plano",
+      "trialEnds": "Fim do período gratuito",
+      "paymentMethod": "Método de pagamento",
+      "cardOnFile": "{brand} terminado em {last4}",
+      "noCard": "Ainda sem cartão",
+      "addCardHint": "Adicione um cartão antes de {date} para manter o seu programa depois do período gratuito. Nada é cobrado até lá e pode cancelar a qualquer momento.",
+      "addCard": "Adicionar cartão",
+      "replaceCard": "Substituir cartão",
+      "cardLoading": "A abrir…",
+      "cardSave": "Guardar cartão",
+      "cardSaving": "A guardar…",
+      "cardCancel": "Cancelar",
+      "cardSecure": "Os dados do seu cartão vão diretamente para a Stripe, o nosso fornecedor de pagamentos. A Palsya nunca os vê nem os guarda.",
+      "cardError": "Não foi possível guardar o seu cartão. Tente novamente.",
+      "manageBilling": "Gerir faturação",
+      "portalOpening": "A abrir…",
+      "portalError": "Não foi possível abrir a faturação agora. Tente novamente.",
+      "subscriptionReset": "A sua subscrição tem de ser configurada novamente. Escolha um plano para continuar.",
+      "manageHint": "Cancele, mude de plano, atualize o cartão ou descarregue faturas — na página de faturação segura da Stripe."
     },
     "privacy": {
       "yourConsents": "Os seus consentimentos",

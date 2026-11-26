@@ -377,7 +377,7 @@
     "synkinesisHeldBack": "A qualidade do movimento sugeriria uma fase mais avançada, mas a sincinesia frequente trata-se melhor primeiro com trabalho de coordenação.",
     "severeTightness": "A rigidez intensa limita a amplitude mais do que a fraqueza, por isso o trabalho de relaxamento e de coordenação tem prioridade.",
     "eyeProtection": "Como a pálpebra não se mexe, a proteção do olho mantém-se em primeiro lugar na sua rotina diária, seja qual for a fase.",
-    "maintenance": "Mais de nove meses desde o início, com movimento quase normal e poucos movimentos ligados — o trabalho agora é manter a amplitude, não construí-la.",
+    "maintenance": "Mais de nove meses desde o início, com movimento quase normal e poucos movimentos ligados — o trabalho agora é manter a amplitude que já construiu.",
     "slowRecovery": "A recuperação após {cause, select, ramsay {uma síndrome de Ramsay Hunt} surgical {uma cirurgia} other {uma lesão}} é normalmente mais lenta e menos uniforme do que após uma paralisia de Bell, por isso não vamos interpretar um início lento como mau sinal.",
     "timeHoldBack": "Só pelas suas respostas, a fase sugerida seria a Fase {suggested}, mas com {days, plural, one {# dia} other {# dias}} desde o início recuamos uma fase. Avançar à frente do nervo é o que faz as compensações instalarem-se.",
     "timeEarliest": "Com {days, plural, one {# dia} other {# dias}} desde o início, a Fase {stage} é a atribuição mais precoce que faz sentido clinicamente.",

@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "7 dagen geen betaalkaart nodig",
       "noInstall": "Niets te installeren",
-      "cancel": "Opzeggen in twee klikken",
+      "cancel": "Altijd online opzeggen",
       "languages": "{count, number} talen"
     },
     "art": {
       "stage": "Fase {n} · {name}",
       "week": "Week {n}",
-      "baseline": "Nulmeting · {date}",
-      "latest": "Laatste · {date}",
-      "baselineAlt": "Gezichtsscan bij de nulmeting met asymmetrie van het gezicht",
-      "latestAlt": "Laatste gezichtsscan met verbeterde symmetrie",
+      "photoAlt": "Voor- en nafoto van hetzelfde gezicht: de nulmeting toont asymmetrie, de laatste foto een verbeterde symmetrie",
       "score": "Symmetriescore <b>{from} → {to}</b>",
       "change": "{delta} in {weeks, plural, one {# week} other {# weken}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Krijg uw fase en uw plan",
-      "body": "U wordt ingedeeld in een van vijf fases, met de redenering erbij. Zijn uw antwoorden ongebruikelijk, dan beoordeelt een behandelaar de indeling voordat u begint."
+      "body": "U wordt ingedeeld in een van drie fases, met de redenering erbij. Zijn uw antwoorden ongebruikelijk, dan beoordeelt een behandelaar de indeling voordat u begint."
     },
     "daily": {
       "title": "Tien tot twintig minuten per dag",

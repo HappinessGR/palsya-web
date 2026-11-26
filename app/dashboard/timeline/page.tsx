@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../../i18n/metadata";
 import { Icon } from "../../components/Icon";
+import { lockedPage } from "../components/LockedFeature";
 
 export function generateMetadata() {
   return pageMetadata("appScan.timeline.meta");
@@ -13,6 +14,10 @@ export function generateMetadata() {
  * the prototype's empty state; the list/compare view arrives with storage.
  */
 export default async function TimelinePage() {
+  // The free trial doesn't include this page (lib/billing/entitlements.ts).
+  const locked = await lockedPage("progress");
+  if (locked) return locked;
+
   const t = await getTranslations("appScan.timeline");
 
   return (

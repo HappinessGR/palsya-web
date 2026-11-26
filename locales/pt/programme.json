@@ -40,7 +40,7 @@
     "3": {
       "name": "Coordenação",
       "short": "O movimento existe. Agora tem de ir para onde o manda.",
-      "window": "Normalmente entre as semanas 6 e 16",
+      "window": "A partir da 6.ª semana, aproximadamente",
       "body": "Nesta fase, a maioria das pessoas consegue produzir movimento, mas não isolá-lo — o olho fecha-se um pouco quando sorri, ou o canto da boca puxa quando fecha o olho. O trabalho de coordenação ensina a separar. É mais lento e menos gratificante do que o trabalho de força, e é mais importante.",
       "focus": {
         "f1": "Separar o movimento do olho do movimento da boca",
@@ -54,39 +54,6 @@
         "a3": "Continuar depois de chegar ao cansaço"
       },
       "tapeMode": "Orientação — a fita dá uma indicação de direção e desencoraja o movimento ligado."
-    },
-    "4": {
-      "name": "Refinar",
-      "short": "O rosto funciona. Procuramos controlo com pouco esforço.",
-      "window": "Normalmente entre os meses 4 e 9",
-      "body": "Refinar tem a ver com os movimentos que faz sem pensar: falar, comer, as expressões numa conversa. Os exercícios aproximam-se da vida real e afastam-se do espelho, e gerir a tensão passa a ser tão importante como ativar.",
-      "focus": {
-        "f1": "Expressão ao falar",
-        "f2": "Simetria com o esforço de uma conversa, não com esforço máximo",
-        "f3": "Libertar a rigidez e o recrutamento excessivo",
-        "f4": "Resistência ao longo do dia"
-      },
-      "avoid": {
-        "a1": "Manter posições com esforço máximo",
-        "a2": "Ignorar a rigidez porque já há movimento"
-      },
-      "tapeMode": "Ocasional — usada para tarefas específicas ou em caso de cansaço, não todos os dias."
-    },
-    "5": {
-      "name": "Manter",
-      "short": "Conservar o que construiu, e usá-lo.",
-      "window": "A partir de cerca do mês 9",
-      "body": "A recuperação estabiliza, mas normalmente não regride. Uma rotina de manutenção mais curta protege a amplitude e impede que a rigidez volte aos poucos, com análises periódicas para que qualquer desvio seja detetado cedo e não descoberto tarde.",
-      "focus": {
-        "f1": "Rotina diária de manutenção curta",
-        "f2": "Alongamentos e trabalho de relaxamento",
-        "f3": "Análises periódicas para confirmar a estabilidade",
-        "f4": "Regresso à atividade plena"
-      },
-      "avoid": {
-        "a1": "Parar completamente e perder amplitude sem dar por isso"
-      },
-      "tapeMode": "Não é de rotina. Disponível para dias cansativos ou ocasiões específicas."
     }
   },
   "taping": {

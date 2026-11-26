@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "¿Hay una prueba gratuita?",
-          "a1": "Sí. Los tres planes empiezan con una prueba gratuita de 7 días con acceso completo a ese plan. No se cobra nada hasta el día 8. Para cancelar antes, basta un clic en los ajustes de su cuenta: sin llamadas, sin formularios, sin periodo de espera. <pricing>Compare los planes</pricing>."
+          "a1": "Sí. Los tres planes empiezan con una prueba gratuita de 7 días, y no necesita tarjeta para empezar. La prueba incluye las sesiones diarias y los ejercicios, la biblioteca de referencia y su informe de progreso. Los escaneos faciales, el seguimiento del progreso y las videoconsultas empiezan con su plan de pago, y puede empezarlo antes en cualquier momento. Para continuar, añada una tarjeta en su cuenta antes de que termine la prueba; no se cobra nada hasta el día 8. Si no lo hace, la prueba simplemente termina. Puede cancelar cuando quiera desde los ajustes de su cuenta: sin llamadas, sin formularios, sin plazos de espera. <pricing>Comparar los planes</pricing>."
         },
         "afterPlan": {
           "q": "¿Qué pasa cuando termina mi plan de 3 meses?",

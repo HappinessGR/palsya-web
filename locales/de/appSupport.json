@@ -68,7 +68,9 @@
       "invalid_note": "Ihre Notiz ist zu lang.",
       "too_many": "Sie haben bereits drei offene oder gebuchte Gespräche. Sagen Sie eines ab, um ein weiteres anzufragen.",
       "not_found": "Dieses Gespräch kann nicht mehr geändert werden.",
-      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "plan_required": "Gespräche sind in den Tarifen Guided und Supported enthalten, sobald Ihr Tarif begonnen hat.",
+      "plan_limit": "Sie haben alle Gespräche dieses Tarifzeitraums genutzt."
     }
   },
   "settings": {
@@ -142,9 +144,26 @@
       "firstCharge": "Erste Abbuchung",
       "renews": "Verlängert sich",
       "accessUntil": "Zugriff bis",
-      "changePlan": "Tarif ändern",
-      "cancelSubscription": "Abonnement kündigen",
-      "cancelHint": "Eine Online-Kündigung ist noch nicht möglich. Wenden Sie sich an den Support, wir kündigen für Sie."
+      "cancelling": "Endet zum Laufzeitende",
+      "planLabel": "Tarif",
+      "trialEnds": "Testphase endet",
+      "paymentMethod": "Zahlungsmethode",
+      "cardOnFile": "{brand} mit Endung {last4}",
+      "noCard": "Noch keine Karte",
+      "addCardHint": "Fügen Sie vor dem {date} eine Karte hinzu, damit Ihr Programm nach der Testphase weiterläuft. Bis dahin wird nichts abgebucht, und Sie können jederzeit kündigen.",
+      "addCard": "Karte hinzufügen",
+      "replaceCard": "Karte ersetzen",
+      "cardLoading": "Wird geöffnet…",
+      "cardSave": "Karte speichern",
+      "cardSaving": "Wird gespeichert…",
+      "cardCancel": "Abbrechen",
+      "cardSecure": "Ihre Kartendaten gehen direkt an Stripe, unseren Zahlungsdienstleister. Palsya sieht oder speichert sie nie.",
+      "cardError": "Ihre Karte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+      "manageBilling": "Abrechnung verwalten",
+      "portalOpening": "Wird geöffnet…",
+      "portalError": "Die Abrechnung konnte gerade nicht geöffnet werden. Bitte versuchen Sie es erneut.",
+      "subscriptionReset": "Ihr Abonnement muss neu eingerichtet werden. Wählen Sie einen Tarif, um fortzufahren.",
+      "manageHint": "Kündigen, Tarif wechseln, Karte aktualisieren oder Rechnungen herunterladen — auf der sicheren Abrechnungsseite von Stripe."
     },
     "privacy": {
       "yourConsents": "Ihre Einwilligungen",

@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "7 Tage ohne Karte",
       "noInstall": "Keine Installation",
-      "cancel": "Kündigen mit zwei Klicks",
+      "cancel": "Jederzeit online kündigen",
       "languages": "{count, number} Sprachen"
     },
     "art": {
       "stage": "Phase {n} · {name}",
       "week": "Woche {n}",
-      "baseline": "Ausgangsscan · {date}",
-      "latest": "Neuester Scan · {date}",
-      "baselineAlt": "Ausgangsscan des Gesichts mit sichtbarer Asymmetrie",
-      "latestAlt": "Neuester Gesichtsscan mit verbesserter Symmetrie",
+      "photoAlt": "Vorher-Nachher-Fotos desselben Gesichts: die Ausgangsaufnahme zeigt Asymmetrie, die neueste eine verbesserte Symmetrie",
       "score": "Symmetriewert <b>{from} → {to}</b>",
       "change": "{delta} in {weeks, plural, one {# Woche} other {# Wochen}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Phase und Plan erhalten",
-      "body": "Sie werden einer von fünf Phasen zugeordnet, mit sichtbarer Begründung. Sind Ihre Antworten ungewöhnlich, prüft eine Fachkraft die Einordnung, bevor Sie beginnen."
+      "body": "Sie werden einer von drei Phasen zugeordnet, mit sichtbarer Begründung. Sind Ihre Antworten ungewöhnlich, prüft eine Fachkraft die Einordnung, bevor Sie beginnen."
     },
     "daily": {
       "title": "Zehn bis zwanzig Minuten täglich",

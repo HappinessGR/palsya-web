@@ -68,7 +68,9 @@
       "invalid_note": "U nota is te lank.",
       "too_many": "U het reeds drie oproepe wat wag of bespreek is. Kanselleer een om nog een te versoek.",
       "not_found": "Hierdie oproep kan nie meer verander word nie.",
-      "failed": "Iets het verkeerd geloop. Probeer asseblief weer."
+      "failed": "Iets het verkeerd geloop. Probeer asseblief weer.",
+      "plan_required": "Oproepe is ingesluit in die Guided- en Supported-planne, sodra u plan begin het.",
+      "plan_limit": "U het al die oproepe in hierdie planperiode gebruik."
     }
   },
   "settings": {
@@ -142,9 +144,26 @@
       "firstCharge": "Eerste betaling",
       "renews": "Hernu",
       "accessUntil": "Toegang tot",
-      "changePlan": "Verander plan",
-      "cancelSubscription": "Kanselleer intekening",
-      "cancelHint": "Aanlyn kansellering is nog nie beskikbaar nie. Kontak ondersteuning en ons kanselleer dit vir jou."
+      "cancelling": "Eindig aan die einde van die tydperk",
+      "planLabel": "Plan",
+      "trialEnds": "Proeftydperk eindig",
+      "paymentMethod": "Betaalmetode",
+      "cardOnFile": "{brand} wat eindig op {last4}",
+      "noCard": "Nog geen kaart nie",
+      "addCardHint": "Voeg 'n kaart by voor {date} om u program ná die gratis proeftydperk voort te sit. Niks word tot dan gehef nie, en u kan enige tyd kanselleer.",
+      "addCard": "Voeg 'n kaart by",
+      "replaceCard": "Vervang kaart",
+      "cardLoading": "Maak oop…",
+      "cardSave": "Stoor kaart",
+      "cardSaving": "Stoor…",
+      "cardCancel": "Kanselleer",
+      "cardSecure": "U kaartbesonderhede gaan direk na Stripe, ons betaalverskaffer. Palsya sien of stoor dit nooit nie.",
+      "cardError": "Ons kon nie u kaart stoor nie. Probeer asseblief weer.",
+      "manageBilling": "Bestuur betalings",
+      "portalOpening": "Maak oop…",
+      "portalError": "Ons kon nie nou die betaalbladsy oopmaak nie. Probeer asseblief weer.",
+      "subscriptionReset": "Jou intekening moet weer opgestel word. Kies ’n plan om voort te gaan.",
+      "manageHint": "Kanselleer, verander plan, werk u kaart by of laai fakture af — op Stripe se veilige betaalbladsy."
     },
     "privacy": {
       "yourConsents": "Jou toestemmings",

@@ -156,7 +156,8 @@
       "library": "Biblioteca de referencia",
       "settings": "Ajustes",
       "session": "Sesión"
-    }
+    },
+    "lockedHint": "Incluido en su plan de pago"
   },
   "welcomeBack": {
     "meta": {
@@ -169,5 +170,35 @@
     "keptPlace": "Tu programa ha guardado tu lugar — aquí es donde lo dejaste.",
     "stage": "Fase {stage} · {name}",
     "cta": "Volver a mi programa"
+  },
+  "trialBanner": {
+    "title": "Su prueba gratuita termina el {date}.",
+    "body": "Añada una tarjeta para continuar; no se cobra nada antes.",
+    "cta": "Añadir tarjeta",
+    "dismiss": "Ocultar por ahora"
+  },
+  "locked": {
+    "badge": "Plan de pago",
+    "title": {
+      "scans": "Los escaneos faciales empiezan con su plan",
+      "progress": "El seguimiento del progreso empieza con su plan"
+    },
+    "body": {
+      "scans": "Haga un escaneo facial guiado cada semana y vea cómo cambia su puntuación de simetría.",
+      "progress": "Vea cuánto ha avanzado en su fase, su cronología de fotos, sus hitos y su registro de sesiones."
+    },
+    "trialIncludes": "Su prueba gratuita incluye la sesión diaria, los ejercicios, la rutina diaria, la técnica de vendaje, la biblioteca de referencia y su informe de progreso.",
+    "startNow": "Empezar mi plan ahora",
+    "starting": "Empezando…",
+    "startNowHint": "Se cobra hoy en su tarjeta, la prueba termina y todo queda disponible al momento.",
+    "addCard": "Añadir tarjeta",
+    "addCardHint": "Añada una tarjeta para empezar su plan. Después puede empezarlo al momento o dejar que empiece al terminar la prueba.",
+    "startNowError": "No hemos podido empezar su plan. Inténtelo de nuevo o revise su tarjeta en Ajustes.",
+    "paymentNeedsAction": "Su banco no ha aprobado el pago. Actualice su tarjeta en Ajustes → Suscripción.",
+    "consultsTrial": "Las llamadas con su profesional clínico están incluidas en los planes Guided y Supported. Puede reservarlas cuando su plan haya empezado.",
+    "consultsNotIncluded": "Su plan App no incluye llamadas. Cambie a Guided o Supported para reservar una llamada con su profesional clínico.",
+    "changePlan": "Cambiar de plan",
+    "consultsUsed": "Ha usado {used} de las {included} llamadas incluidas en este periodo del plan. Tendrá más cuando se renueve su plan.",
+    "consultsRemaining": "Le quedan {remaining} de {included} llamadas en este periodo del plan."
   }
 }

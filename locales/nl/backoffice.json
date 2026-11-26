@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Gemiddelde van de laatste 28 dagen van elke patiënt (of minder, voor patiënten die korter meedoen).",
       "stage3Note": "Fase 3 is de coördinatiefase, waarin de cijfers langzaam bewegen — en juist daarom zetten we daar het meeste contact met behandelaars in.",
       "medianChange": "Mediane verandering van de symmetriescore per startfase",
-      "medianChangeNote": "Verandering over 90 dagen, in scorepunten. Dat fase 5 rond nul zit, is te verwachten — onderhoud is niet bedoeld om het getal te laten bewegen.",
+      "medianChangeNote": "Verandering over 90 dagen, in scorepunten.",
       "scanNote": "Scanresultaten worden nog niet op de server opgeslagen, dus deze grafiek toont nog de cijfers van het prototype."
     }
   },

@@ -152,8 +152,7 @@
     "routineSummary": "{count} items, {minutes} minute, insluitend oogsorg.",
     "routineHint": "Oogbeskerming kom eerste, voor elke oefening.",
     "trialTitle": "U gratis 7 dae begin nou",
-    "trialSummary": "{price} vir drie maande, gehef op {date} tensy u voor dan kanselleer. Ons sal u op dag 5 'n e-pos stuur om u te herinner, wat die teenoorgestelde is van hoe dit gewoonlik werk.",
-    "changePlan": "Verander plan",
+    "trialSummary": "{price} vir drie maande, sonder dat u vandag 'n kaart nodig het. Voeg een by voor {date} om voort te gaan — niks word tot dan gehef nie. Ons e-pos u 3 dae voordat u proeftydperk eindig.",
     "goToSession": "Gaan na vandag se sessie",
     "meta": {
       "title": "Alles is gereed — Palsya",
@@ -161,7 +160,8 @@
     },
     "titleNoName": "Alles is gereed",
     "sessionsFallback": "u daaglikse sessie",
-    "priceFallback": "U gekose plan"
+    "priceFallback": "U gekose plan",
+    "addCard": "Voeg 'n kaart by"
   },
   "meta": {
     "title": "Welkom — Palsya",

@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../../i18n/metadata";
 import { getDashboardData, getContentForStage, getTodaySessionRow } from "../data";
 import { Icon } from "../../components/Icon";
+import { clampStage } from "../../lib/programme";
 import { SessionRunner } from "./SessionRunner";
 
 export function generateMetadata() {
@@ -16,7 +17,7 @@ export default async function SessionPage() {
   const user = await currentUser();
   const data = user ? await getDashboardData(user.id) : null;
   const stageNum = data?.stageNum ?? 1;
-  const stageN = Math.min(5, Math.max(1, stageNum));
+  const stageN = clampStage(stageNum);
   const [content, todaySession] = await Promise.all([
     getContentForStage(stageNum),
     data?.patientProfileId ? getTodaySessionRow(data.patientProfileId) : Promise.resolve(null),

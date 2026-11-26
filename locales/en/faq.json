@@ -212,7 +212,7 @@
       "items": {
         "trial": {
           "q": "Is there a free trial?",
-          "a1": "Yes. All three plans start with a 7-day free trial with full access to that plan. Nothing is charged until day 8. To cancel before then, it’s one click in your account settings: no phone call, no form, no waiting period. <pricing>Compare the plans</pricing>."
+          "a1": "Yes. All three plans start with a 7-day free trial, and no card is needed to start. The trial includes the daily sessions and exercises, the reference library and your progress report. Face scans, progress tracking and video consultations start with your paid plan, and you can start it early at any time. To carry on, add a card in your account before the trial ends — nothing is charged until day 8. If you don't, the trial simply ends. You can cancel any time from your account settings: no phone call, no form, no waiting period. <pricing>Compare the plans</pricing>."
         },
         "afterPlan": {
           "q": "What happens when my 3-month plan ends?",

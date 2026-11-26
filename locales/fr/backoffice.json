@@ -58,7 +58,7 @@
       "sessionsByStageNote": "Moyenne des 28 derniers jours de chaque patient (ou moins, pour les patients plus récents).",
       "stage3Note": "L'étape 3 est l'étape de coordination, où les chiffres évoluent lentement — et c'est précisément pour cette raison que nous y concentrons le plus de contact avec les cliniciens.",
       "medianChange": "Évolution médiane du score de symétrie selon l'étape de départ",
-      "medianChangeNote": "Évolution sur 90 jours, en points de score. Que l'étape 5 reste proche de zéro est attendu — l'entretien n'a pas vocation à faire bouger le chiffre.",
+      "medianChangeNote": "Évolution sur 90 jours, en points de score.",
       "scanNote": "Les résultats des scans ne sont pas encore enregistrés sur le serveur ; ce graphique affiche donc toujours les chiffres du prototype."
     }
   },

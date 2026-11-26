@@ -8,6 +8,7 @@ import { dailySessions } from "../db/schema/daily-sessions";
 import { assertCanAccessPatient, type Actor } from "./authz";
 import { logAction } from "./audit";
 import { can, type Permission } from "./permissions";
+import { STAGE_COUNT, storedStage } from "../../app/lib/programme";
 
 /**
  * Everything a clinician can do with a patient record. A clinician only ever
@@ -78,7 +79,7 @@ export async function listAssignedPatients(actor: Actor): Promise<AssignedPatien
     .where(and(eq(patientProfiles.assignedClinicianId, actor.userId), isNull(users.deletedAt)))
     .orderBy(users.fullName);
 
-  return rows.map((r) => ({ ...r, lastSessionDate: r.lastSessionDate ?? null }));
+  return rows.map((r) => ({ ...r, stage: storedStage(r.stage), lastSessionDate: r.lastSessionDate ?? null }));
 }
 
 export interface ClinicianPatient {
@@ -99,7 +100,7 @@ export async function getPatientForClinician(actor: Actor, patientProfileId: str
     patientProfileId: profile.id,
     fullName: user.fullName,
     email: user.email,
-    stage: profile.phase,
+    stage: storedStage(profile.phase),
     onsetDate: profile.onsetDate,
   };
 }
@@ -163,10 +164,10 @@ export async function addNote(
   return { ok: true, value: { id: row.id, body: row.body, authorName: actor.fullName, createdAt: row.createdAt } };
 }
 
-/** Parses a stage from a form/JSON value: an integer 1–5, otherwise null. */
+/** Parses a stage from a form/JSON value: an integer 1–STAGE_COUNT (3), otherwise null. */
 export function parseStage(value: unknown): number | null {
   const n = typeof value === "number" ? value : typeof value === "string" && /^\d$/.test(value.trim()) ? Number(value) : NaN;
-  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
+  return Number.isInteger(n) && n >= 1 && n <= STAGE_COUNT ? n : null;
 }
 
 /**

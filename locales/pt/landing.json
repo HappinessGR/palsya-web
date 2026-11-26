@@ -13,16 +13,13 @@
     "reassure": {
       "noCard": "Sem cartão durante 7 dias",
       "noInstall": "Nada para instalar",
-      "cancel": "Cancele em dois cliques",
+      "cancel": "Cancele a qualquer momento online",
       "languages": "{count, number} idiomas"
     },
     "art": {
       "stage": "Fase {n} · {name}",
       "week": "Semana {n}",
-      "baseline": "Linha de base · {date}",
-      "latest": "Mais recente · {date}",
-      "baselineAlt": "Análise facial de base que mostra assimetria facial",
-      "latestAlt": "Análise facial mais recente que mostra melhor simetria",
+      "photoAlt": "Fotografias de antes e depois do mesmo rosto: a de base mostra assimetria facial, a mais recente mostra melhor simetria",
       "score": "Pontuação de simetria <b>{from} → {to}</b>",
       "change": "{delta} em {weeks, plural, one {# semana} other {# semanas}}"
     }
@@ -68,7 +65,7 @@
     },
     "plan": {
       "title": "Receba a sua fase e o seu plano",
-      "body": "É colocado numa de cinco fases, com o raciocínio à vista. Se as suas respostas forem invulgares, um clínico revê a atribuição antes de começar."
+      "body": "É colocado numa de três fases, com o raciocínio à vista. Se as suas respostas forem invulgares, um clínico revê a atribuição antes de começar."
     },
     "daily": {
       "title": "Dez a vinte minutos por dia",

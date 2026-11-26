@@ -156,7 +156,8 @@
       "library": "Bibliothèque de référence",
       "settings": "Paramètres",
       "session": "Séance"
-    }
+    },
+    "lockedHint": "Inclus dans votre formule payante"
   },
   "welcomeBack": {
     "meta": {
@@ -169,5 +170,35 @@
     "keptPlace": "Votre programme a gardé votre place — voici où vous en étiez.",
     "stage": "Étape {stage} · {name}",
     "cta": "Revenir à mon programme"
+  },
+  "trialBanner": {
+    "title": "Votre essai gratuit se termine le {date}.",
+    "body": "Ajoutez une carte pour continuer — rien n'est prélevé d'ici là.",
+    "cta": "Ajouter une carte",
+    "dismiss": "Masquer pour l'instant"
+  },
+  "locked": {
+    "badge": "Formule payante",
+    "title": {
+      "scans": "Les scans du visage commencent avec votre formule",
+      "progress": "Le suivi des progrès commence avec votre formule"
+    },
+    "body": {
+      "scans": "Faites un scan guidé du visage chaque semaine et suivez l'évolution de votre score de symétrie.",
+      "progress": "Voyez où vous en êtes dans votre phase, votre chronologie photo, vos jalons et votre journal des séances."
+    },
+    "trialIncludes": "Votre essai gratuit comprend la séance quotidienne, les exercices, la routine quotidienne, la technique de bandage, la bibliothèque de référence et votre rapport de progrès.",
+    "startNow": "Démarrer ma formule maintenant",
+    "starting": "Démarrage…",
+    "startNowHint": "Votre carte est débitée aujourd'hui, l'essai prend fin et tout est disponible immédiatement.",
+    "addCard": "Ajouter une carte",
+    "addCardHint": "Ajoutez une carte pour démarrer votre formule. Vous pourrez ensuite la démarrer tout de suite, ou la laisser commencer à la fin de l'essai.",
+    "startNowError": "Nous n'avons pas pu démarrer votre formule. Veuillez réessayer ou vérifier votre carte dans les Paramètres.",
+    "paymentNeedsAction": "Votre banque n'a pas accepté le paiement. Veuillez mettre à jour votre carte dans Paramètres → Abonnement.",
+    "consultsTrial": "Les appels avec votre clinicien sont inclus dans les formules Guided et Supported. Vous pourrez les réserver une fois votre formule démarrée.",
+    "consultsNotIncluded": "Votre formule App ne comprend pas d'appels. Passez à Guided ou Supported pour réserver un appel avec votre clinicien.",
+    "changePlan": "Changer de formule",
+    "consultsUsed": "Vous avez utilisé {used} des {included} appels inclus dans cette période. D'autres seront disponibles au renouvellement de votre formule.",
+    "consultsRemaining": "Il vous reste {remaining} appels sur {included} pour cette période."
   }
 }
