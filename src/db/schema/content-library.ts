@@ -38,7 +38,7 @@ export const exerciseStages = pgTable(
   },
   (table) => [
     primaryKey({ columns: [table.exerciseId, table.stage] }),
-    check('exercise_stages_stage_check', sql`${table.stage} BETWEEN 1 AND 5`),
+    check('exercise_stages_stage_check', sql`${table.stage} BETWEEN 1 AND 3`),
   ],
 );
 
@@ -65,7 +65,7 @@ export const tapingTechniqueStages = pgTable(
   },
   (table) => [
     primaryKey({ columns: [table.tapingTechniqueId, table.stage] }),
-    check('taping_technique_stages_stage_check', sql`${table.stage} BETWEEN 1 AND 5`),
+    check('taping_technique_stages_stage_check', sql`${table.stage} BETWEEN 1 AND 3`),
   ],
 );
 
@@ -92,6 +92,6 @@ export const routineItemStages = pgTable(
   },
   (table) => [
     primaryKey({ columns: [table.routineItemId, table.stage] }),
-    check('routine_item_stages_stage_check', sql`${table.stage} BETWEEN 1 AND 5`),
+    check('routine_item_stages_stage_check', sql`${table.stage} BETWEEN 1 AND 3`),
   ],
 );

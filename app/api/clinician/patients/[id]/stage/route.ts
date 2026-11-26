@@ -4,7 +4,7 @@ import { changeStage, isUuid } from "../../../../../../src/lib/clinician";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-/** POST /api/clinician/patients/[id]/stage — body { stage: 1–5, reason?: string }. */
+/** POST /api/clinician/patients/[id]/stage — body { stage: 1–3, reason?: string }. */
 export async function POST(req: Request, { params }: Ctx) {
   const auth = await authorizeApi("patients:assigned:stage");
   if (!auth.ok) return auth.response;

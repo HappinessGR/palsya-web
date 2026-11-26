@@ -401,10 +401,10 @@ export type ReasonId =
   | "notIsolated"
   | "nearNormal"
   | "synkinesisRaised"
-  | "synkinesisHeldBack"
+  | "synkinesisHeldBack" // no longer produced; kept so older saved assessments still render
   | "severeTightness"
   | "eyeProtection"
-  | "maintenance"
+  | "maintenance" // no longer produced; kept so older saved assessments still render
   | "slowRecovery"
   | "timeHoldBack"
   | "timeEarliest";
@@ -433,7 +433,7 @@ export function reviewWhyKey(id: ReviewWhyId): string {
 }
 
 export interface PhaseAssignment {
-  stage: 1 | 2 | 3 | 4 | 5;
+  stage: 1 | 2 | 3;
   confidence: "high" | "medium" | "low";
   needsReview: boolean;
   reasons: Reason[];
@@ -450,7 +450,8 @@ export function assignPhase(a: Answers): PhaseAssignment {
   const days = onsetDate ? daysBetween(onsetDate, today()) : 30;
 
   // Step 1 — time filter: an outer bound, never the decider
-  const timeMax = days < 7 ? 1 : days < 14 ? 2 : days < 42 ? 3 : days < 120 ? 4 : 5;
+  // The programme has three stages, so from two weeks on every stage is allowed.
+  const timeMax = days < 7 ? 1 : days < 14 ? 2 : 3;
   const timeMin = days > 270 ? 3 : days > 120 ? 2 : 1;
 
   // Step 2 — functional placement
@@ -470,7 +471,9 @@ export function assignPhase(a: Answers): PhaseAssignment {
     stage = 3;
     reasons.push("notIsolated");
   } else {
-    stage = 4;
+    // Near-normal movement. Stage 3 is the last stage (Refine and Maintain,
+    // the old stages 4 and 5, were removed in November 2026).
+    stage = 3;
     reasons.push("nearNormal");
   }
 
@@ -480,9 +483,6 @@ export function assignPhase(a: Answers): PhaseAssignment {
     if (stage < 3) {
       stage = 3;
       reasons.push("synkinesisRaised");
-    } else if (stage > 3) {
-      stage = 3;
-      reasons.push("synkinesisHeldBack");
     }
   }
   if (a.tightness === "severe" && stage < 3) {
@@ -491,10 +491,6 @@ export function assignPhase(a: Answers): PhaseAssignment {
   }
   if (a.eyeClosure === "none" && stage > 2) {
     reasons.push("eyeProtection");
-  }
-  if (days > 270 && avg >= 2.6 && (syn === "none" || syn === "occasional") && a.tightness !== "severe") {
-    stage = 5;
-    reasons.push("maintenance");
   }
   if (a.diagnosis === "ramsay" || a.diagnosis === "surgical" || a.diagnosis === "trauma") {
     reasons.push({ key: "slowRecovery", values: { cause: a.diagnosis as string } });

@@ -5,7 +5,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../../i18n/metadata";
 import { getOnboardingProgress, nextOnboardingPath } from "../data";
 import { assignPhase, isBlocked, flagKey, reasonKey, reasonValues, reviewWhyKey, type Answers, type SafetyFlag } from "../../../src/lib/assessment";
-import { stage as stageFor } from "../../lib/programme";
+import { stage as stageFor, stages } from "../../lib/programme";
 import { OnboardingShell } from "../components/OnboardingShell";
 import { Icon } from "../../components/Icon";
 import { ProceedFromStageForm } from "../components/ProceedFromStageForm";
@@ -106,8 +106,8 @@ export default async function StagePage() {
         </p>
 
         <div className="phase-band" style={{ marginTop: 32 }}>
-          {[1, 2, 3, 4, 5].map((n) => {
-            const x = stageFor(n);
+          {stages.map((x) => {
+            const n = x.n;
             return (
               <div key={n} className={`pb-seg ${n < result.stage ? "past" : n === result.stage ? "now" : ""}`} style={{ ["--pc" as string]: `var(--${x.colour})` }}>
                 <div className="pb-n">{t("stageBandLabel", { n })}</div>

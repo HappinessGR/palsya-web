@@ -91,7 +91,7 @@ export const phaseAssignments = pgTable(
     index('phase_assignments_patient_profile_id_assigned_at_idx').on(table.patientProfileId, table.assignedAt),
     index('phase_assignments_assessment_response_id_idx').on(table.assessmentResponseId),
     index('phase_assignments_reviewed_by_staff_id_idx').on(table.reviewedByStaffId),
-    check('phase_assignments_stage_check', sql`${table.stage} BETWEEN 1 AND 5`),
+    check('phase_assignments_stage_check', sql`${table.stage} BETWEEN 1 AND 3`),
   ],
 );
 

@@ -51,7 +51,7 @@ export const patientProfiles = pgTable(
   },
   (table) => [
     index('patient_profiles_assigned_clinician_id_idx').on(table.assignedClinicianId),
-    check('patient_profiles_phase_check', sql`${table.phase} BETWEEN 1 AND 5`),
+    check('patient_profiles_phase_check', sql`${table.phase} BETWEEN 1 AND 3`),
   ],
 );
 

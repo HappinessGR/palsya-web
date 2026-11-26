@@ -11,7 +11,7 @@ const EXERCISES = [
   {
     slug: 'brow',
     name: 'Brow lift',
-    stages: [2, 3, 4, 5],
+    stages: [2, 3],
     region: 'Upper face',
     muscle: 'Frontalis',
     why: 'The brow is often the last region to return. Working it keeps the pathway active and prevents the forehead from becoming stiff on the affected side.',
@@ -31,7 +31,7 @@ const EXERCISES = [
   {
     slug: 'eye',
     name: 'Gentle eye closure',
-    stages: [1, 2, 3, 4, 5],
+    stages: [1, 2, 3],
     region: 'Eye',
     muscle: 'Orbicularis oculi',
     why: 'Closure protects the cornea. Gentle repeated closure also restores the blink pattern, which recovers separately from forceful closing.',
@@ -51,7 +51,7 @@ const EXERCISES = [
   {
     slug: 'nose',
     name: 'Nostril flare',
-    stages: [2, 3, 4],
+    stages: [2, 3],
     region: 'Mid-face',
     muscle: 'Nasalis',
     why: 'The mid-face lifts the nasolabial fold and supports the upper lip. It responds well to small isolated work and is easy to skip.',
@@ -70,7 +70,7 @@ const EXERCISES = [
   {
     slug: 'smile',
     name: 'Gentle smile',
-    stages: [2, 3, 4, 5],
+    stages: [2, 3],
     region: 'Mouth',
     muscle: 'Zygomaticus major',
     why: 'The most functionally important and the most commonly overdone. A controlled small smile trains the pattern; a forced big smile trains the compensation.',
@@ -90,7 +90,7 @@ const EXERCISES = [
   {
     slug: 'pucker',
     name: 'Lip pucker and seal',
-    stages: [2, 3, 4, 5],
+    stages: [2, 3],
     region: 'Mouth',
     muscle: 'Orbicularis oris',
     why: 'Lip seal is what lets you drink, eat, and speak plosive sounds. It is often the first change patients notice in daily life.',
@@ -109,7 +109,7 @@ const EXERCISES = [
   {
     slug: 'cheek',
     name: 'Cheek puff with hold',
-    stages: [3, 4, 5],
+    stages: [3],
     region: 'Mid-face',
     muscle: 'Buccinator, orbicularis oris',
     why: 'Air retention tests the seal under load and builds the endurance you need for speech and eating rather than for exercises.',
@@ -128,7 +128,7 @@ const EXERCISES = [
   {
     slug: 'separate',
     name: 'Eye–mouth separation',
-    stages: [3, 4],
+    stages: [3],
     region: 'Coordination',
     muscle: 'Coordination drill',
     why: 'This is the core drill against synkinesis — the linked movement where one region fires when you ask for another. Separation is trained slowly and at low effort.',
@@ -148,7 +148,7 @@ const EXERCISES = [
   {
     slug: 'release',
     name: 'Tightness release',
-    stages: [3, 4, 5],
+    stages: [3],
     region: 'Release',
     muscle: 'Stretch and release',
     why: 'Later in recovery, tightness limits movement more than weakness does. Release work restores range that activation work cannot reach.',
@@ -214,7 +214,7 @@ const TAPING = [
   {
     slug: 'guide',
     name: 'Directional guide',
-    stages: [3, 4],
+    stages: [3],
     goal: 'Give the skin a directional cue during coordination work and mildly discourage the linked movement you are trying to separate.',
     tension: 'Light — about 15%. The cue is sensory, not mechanical.',
     wear: 'During coordination exercises only. 20–30 minutes.',
@@ -239,7 +239,7 @@ const ROUTINE = [
   {
     slug: 'eye',
     name: 'Eye care',
-    stages: [1, 2, 3, 4, 5],
+    stages: [1, 2, 3],
     when: 'Morning, through the day, and before sleep',
     icon: 'droplet',
     body: 'If your eye does not close fully, protecting the cornea is the single most important thing in your day — more important than any exercise. Preservative-free lubricating drops during the day, ointment at night, and a check with your clinician if the eye becomes red, painful, or your vision changes.',
@@ -267,7 +267,7 @@ const ROUTINE = [
   {
     slug: 'massage',
     name: 'Massage',
-    stages: [1, 2, 3, 4, 5],
+    stages: [1, 2, 3],
     when: 'Once or twice daily, 3–4 minutes',
     icon: 'heart',
     body: 'Slow circular pressure with clean fingertips over the cheek, jaw, and around the mouth. This maintains circulation and tissue mobility. It is not a workout — if it feels vigorous, ease off.',
@@ -276,7 +276,7 @@ const ROUTINE = [
   {
     slug: 'sleep',
     name: 'Sleep and rest',
-    stages: [1, 2, 3, 4, 5],
+    stages: [1, 2, 3],
     when: 'Nightly',
     icon: 'moon',
     body: 'Facial fatigue is real and it flattens your movement quality. Sleep on your back or on the unaffected side so the face is not pressed into a pillow, and take the afternoon dip seriously — practise when you are fresh.',
@@ -290,7 +290,7 @@ const ROUTINE = [
   {
     slug: 'speech',
     name: 'Speech practice',
-    stages: [3, 4, 5],
+    stages: [3],
     when: 'Once daily, 3 minutes',
     icon: 'mic',
     body: 'Plosive and labial sounds need lip seal, so they double as an exercise you can do without a mirror. Read aloud slowly and exaggerate slightly.',

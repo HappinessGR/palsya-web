@@ -1,12 +1,15 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { getOnboardingProgress, trialChargeDate as trialChargeDateOf } from "../data";
 import { stage as stageFor, tapingKeyForStage, exerciseCountForStage, TAPING_MINUTES, ROUTINE_MINUTES } from "../../lib/programme";
 import { OnboardingShell } from "../components/OnboardingShell";
 import { Icon } from "../../components/Icon";
 import { pageMetadata } from "../../../i18n/metadata";
+import { getBillingStatus } from "../../../lib/billing/trial-subscription.service";
+import { money, plans } from "../../lib/content";
+import type { Locale } from "../../../i18n/config";
 
 export async function generateMetadata() {
   return pageMetadata("onboarding.ready.meta");
@@ -26,7 +29,11 @@ export default async function ReadyPage() {
   const stageNum = progress.phase?.stage ?? 1;
   const s = stageFor(stageNum);
   const totalMinutes = s.minutes + TAPING_MINUTES + ROUTINE_MINUTES;
-  const trialChargeDate = format.dateTime(trialChargeDateOf(), { day: "numeric", month: "long", year: "numeric" });
+  // The real trial end and plan from the subscription row (set when the trial started).
+  const billing = await getBillingStatus(userId);
+  const locale = (await getLocale()) as Locale;
+  const plan = plans.find((p) => p.id === billing.planId) ?? null;
+  const trialChargeDate = format.dateTime(billing.trialEnd ?? trialChargeDateOf(), { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <OnboardingShell step={5} wide>
@@ -75,11 +82,11 @@ export default async function ReadyPage() {
             <div>
               <h3 className="h-card">{t("trialTitle")}</h3>
               <p className="mt-4">
-                {t("trialSummary", { price: t("priceFallback"), date: trialChargeDate })}
+                {t("trialSummary", { price: plan ? money(plan.price, locale) : t("priceFallback"), date: trialChargeDate })}
               </p>
             </div>
-            <Link className="btn btn-quiet btn-sm" href="/pricing">
-              {t("changePlan")}
+            <Link className="btn btn-quiet btn-sm" href="/dashboard/settings?tab=subscription">
+              {t("addCard")}
             </Link>
           </div>
         </div>
