@@ -5,7 +5,7 @@
       "description": "'n Begeleide gesigsopname met regstreekse kontrole van lig, skerpte en raming."
     },
     "title": "Nuwe skandering",
-    "shortSteps": "{n} kort stappe, sowat negentig sekondes.",
+    "shortSteps": "{n} kort stappe, sowat drie minute.",
     "leave": "Verlaat",
     "stepOf": "Stap {n} van {of}",
     "startCapture": "Begin opname",
@@ -56,15 +56,40 @@
         "msg": "Lig albei wenkbroue",
         "sub": "Asof effens verras. Hou dit terwyl ons opneem."
       },
+      "eyes": {
+        "title": "Maak jou oë toe",
+        "msg": "Maak albei oë saggies toe",
+        "sub": "Asof jy aan die slaap raak. Moenie knyp nie."
+      },
+      "eyes_down": {
+        "title": "Kyk af, maak dan toe",
+        "msg": "Kyk af en maak dan jou oë toe",
+        "sub": "Laat eers jou blik sak en laat dan jou oë saggies toegaan. Hou jou kop stil."
+      },
       "smile": {
         "title": "Sagte glimlag",
         "msg": "Klein glimlag met geslote lippe",
         "sub": "Omtrent 'n derde van jou maksimum. Nie 'n groot een nie."
       },
-      "eyes": {
-        "title": "Maak jou oë toe",
-        "msg": "Maak albei oë saggies toe",
-        "sub": "Asof jy aan die slaap raak. Moenie knyp nie."
+      "smile_open": {
+        "title": "Oop glimlag",
+        "msg": "Glimlag en wys jou tande",
+        "sub": "'n Natuurlike, oop glimlag. Hou dit terwyl ons opneem."
+      },
+      "pucker": {
+        "title": "Tuit jou lippe",
+        "msg": "Tuit jou lippe asof jy gaan fluit",
+        "sub": "Druk jou lippe vorentoe. Hou dit terwyl ons opneem."
+      },
+      "lower_lip": {
+        "title": "Mondhoeke af",
+        "msg": "Trek jou mondhoeke af",
+        "sub": "Of probeer jou ondertande wys. Hou dit terwyl ons opneem."
+      },
+      "nose": {
+        "title": "Trek jou neus op",
+        "msg": "Trek jou neus op",
+        "sub": "Asof iets sleg ruik. Hou dit terwyl ons opneem."
       }
     },
     "issues": {

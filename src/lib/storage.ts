@@ -1,44 +1,52 @@
 import "server-only";
-import fs from "node:fs/promises";
-import path from "node:path";
-import { DeleteObjectsCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  CopyObjectCommand,
+  DeleteObjectCommand,
+  GetObjectCommand,
+  HeadObjectCommand,
+  ListObjectsV2Command,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 /**
- * Private file storage for patient photos. Nothing here is ever public: files
- * are written and read only by server code, after the caller's permission
- * check (src/lib/scans.ts).
+ * Private file storage for patient photos: a Cloudflare R2 bucket in the EU
+ * jurisdiction (facial photos are health data under GDPR, so they stay in the EU).
  *
- *   - S3_ENDPOINT, S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY set
- *       → an S3-compatible bucket (the Railway bucket on the live site).
- *   - otherwise STORAGE_DIR set
- *       → plain files in that folder. For local development and
- *         scripts/role-tests.ts only: a server's own disk is wiped on every deploy.
- *   - neither → storage is off and uploads answer "storage_not_configured".
+ *   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+ *
+ * The bucket is private and has no public access or custom domain. Files are
+ * reached only through short-lived presigned URLs, which are handed out after the
+ * caller's permission check (src/lib/scans.ts). The image bytes never pass
+ * through our server.
+ *
+ * Never log a key or a presigned URL. Storage errors become a StorageError
+ * whose message holds only the error name.
  */
 
-type Driver =
-  | { kind: "s3"; client: S3Client; bucket: string }
-  | { kind: "dir"; dir: string }
-  | null;
+/** The bucket must be created with jurisdiction "eu"; its S3 address has ".eu." in it. */
+const R2_JURISDICTION_HOST = "eu.r2.cloudflarestorage.com";
 
+type Driver = { client: S3Client; bucket: string } | null;
 let cached: Driver | undefined;
 
 function driver(): Driver {
   if (cached !== undefined) return cached;
-  const { S3_ENDPOINT, S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, S3_REGION, S3_FORCE_PATH_STYLE, STORAGE_DIR } = process.env;
-  if (S3_ENDPOINT && S3_BUCKET && S3_ACCESS_KEY_ID && S3_SECRET_ACCESS_KEY) {
+  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
+  if (R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET) {
     cached = {
-      kind: "s3",
-      bucket: S3_BUCKET,
+      bucket: R2_BUCKET,
       client: new S3Client({
-        endpoint: S3_ENDPOINT,
-        region: S3_REGION || "auto",
-        forcePathStyle: S3_FORCE_PATH_STYLE === "true",
-        credentials: { accessKeyId: S3_ACCESS_KEY_ID, secretAccessKey: S3_SECRET_ACCESS_KEY },
+        endpoint: `https://${R2_ACCOUNT_ID}.${R2_JURISDICTION_HOST}`,
+        region: "auto",
+        credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
+        // Newer SDKs add CRC checksums to every request by default, which breaks
+        // presigned uploads on R2. Only send them where S3 requires them.
+        requestChecksumCalculation: "WHEN_REQUIRED",
+        responseChecksumValidation: "WHEN_REQUIRED",
       }),
     };
-  } else if (STORAGE_DIR) {
-    cached = { kind: "dir", dir: path.resolve(STORAGE_DIR) };
   } else {
     cached = null;
   }
@@ -49,50 +57,130 @@ export function storageConfigured(): boolean {
   return driver() !== null;
 }
 
-/** Keys are built by our own code (never from user input); this is a second guard for the folder driver. */
-function filePath(dir: string, key: string): string {
-  if (!/^[a-z0-9][a-z0-9/._-]*$/i.test(key) || key.includes("..")) throw new Error("Invalid storage key");
-  return path.join(dir, ...key.split("/"));
-}
-
-export async function putObject(key: string, body: Uint8Array, contentType: string): Promise<void> {
-  const d = driver();
-  if (!d) throw new Error("Storage is not configured");
-  if (d.kind === "s3") {
-    await d.client.send(new PutObjectCommand({ Bucket: d.bucket, Key: key, Body: body, ContentType: contentType }));
-    return;
+/** A storage call failed. The message names the error type only: never the key or a URL. */
+export class StorageError extends Error {
+  constructor(public readonly code: string) {
+    // i18n-ignore -- server log message, never shown to users
+    super(`Storage request failed (${code})`);
+    this.name = "StorageError";
   }
-  const file = filePath(d.dir, key);
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, body);
 }
 
-/** The file's bytes, or null when it is not there. */
-export async function getObject(key: string): Promise<Uint8Array | null> {
+function errName(e: unknown): string {
+  const err = e as { name?: string; Code?: string; $metadata?: { httpStatusCode?: number } };
+  // i18n-ignore -- error code for the server log
+  return err?.name || err?.Code || "Unknown";
+}
+
+function isNotFound(e: unknown): boolean {
+  const err = e as { name?: string; $metadata?: { httpStatusCode?: number } };
+  return err?.name === "NoSuchKey" || err?.name === "NotFound" || err?.$metadata?.httpStatusCode === 404;
+}
+
+function need(): NonNullable<Driver> {
   const d = driver();
-  if (!d) throw new Error("Storage is not configured");
+  if (!d) throw new StorageError("NotConfigured");
+  return d;
+}
+
+async function run<T>(fn: (d: NonNullable<Driver>) => Promise<T>): Promise<T> {
+  const d = need();
   try {
-    if (d.kind === "s3") {
-      const res = await d.client.send(new GetObjectCommand({ Bucket: d.bucket, Key: key }));
-      return res.Body ? await res.Body.transformToByteArray() : null;
-    }
-    return new Uint8Array(await fs.readFile(filePath(d.dir, key)));
+    return await fn(d);
   } catch (e) {
-    const err = e as { name?: string; code?: string };
-    if (err.name === "NoSuchKey" || err.name === "NotFound" || err.code === "ENOENT") return null;
-    throw e;
+    if (e instanceof StorageError) throw e;
+    throw new StorageError(errName(e));
   }
+}
+
+/**
+ * A URL the app can PUT one file to, valid for `expiresIn` seconds. Content-Type
+ * and Content-Length are part of the signature: R2 refuses an upload of another
+ * type or size.
+ */
+export async function presignPut(key: string, contentType: string, byteSize: number, expiresIn: number): Promise<string> {
+  return run((d) =>
+    getSignedUrl(d.client, new PutObjectCommand({ Bucket: d.bucket, Key: key, ContentType: contentType, ContentLength: byteSize }), {
+      expiresIn,
+      signableHeaders: new Set(["content-type", "content-length"]),
+    }),
+  );
+}
+
+/** A URL to view one file, valid for `expiresIn` seconds. */
+export async function presignGet(key: string, contentType: string, expiresIn: number): Promise<string> {
+  return run((d) =>
+    getSignedUrl(
+      d.client,
+      new GetObjectCommand({
+        Bucket: d.bucket,
+        Key: key,
+        ResponseContentType: contentType,
+        ResponseCacheControl: "private, no-store",
+      }),
+      { expiresIn },
+    ),
+  );
+}
+
+/** The stored file's size, or null when it is not there. */
+export async function headObject(key: string): Promise<{ byteSize: number } | null> {
+  return run(async (d) => {
+    try {
+      const res = await d.client.send(new HeadObjectCommand({ Bucket: d.bucket, Key: key }));
+      return { byteSize: Number(res.ContentLength ?? 0) };
+    } catch (e) {
+      if (isNotFound(e)) return null;
+      throw e;
+    }
+  });
+}
+
+/** The first `length` bytes of a file (to check what it really is), or null when it is not there. */
+export async function readHead(key: string, length: number): Promise<Uint8Array | null> {
+  return run(async (d) => {
+    try {
+      // i18n-ignore -- HTTP Range header value
+      const res = await d.client.send(new GetObjectCommand({ Bucket: d.bucket, Key: key, Range: `bytes=0-${length - 1}` }));
+      return res.Body ? await res.Body.transformToByteArray() : new Uint8Array();
+    } catch (e) {
+      if (isNotFound(e)) return null;
+      throw e;
+    }
+  });
+}
+
+/** Copies a file inside the bucket. R2 does the copy; nothing is downloaded. */
+export async function copyObject(fromKey: string, toKey: string, contentType: string): Promise<void> {
+  await run((d) =>
+    d.client.send(
+      new CopyObjectCommand({
+        Bucket: d.bucket,
+        Key: toKey,
+        CopySource: `${d.bucket}/${fromKey}`,
+        ContentType: contentType,
+        MetadataDirective: "REPLACE",
+      }),
+    ),
+  );
 }
 
 /** Removes files. Missing files are not an error. */
 export async function deleteObjects(keys: string[]): Promise<void> {
-  const d = driver();
-  if (!d || keys.length === 0) return;
-  if (d.kind === "s3") {
-    await d.client.send(
-      new DeleteObjectsCommand({ Bucket: d.bucket, Delete: { Objects: keys.map((Key) => ({ Key })), Quiet: true } }),
-    );
-    return;
-  }
-  await Promise.all(keys.map((key) => fs.rm(filePath(d.dir, key), { force: true })));
+  if (keys.length === 0) return;
+  await run((d) => Promise.all(keys.map((Key) => d.client.send(new DeleteObjectCommand({ Bucket: d.bucket, Key })))));
+}
+
+/** Removes every file whose key starts with `prefix` (which must end in "/"). */
+export async function deletePrefix(prefix: string): Promise<void> {
+  if (!prefix.endsWith("/") || prefix.length < 3) throw new StorageError("InvalidPrefix");
+  await run(async (d) => {
+    let token: string | undefined;
+    do {
+      const page = await d.client.send(new ListObjectsV2Command({ Bucket: d.bucket, Prefix: prefix, ContinuationToken: token }));
+      const keys = (page.Contents ?? []).flatMap((o) => (o.Key ? [o.Key] : []));
+      await Promise.all(keys.map((Key) => d.client.send(new DeleteObjectCommand({ Bucket: d.bucket, Key }))));
+      token = page.IsTruncated ? page.NextContinuationToken : undefined;
+    } while (token);
+  });
 }

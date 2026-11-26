@@ -5,7 +5,7 @@
       "description": "Uma captura facial guiada, com verificação em direto da luz, nitidez e enquadramento."
     },
     "title": "Nova análise",
-    "shortSteps": "{n} passos curtos, cerca de noventa segundos.",
+    "shortSteps": "{n} passos curtos, cerca de três minutos.",
     "leave": "Sair",
     "stepOf": "Passo {n} de {of}",
     "startCapture": "Iniciar captura",
@@ -56,15 +56,40 @@
         "msg": "Levante ambas as sobrancelhas",
         "sub": "Como se estivesse ligeiramente surpreendido. Mantenha enquanto capturamos."
       },
+      "eyes": {
+        "title": "Feche os olhos",
+        "msg": "Feche ambos os olhos suavemente",
+        "sub": "Como se fosse adormecer. Não aperte."
+      },
+      "eyes_down": {
+        "title": "Olhe para baixo e feche",
+        "msg": "Olhe para baixo e depois feche os olhos",
+        "sub": "Baixe primeiro o olhar e depois deixe os olhos fecharem-se suavemente. Mantenha a cabeça imóvel."
+      },
       "smile": {
         "title": "Sorriso suave",
         "msg": "Pequeno sorriso de lábios fechados",
         "sub": "Cerca de um terço do seu máximo. Não um sorriso grande."
       },
-      "eyes": {
-        "title": "Feche os olhos",
-        "msg": "Feche ambos os olhos suavemente",
-        "sub": "Como se fosse adormecer. Não aperte."
+      "smile_open": {
+        "title": "Sorriso aberto",
+        "msg": "Sorria mostrando os dentes",
+        "sub": "Um sorriso aberto e natural. Mantenha enquanto capturamos."
+      },
+      "pucker": {
+        "title": "Faça beicinho",
+        "msg": "Projete os lábios como se fosse assobiar",
+        "sub": "Empurre os lábios para a frente e mantenha enquanto capturamos."
+      },
+      "lower_lip": {
+        "title": "Cantos da boca para baixo",
+        "msg": "Puxe os cantos da boca para baixo",
+        "sub": "Ou tente mostrar os dentes de baixo. Mantenha enquanto capturamos."
+      },
+      "nose": {
+        "title": "Franza o nariz",
+        "msg": "Franza o nariz",
+        "sub": "Como se sentisse um mau cheiro. Mantenha enquanto capturamos."
       }
     },
     "issues": {

@@ -1,6 +1,6 @@
 # Palsya mobile API
 
-For the developer of the Palsya mobile app. It covers signing users in and uploading guided face scans.
+For the developer of the Palsya mobile app. It covers signing users in and `GET /api/me`. Face scans are in [scan-api.md](scan-api.md).
 
 ## What you need
 
@@ -34,18 +34,16 @@ Test accounts in the development instance use addresses ending `+clerk_test@exam
 ## General rules
 
 - Responses are JSON unless stated. Dates are ISO 8601 in UTC.
-- Errors are `{ "error": "<code>" }` with one of these statuses:
+- Errors are `{ "error": "<code>" }`. The general ones:
 
 | Status | Meaning |
 |---|---|
-| 400 | The request is malformed (`invalid_body`, `invalid_step`) |
+| 400 | The request is malformed (`invalid_body`) |
 | 401 | No valid session token (`not_signed_in`) |
-| 403 | Signed in but not allowed (`forbidden`, `consent_required`) |
+| 403 | Signed in but not allowed (`forbidden`) |
 | 404 | Not found, or not yours (`not_found`) |
-| 409 | Not possible in the current state (`not_draft`, `incomplete`, `too_many_drafts`) |
-| 413 | Photo larger than 8 MB (`too_large`) |
-| 415 | The file is not a JPEG, PNG or WebP image (`invalid_image`) |
-| 503 | Photo storage is not switched on yet (`storage_not_configured`) |
+
+The scan endpoints have more; see [scan-api.md](scan-api.md#errors).
 
 ## Who am I
 
@@ -64,103 +62,38 @@ Call it straight after sign-in.
     "phase": 2,
     "hasClinician": true,
     "photoConsent": true,
-    "billing": { "status": "trialing", "trialEnd": "2026-12-01T09:00:00.000Z", "currentPeriodEnd": null }
+    "billing": {
+      "status": "trialing",
+      "trialEnd": "2026-12-01T09:00:00.000Z",
+      "currentPeriodEnd": "2026-12-01T09:00:00.000Z",
+      "planId": "guided",
+      "cancelAtPeriodEnd": false,
+      "card": null
+    },
+    "entitlements": {
+      "tier": "trial",
+      "features": ["sessions", "library", "report"],
+      "consults": { "included": 0, "used": 0, "remaining": 0 }
+    }
   }
 }
 ```
 
 - `role` is `patient`, `clinician` or `admin`. `patient` is `null` for clinicians and admins.
-- `phase` is the programme stage (1 to 5), or `null` until the onboarding assessment is done.
+- `phase` is the programme stage (1 to 3), or `null` until the onboarding assessment is done.
 - `photoConsent` must be `true` before scans can be uploaded. The consent is given during onboarding on the website; the API does not record it yet.
 - `billing.status` is `none` for a patient who has never started a trial. `POST /api/billing/start-trial` starts the free trial; `GET /api/billing/status` returns this same block.
+- `billing.card` is `null` until the patient adds a card (on the website: Settings → Subscription), then `{ "brand": "visa", "last4": "4242" }`. A trial with no card when it ends is cancelled, not charged. `planId` is `app`, `guided` or `supported` (`null` if the price is not one of ours). `cancelAtPeriodEnd` is `true` once the patient has cancelled; access continues until `currentPeriodEnd`.
+- `entitlements` says what the patient's plan includes. Show anything not in `features` greyed out with a lock, and send the patient to the website (Settings → Subscription) to start their plan.
+  - `tier`: `trial` (the free 7-day trial), `paid` (the plan has started) or `none`.
+  - `features`: `sessions` (daily session, exercises, routine, taping), `library`, `report`, `scans` (taking face scans), `progress` (progress, timeline, milestones, log), `consults` (booking calls). The trial includes `sessions`, `library` and `report`; a paid plan includes all of them.
+  - `consults`: calls included in the current billing period (`app` 0, `guided` 2, `supported` 6), how many are booked, and how many are left. Declined and cancelled calls don't count.
+  - The server enforces this too: starting a scan or getting an upload URL without `scans` returns `403 { "error": "plan_required" }`.
 - A suspended account gets 403.
 
 ## Scans
 
-A scan is a set of four photos, one per expression. The steps, in order:
-
-| Step | Expression |
-|---|---|
-| `rest` | Face at rest |
-| `brow` | Eyebrows raised |
-| `smile` | Smile |
-| `eyes` | Eyes closed |
-
-The flow: start a scan, upload the four photos, complete it.
-
-A scan object:
-
-```json
-{
-  "id": "5f0c…",
-  "status": "draft",
-  "source": "mobile",
-  "takenAt": "2026-11-16T14:02:11.000Z",
-  "completedAt": null,
-  "createdAt": "2026-11-16T14:02:12.412Z",
-  "photos": [
-    { "step": "rest", "contentType": "image/jpeg", "byteSize": 482113, "url": "/api/scans/5f0c…/photos/rest" }
-  ]
-}
-```
-
-`photos[].url` is relative to the API base address and needs the `Authorization` header like every other call. There are no public image links.
-
-### `POST /api/scans` (patient)
-
-Starts a draft scan. Body is optional JSON:
-
-```json
-{ "takenAt": "2026-11-16T14:02:11Z", "source": "mobile" }
-```
-
-`takenAt` defaults to now; it may not be in the future or more than 7 days old. Returns `201 { "scan": … }`.
-
-A patient can have at most 3 unfinished scans (`too_many_drafts`). Unfinished scans are removed after 24 hours.
-
-### `PUT /api/scans/{id}/photos/{step}` (patient)
-
-Uploads one photo. **The request body is the image file itself** (not JSON, not a multipart form).
-
-- JPEG, PNG or WebP, at most 8 MB. The type is detected from the file contents.
-- Uploading the same step again replaces the photo, while the scan is a draft.
-- Returns `200 { "scan": … }` with the updated photo list.
-
-```
-curl -X PUT "$BASE/api/scans/$SCAN_ID/photos/rest" \
-  -H "Authorization: Bearer $TOKEN" \
-  --data-binary @rest.jpg
-```
-
-### `POST /api/scans/{id}/complete` (patient)
-
-Finishes the scan. All four photos must be there (`incomplete` otherwise). A completed scan cannot be changed, only deleted. Returns `200 { "scan": … }`.
-
-### `GET /api/scans` (patient)
-
-The patient's own scans, newest first, drafts included: `{ "scans": [ … ] }`.
-
-### `GET /api/scans/{id}`
-
-One scan: `{ "scan": … }`.
-
-### `GET /api/scans/{id}/photos/{step}`
-
-The image itself, with its `Content-Type`. It is sent with `Cache-Control: private, no-store`; if the app caches it, keep it in the app's private storage.
-
-### `DELETE /api/scans/{id}` (patient)
-
-Deletes the scan and its photos. Returns `204` with no body.
-
-### `GET /api/patients/{profileId}/scans` (clinician, admin)
-
-A patient's completed scans, newest first. `profileId` is the patient profile id (the `id` in `GET /api/clinician/patients`).
-
-### Who can see a scan
-
-- The patient who owns it: everything, including drafts.
-- The clinician assigned to that patient, and admins: completed scans only. Each photo they open is recorded in the audit log.
-- Everyone else gets 404.
+Uploading, viewing and deleting face scans is described in [scan-api.md](scan-api.md). Photos are uploaded straight to private storage through short-lived signed URLs.
 
 ## Not available yet
 

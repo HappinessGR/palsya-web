@@ -7,15 +7,17 @@
  * left out — nothing here produces a score.
  */
 
-export type StepId = "position" | "rest" | "brow" | "smile" | "eyes";
+import { SCAN_STEPS, type ScanStep } from "../../../src/lib/scan-steps";
 
-/** Countdown seconds per step; text lives in appScan.scan.steps.<id>. */
+export type StepId = "position" | ScanStep;
+
+/** Countdown seconds per expression (default 3); "look down, then close" needs a moment longer. */
+const HOLD: Partial<Record<ScanStep, number>> = { eyes_down: 4 };
+
+/** Line up first, then one photo per scan step. Text lives in appScan.scan.steps.<id>. */
 export const STEPS: { id: StepId; hold: number }[] = [
   { id: "position", hold: 0 },
-  { id: "rest", hold: 3 },
-  { id: "brow", hold: 3 },
-  { id: "smile", hold: 3 },
-  { id: "eyes", hold: 3 },
+  ...SCAN_STEPS.map((id) => ({ id, hold: HOLD[id] ?? 3 })),
 ];
 
 export type IssueKey = "dark" | "bright" | "uneven" | "blur" | "flat" | "motion";

@@ -1,4 +1,5 @@
 import { pgEnum } from 'drizzle-orm/pg-core';
+import { SCAN_STEP_DB_VALUES } from '../../lib/scan-steps';
 
 // App-owned role. Clerk has no concept of this — it's assigned by an admin/superuser.
 export const userRoleEnum = pgEnum('user_role', ['patient', 'clinician', 'admin', 'superuser']);
@@ -58,11 +59,11 @@ export const consultationStatusEnum = pgEnum('consultation_status', [
   'cancelled',
 ]);
 
-// Guided face scans (src/db/schema/scans.ts). The steps match the photo
-// steps of the website scan page (app/dashboard/scan/scanner.ts).
+// Guided face scans (src/db/schema/scans.ts). The steps come from
+// src/lib/scan-steps.ts, shared with the API and the website scan page.
 export const scanStatusEnum = pgEnum('scan_status', ['draft', 'complete']);
 export const scanSourceEnum = pgEnum('scan_source', ['mobile', 'web']);
-export const scanStepEnum = pgEnum('scan_step', ['rest', 'brow', 'smile', 'eyes']);
+export const scanStepEnum = pgEnum('scan_step', SCAN_STEP_DB_VALUES);
 
 // Spec 5.4 preferences.
 export const textSizeEnum = pgEnum('text_size', ['normal', 'large', 'xl']);

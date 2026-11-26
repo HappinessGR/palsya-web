@@ -5,7 +5,7 @@
       "description": "Une capture du visage guidée, avec contrôle en direct de la lumière, de la netteté et du cadrage."
     },
     "title": "Nouveau scan",
-    "shortSteps": "{n} courtes étapes, environ quatre-vingt-dix secondes.",
+    "shortSteps": "{n} courtes étapes, environ trois minutes.",
     "leave": "Quitter",
     "stepOf": "Étape {n} sur {of}",
     "startCapture": "Démarrer la capture",
@@ -56,15 +56,40 @@
         "msg": "Levez les deux sourcils",
         "sub": "Comme légèrement surpris. Tenez pendant la capture."
       },
+      "eyes": {
+        "title": "Fermez les yeux",
+        "msg": "Fermez doucement les deux yeux",
+        "sub": "Comme pour vous endormir. Sans serrer."
+      },
+      "eyes_down": {
+        "title": "Regardez en bas, puis fermez",
+        "msg": "Regardez vers le bas, puis fermez les yeux",
+        "sub": "Baissez d'abord le regard, puis laissez les yeux se fermer doucement. Gardez la tête immobile."
+      },
       "smile": {
         "title": "Léger sourire",
         "msg": "Petit sourire lèvres fermées",
         "sub": "Environ un tiers de votre maximum. Pas un grand sourire."
       },
-      "eyes": {
-        "title": "Fermez les yeux",
-        "msg": "Fermez doucement les deux yeux",
-        "sub": "Comme pour vous endormir. Sans serrer."
+      "smile_open": {
+        "title": "Sourire ouvert",
+        "msg": "Souriez en montrant les dents",
+        "sub": "Un sourire ouvert et naturel. Tenez pendant la capture."
+      },
+      "pucker": {
+        "title": "Avancez les lèvres",
+        "msg": "Avancez les lèvres comme pour siffler",
+        "sub": "Poussez les lèvres vers l'avant. Tenez pendant la capture."
+      },
+      "lower_lip": {
+        "title": "Coins de la bouche vers le bas",
+        "msg": "Tirez les coins de la bouche vers le bas",
+        "sub": "Ou essayez de montrer les dents du bas. Tenez pendant la capture."
+      },
+      "nose": {
+        "title": "Plissez le nez",
+        "msg": "Plissez le nez",
+        "sub": "Comme si quelque chose sentait mauvais. Tenez pendant la capture."
       }
     },
     "issues": {

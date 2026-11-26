@@ -5,6 +5,8 @@ import { patientProfiles } from "../../../src/db/schema/users";
 import { authorizeSignedInApi } from "../../../src/lib/authz";
 import { hasPhotoConsent } from "../../../src/lib/scans";
 import { getBillingStatus } from "../../../lib/billing/trial-subscription.service";
+import { getEntitlements } from "../../../lib/billing/entitlements";
+import { storedStage } from "../../lib/programme";
 
 /**
  * GET /api/me — who the caller is, for the mobile app straight after sign-in.
@@ -23,13 +25,19 @@ export async function GET() {
       .select({ id: patientProfiles.id, phase: patientProfiles.phase, clinicianId: patientProfiles.assignedClinicianId })
       .from(patientProfiles)
       .where(eq(patientProfiles.userId, actor.userId));
-    const [billing, photoConsent] = await Promise.all([getBillingStatus(actor.clerkUserId), hasPhotoConsent(actor.userId)]);
+    const [billing, photoConsent, ent] = await Promise.all([
+      getBillingStatus(actor.clerkUserId),
+      hasPhotoConsent(actor.userId),
+      getEntitlements(actor.clerkUserId),
+    ]);
     patient = {
       profileId: profile?.id ?? null,
-      phase: profile?.phase ?? null,
+      phase: storedStage(profile?.phase),
       hasClinician: Boolean(profile?.clinicianId),
       photoConsent,
       billing,
+      // What the plan includes (lib/billing/entitlements.ts); see docs/mobile-api.md.
+      entitlements: { tier: ent.tier, features: ent.features, consults: ent.consults },
     };
   }
 

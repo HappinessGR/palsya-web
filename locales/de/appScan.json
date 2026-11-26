@@ -5,7 +5,7 @@
       "description": "Eine geführte Gesichtsaufnahme mit Live-Prüfung von Licht, Schärfe und Bildausschnitt."
     },
     "title": "Neuer Scan",
-    "shortSteps": "{n} kurze Schritte, etwa neunzig Sekunden.",
+    "shortSteps": "{n} kurze Schritte, etwa drei Minuten.",
     "leave": "Verlassen",
     "stepOf": "Schritt {n} von {of}",
     "startCapture": "Aufnahme starten",
@@ -56,15 +56,40 @@
         "msg": "Heben Sie beide Augenbrauen",
         "sub": "Wie leicht überrascht. Halten Sie, während wir aufnehmen."
       },
+      "eyes": {
+        "title": "Augen schließen",
+        "msg": "Schließen Sie beide Augen sanft",
+        "sub": "Wie beim Einschlafen. Nicht zukneifen."
+      },
+      "eyes_down": {
+        "title": "Nach unten sehen, dann schließen",
+        "msg": "Sehen Sie nach unten und schließen Sie dann die Augen",
+        "sub": "Senken Sie zuerst den Blick und lassen Sie dann die Augen sanft zufallen. Halten Sie den Kopf still."
+      },
       "smile": {
         "title": "Sanftes Lächeln",
         "msg": "Kleines Lächeln mit geschlossenen Lippen",
         "sub": "Etwa ein Drittel Ihres Maximums. Kein großes."
       },
-      "eyes": {
-        "title": "Augen schließen",
-        "msg": "Schließen Sie beide Augen sanft",
-        "sub": "Wie beim Einschlafen. Nicht zukneifen."
+      "smile_open": {
+        "title": "Offenes Lächeln",
+        "msg": "Lächeln Sie und zeigen Sie die Zähne",
+        "sub": "Ein natürliches, offenes Lächeln. Halten Sie, während wir aufnehmen."
+      },
+      "pucker": {
+        "title": "Lippen spitzen",
+        "msg": "Spitzen Sie die Lippen wie zum Pfeifen",
+        "sub": "Schieben Sie die Lippen nach vorn. Halten Sie, während wir aufnehmen."
+      },
+      "lower_lip": {
+        "title": "Mundwinkel nach unten",
+        "msg": "Ziehen Sie die Mundwinkel nach unten",
+        "sub": "Oder versuchen Sie, die unteren Zähne zu zeigen. Halten Sie, während wir aufnehmen."
+      },
+      "nose": {
+        "title": "Nase rümpfen",
+        "msg": "Rümpfen Sie die Nase",
+        "sub": "Als ob etwas schlecht riecht. Halten Sie, während wir aufnehmen."
       }
     },
     "issues": {

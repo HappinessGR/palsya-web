@@ -5,7 +5,7 @@
       "description": "Een begeleide gezichtsopname met live controle van licht, scherpte en kadrering."
     },
     "title": "Nieuwe scan",
-    "shortSteps": "{n} korte stappen, ongeveer negentig seconden.",
+    "shortSteps": "{n} korte stappen, ongeveer drie minuten.",
     "leave": "Verlaten",
     "stepOf": "Stap {n} van {of}",
     "startCapture": "Opname starten",
@@ -56,15 +56,40 @@
         "msg": "Trek beide wenkbrauwen op",
         "sub": "Alsof je een beetje verrast bent. Vasthouden tijdens de opname."
       },
+      "eyes": {
+        "title": "Ogen sluiten",
+        "msg": "Sluit beide ogen zachtjes",
+        "sub": "Alsof je in slaap valt. Niet knijpen."
+      },
+      "eyes_down": {
+        "title": "Omlaag kijken, dan sluiten",
+        "msg": "Kijk omlaag en sluit dan je ogen",
+        "sub": "Kijk eerst omlaag en laat je ogen dan zachtjes dichtgaan. Houd je hoofd stil."
+      },
       "smile": {
         "title": "Zachte glimlach",
         "msg": "Kleine glimlach met gesloten lippen",
         "sub": "Ongeveer een derde van je maximum. Geen grote."
       },
-      "eyes": {
-        "title": "Ogen sluiten",
-        "msg": "Sluit beide ogen zachtjes",
-        "sub": "Alsof je in slaap valt. Niet knijpen."
+      "smile_open": {
+        "title": "Open glimlach",
+        "msg": "Glimlach en laat je tanden zien",
+        "sub": "Een natuurlijke, open glimlach. Vasthouden tijdens de opname."
+      },
+      "pucker": {
+        "title": "Lippen tuiten",
+        "msg": "Tuit je lippen alsof je gaat fluiten",
+        "sub": "Duw je lippen naar voren. Vasthouden tijdens de opname."
+      },
+      "lower_lip": {
+        "title": "Mondhoeken omlaag",
+        "msg": "Trek je mondhoeken omlaag",
+        "sub": "Of probeer je ondertanden te laten zien. Vasthouden tijdens de opname."
+      },
+      "nose": {
+        "title": "Neus optrekken",
+        "msg": "Trek je neus op",
+        "sub": "Alsof iets vies ruikt. Vasthouden tijdens de opname."
       }
     },
     "issues": {

@@ -5,7 +5,7 @@
       "description": "A guided face capture with live lighting, sharpness and framing checks."
     },
     "title": "New scan",
-    "shortSteps": "{n} short steps, about ninety seconds.",
+    "shortSteps": "{n} short steps, about three minutes.",
     "leave": "Leave",
     "stepOf": "Step {n} of {of}",
     "startCapture": "Start capture",
@@ -56,15 +56,40 @@
         "msg": "Raise both eyebrows",
         "sub": "As if mildly surprised. Hold it while we capture."
       },
+      "eyes": {
+        "title": "Close your eyes",
+        "msg": "Close both eyes softly",
+        "sub": "As if falling asleep. Do not squeeze."
+      },
+      "eyes_down": {
+        "title": "Look down, then close",
+        "msg": "Look down, then close your eyes",
+        "sub": "Lower your gaze first, then let your eyes close gently. Keep your head still."
+      },
       "smile": {
         "title": "Gentle smile",
         "msg": "Small closed-lip smile",
         "sub": "About a third of your maximum. Not a big one."
       },
-      "eyes": {
-        "title": "Close your eyes",
-        "msg": "Close both eyes softly",
-        "sub": "As if falling asleep. Do not squeeze."
+      "smile_open": {
+        "title": "Open smile",
+        "msg": "Smile and show your teeth",
+        "sub": "A natural open smile. Hold it while we capture."
+      },
+      "pucker": {
+        "title": "Pucker your lips",
+        "msg": "Pucker your lips as if to whistle",
+        "sub": "Push your lips forward and hold it while we capture."
+      },
+      "lower_lip": {
+        "title": "Mouth corners down",
+        "msg": "Pull the corners of your mouth down",
+        "sub": "Or try to show your lower teeth. Hold it while we capture."
+      },
+      "nose": {
+        "title": "Wrinkle your nose",
+        "msg": "Wrinkle your nose",
+        "sub": "As if something smells bad. Hold it while we capture."
       }
     },
     "issues": {

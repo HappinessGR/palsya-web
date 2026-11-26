@@ -5,7 +5,7 @@
       "description": "Una captura facial guiada con comprobación en directo de luz, nitidez y encuadre."
     },
     "title": "Nuevo escaneo",
-    "shortSteps": "{n} pasos breves, unos noventa segundos.",
+    "shortSteps": "{n} pasos breves, unos tres minutos.",
     "leave": "Salir",
     "stepOf": "Paso {n} de {of}",
     "startCapture": "Iniciar captura",
@@ -56,15 +56,40 @@
         "msg": "Levanta ambas cejas",
         "sub": "Como si estuvieras un poco sorprendido. Mantén mientras capturamos."
       },
+      "eyes": {
+        "title": "Cierra los ojos",
+        "msg": "Cierra ambos ojos suavemente",
+        "sub": "Como si te quedaras dormido. No aprietes."
+      },
+      "eyes_down": {
+        "title": "Mira abajo y cierra",
+        "msg": "Mira hacia abajo y luego cierra los ojos",
+        "sub": "Baja primero la mirada y después deja que los ojos se cierren suavemente. Mantén la cabeza quieta."
+      },
       "smile": {
         "title": "Sonrisa suave",
         "msg": "Pequeña sonrisa con los labios cerrados",
         "sub": "Más o menos un tercio de tu máximo. No una grande."
       },
-      "eyes": {
-        "title": "Cierra los ojos",
-        "msg": "Cierra ambos ojos suavemente",
-        "sub": "Como si te quedaras dormido. No aprietes."
+      "smile_open": {
+        "title": "Sonrisa abierta",
+        "msg": "Sonríe enseñando los dientes",
+        "sub": "Una sonrisa abierta y natural. Mantén mientras capturamos."
+      },
+      "pucker": {
+        "title": "Frunce los labios",
+        "msg": "Frunce los labios como si fueras a silbar",
+        "sub": "Lleva los labios hacia delante y mantén mientras capturamos."
+      },
+      "lower_lip": {
+        "title": "Comisuras hacia abajo",
+        "msg": "Tira de las comisuras de la boca hacia abajo",
+        "sub": "O intenta enseñar los dientes de abajo. Mantén mientras capturamos."
+      },
+      "nose": {
+        "title": "Arruga la nariz",
+        "msg": "Arruga la nariz",
+        "sub": "Como si algo oliera mal. Mantén mientras capturamos."
       }
     },
     "issues": {
