@@ -7,6 +7,7 @@ import { authorizeAction } from "../../../src/lib/authz";
 import { adminSendPasswordReset } from "../../../src/lib/password-reset";
 import { isAppRole } from "../../../src/lib/permissions";
 import { assignClinician, changeRole, setStatus } from "../../../src/lib/user-admin";
+import { resolveDuplicateFlag } from "../../../src/lib/duplicates";
 import { isUuid } from "../shared";
 
 /**
@@ -62,6 +63,19 @@ export async function sendResetAction(form: FormData): Promise<void> {
 
   const res = await adminSendPasswordReset(auth.actor, userId, await getLocale());
   back(form, res.ok ? { result: "reset_sent" } : { error: res.error });
+}
+
+/** "Not a duplicate": the admin checked a possible-duplicate flag and the accounts are different people. */
+export async function resolveDuplicateAction(form: FormData): Promise<void> {
+  const auth = await authorizeAction("users:duplicates");
+  if (!auth.ok) back(form, { error: auth.error });
+
+  const flagId = form.get("flagId");
+  if (!isUuid(flagId)) back(form, { error: "invalid_input" });
+
+  const res = await resolveDuplicateFlag(auth.actor, flagId);
+  revalidatePath("/admin", "layout");
+  back(form, res.ok ? { result: "duplicate_resolved" } : { error: "not_found" });
 }
 
 export async function assignClinicianAction(form: FormData): Promise<void> {

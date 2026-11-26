@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorizeApi } from "../../../../src/lib/authz";
-import { createCardSetupIntent } from "../../../../lib/billing/trial-subscription.service";
+import { createCardSetupIntent, StaleSubscriptionError } from "../../../../lib/billing/trial-subscription.service";
 
 export async function POST() {
   // Patients only: 401 when signed out, 403 for clinicians/admins (src/lib/permissions.ts).
@@ -12,6 +12,9 @@ export async function POST() {
     const { clientSecret } = await createCardSetupIntent(userId);
     return NextResponse.json({ clientSecret });
   } catch (err) {
+    if (err instanceof StaleSubscriptionError) {
+      return NextResponse.json({ error: "subscription_reset" }, { status: 409 });
+    }
     console.error("createCardSetupIntent failed", err);
     return NextResponse.json({ error: "Could not start card setup" }, { status: 500 });
   }

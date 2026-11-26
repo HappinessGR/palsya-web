@@ -138,3 +138,43 @@ export async function contactMessageEmail(m: { name: string; email: string; phon
   });
   return { ...email, replyTo: m.email };
 }
+
+/**
+ * About 3 days before a free trial ends (Stripe customer.subscription.trial_will_end).
+ * Two versions: no card yet ("add a card to continue") or card on file
+ * ("you're all set; first charge on {date}").
+ */
+export async function trialEndingEmail(
+  to: string,
+  locale: string,
+  p: { name: string; trialEnd: Date; card: { brand: string; last4: string } | null; price: string | null; url: string },
+) {
+  const t = await translatorFor(locale);
+  const withCard = p.card !== null;
+  const values = { name: p.name, date: p.trialEnd, price: p.price ?? t("trialEnding.yourPlan") };
+  return render(to, t("trialEnding.subject", values), {
+    locale,
+    preheader: withCard ? t("trialEnding.preheaderCard", values) : t("trialEnding.preheaderNoCard", values),
+    heading: t("trialEnding.heading", values),
+    paragraphs: withCard
+      ? [t("trialEnding.bodyCard", { ...values, card: `${p.card!.brand.toUpperCase()} ···· ${p.card!.last4}` })]
+      : [t("trialEnding.bodyNoCard", values)],
+    button: { label: withCard ? t("trialEnding.buttonCard") : t("trialEnding.buttonNoCard"), url: p.url },
+    afterButton: [withCard ? t("trialEnding.cancelNote") : t("trialEnding.noCardNote")],
+    footer: t("footer", { support: support() }),
+  });
+}
+
+/** A subscription payment failed (Stripe invoice.payment_failed); Stripe retries automatically. */
+export async function paymentFailedEmail(to: string, locale: string, p: { name: string; url: string }) {
+  const t = await translatorFor(locale);
+  return render(to, t("paymentFailed.subject"), {
+    locale,
+    preheader: t("paymentFailed.preheader"),
+    heading: t("paymentFailed.heading", { name: p.name }),
+    paragraphs: [t("paymentFailed.body")],
+    button: { label: t("paymentFailed.button"), url: p.url },
+    afterButton: [t("paymentFailed.help", { support: support() })],
+    footer: t("footer", { support: support() }),
+  });
+}

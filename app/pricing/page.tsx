@@ -9,7 +9,12 @@ import { extras, money, plans, type Plan } from "../lib/content";
 import { FaqAnswer } from "../components/FaqAnswer";
 import { PageBand } from "../components/PageBand";
 import { findFaqItem } from "../lib/faq";
-import { createResubscribeCheckoutSession, getBillingStatus } from "../../lib/billing/trial-subscription.service";
+import {
+  createPortalSession,
+  createResubscribeCheckoutSession,
+  getBillingStatus,
+} from "../../lib/billing/trial-subscription.service";
+import { startTrialForSignedInPatient } from "../../lib/billing/start-trial";
 import { pageMetadata } from "../../i18n/metadata";
 import { authorizeAction } from "../../src/lib/authz";
 import { locales, type Locale } from "../../i18n/config";
@@ -17,8 +22,6 @@ import { locales, type Locale } from "../../i18n/config";
 export function generateMetadata() {
   return pageMetadata("pricing.meta");
 }
-
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 type BillingStatus = Awaited<ReturnType<typeof getBillingStatus>>;
 
@@ -29,13 +32,33 @@ async function startCheckoutAction(formData: FormData) {
   const authz = await authorizeAction("self:billing");
   if (!authz.ok) redirect(authz.error === "not_signed_in" ? "/sign-in" : "/me");
 
-  const { url } = await createResubscribeCheckoutSession(
-    authz.actor.clerkUserId,
-    priceId,
-    `${APP_URL}/dashboard?checkout=success`,
-    `${APP_URL}/pricing?checkout=cancelled`,
-  );
+  let url: string | null = null;
+  try {
+    ({ url } = await createResubscribeCheckoutSession(authz.actor.clerkUserId, priceId));
+  } catch (err) {
+    // Already has a live subscription (e.g. a second tab): send them to it.
+    if (err instanceof Error && err.message === "already_subscribed") redirect("/dashboard");
+    throw err;
+  }
   if (url) redirect(url);
+}
+
+/** Signed in but never had a subscription: the free trial, same as after sign-up. */
+async function startTrialAction(formData: FormData) {
+  "use server";
+  const authz = await authorizeAction("self:billing");
+  if (!authz.ok) redirect(authz.error === "not_signed_in" ? "/sign-in" : "/me");
+  await startTrialForSignedInPatient(authz.actor.clerkUserId, formData.get("planId") as string | null);
+  redirect("/onboarding");
+}
+
+/** Overdue payment: fix the card in Stripe's portal instead of buying a second subscription. */
+async function openPortalAction() {
+  "use server";
+  const authz = await authorizeAction("self:billing");
+  if (!authz.ok) redirect(authz.error === "not_signed_in" ? "/sign-in" : "/me");
+  const { url } = await createPortalSession(authz.actor.clerkUserId, "/pricing");
+  redirect(url);
 }
 
 /** true = tick, false = dash; objects are rendered as text (counts / response times). */
@@ -87,8 +110,22 @@ async function PlanCard({ plan, billing }: { plan: Plan; billing: BillingStatus 
         <Link className={btnClass} href="/dashboard">
           {t("card.goToDashboard")}
         </Link>
+      ) : billing?.status === "past_due" || billing?.status === "unpaid" ? (
+        <form action={openPortalAction}>
+          <button type="submit" className={btnClass}>
+            {t("card.updatePayment")}
+          </button>
+        </form>
+      ) : billing?.status === "none" ? (
+        // Signed in, never had a subscription: they still get the free trial.
+        <form action={startTrialAction}>
+          <input type="hidden" name="planId" value={plan.id} />
+          <button type="submit" className={btnClass}>
+            {t("card.startTrial", { days: extras.trialDays })}
+          </button>
+        </form>
       ) : billing !== null ? (
-        // Signed in, trial already ended (or never started) — no free trial this time.
+        // Signed in, trial or subscription already ended — no second free trial.
         <form action={startCheckoutAction}>
           <input type="hidden" name="priceId" value={plan.stripePriceId} />
           <button type="submit" className={btnClass}>
@@ -104,9 +141,14 @@ async function PlanCard({ plan, billing }: { plan: Plan; billing: BillingStatus 
   );
 }
 
-export default async function PricingPage() {
+const NOTICES = ["trial_ended", "payment_failed", "no_plan", "cancelled"] as const;
+
+export default async function PricingPage({ searchParams }: PageProps<"/pricing">) {
   const { userId } = await auth();
   const billing = userId ? await getBillingStatus(userId) : null;
+  const sp = await searchParams;
+  const requested = sp.checkout === "cancelled" ? "cancelled" : sp.reason;
+  const notice = NOTICES.find((n) => n === requested) ?? null;
 
   const t = await getTranslations("pricing");
   const tFaq = await getTranslations("faq.sections.pricing.items");
@@ -132,6 +174,14 @@ export default async function PricingPage() {
 
       <section className="pull-up" style={{ paddingBottom: "var(--s-9)" }}>
         <div className="wrap">
+          {notice && (
+            <div className="note note-clinical pricing-notice" role="status">
+              <Icon name="info" size={19} className="note-icon" />
+              <div>
+                <b>{t(`notice.${notice}.title`)}</b> {t(`notice.${notice}.body`)}
+              </div>
+            </div>
+          )}
           <div className="price-grid">
             {plans.map((p) => (
               <PlanCard plan={p} billing={billing} key={p.id} />

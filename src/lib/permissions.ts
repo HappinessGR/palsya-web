@@ -31,6 +31,7 @@ export type Permission =
   | "users:role"
   | "users:status"
   | "users:password_reset" // email a user a reset link (never see or set the password)
+  | "users:duplicates" // see and resolve "possible duplicate account" flags (src/lib/duplicates.ts)
   | "assignments:write"
   | "audit:read"
   | "settings:write"
@@ -53,6 +54,7 @@ export const ROLE_PERMISSIONS: Record<AppRole, readonly Permission[]> = {
     "users:role",
     "users:status",
     "users:password_reset",
+    "users:duplicates",
     "assignments:write",
     "audit:read",
     "settings:write",

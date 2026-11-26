@@ -1,87 +1,96 @@
 import { NextResponse } from "next/server";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import { eq } from "drizzle-orm";
 import { db } from "../../../../src/db";
-import { subscriptions } from "../../../../src/db/schema/subscriptions";
+import { stripeEvents } from "../../../../src/db/schema/subscriptions";
+import { stripeClient } from "../../../../lib/billing/stripe";
+import { subscriptionIdOfInvoice, syncSubscriptionFromStripe } from "../../../../lib/billing/sync";
+import { attachCardFromSetupIntent, CardSetupError } from "../../../../lib/billing/trial-subscription.service";
+import { sendPaymentFailedEmail, sendTrialEndingEmail } from "../../../../lib/billing/notify";
 
-// Lazy: the Stripe SDK throws immediately if the key is missing, and Next.js
-// evaluates route modules during build-time page-data collection.
-let _stripe: Stripe | undefined;
-function stripeClient(): Stripe {
-  if (!_stripe) {
-    _stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-      apiVersion: "2026-08-26.dahlia",
-    });
-  }
-  return _stripe;
-}
-
-const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET as string;
-
-function periodEndOf(subscription: Stripe.Subscription): Date {
-  return new Date(subscription.items.data[0].current_period_end * 1000);
-}
-
+/**
+ * Stripe webhook. Events to enable on the endpoint in the Stripe dashboard:
+ *   customer.subscription.created / updated / deleted / trial_will_end,
+ *   checkout.session.completed, invoice.paid, invoice.payment_failed,
+ *   setup_intent.succeeded
+ *
+ * Every event is verified with STRIPE_WEBHOOK_SECRET, recorded in
+ * stripe_events so a redelivery is not handled twice, and subscription
+ * changes are re-read from Stripe (lib/billing/sync.ts) rather than taken
+ * from the payload, so late or out-of-order events can't write stale data.
+ */
 export async function POST(req: Request) {
   const body = await req.text();
   const signature = req.headers.get("stripe-signature");
 
   let event: Stripe.Event;
   try {
-    event = stripeClient().webhooks.constructEvent(body, signature as string, endpointSecret);
+    event = stripeClient().webhooks.constructEvent(body, signature as string, process.env.STRIPE_WEBHOOK_SECRET as string);
   } catch (err) {
     console.error("Stripe webhook signature verification failed", err);
     return new NextResponse("Webhook signature verification failed", { status: 400 });
   }
 
+  // Claim the event first; a redelivery of an event already handled stops here.
+  const claimed = await db
+    .insert(stripeEvents)
+    .values({ id: event.id, type: event.type })
+    .onConflictDoNothing()
+    .returning({ id: stripeEvents.id });
+  if (claimed.length === 0) return NextResponse.json({ received: true, duplicate: true });
+
   try {
     switch (event.type) {
-      case "customer.subscription.updated": {
-        const sub = event.data.object as Stripe.Subscription;
-        await db
-          .update(subscriptions)
-          .set({
-            status: sub.status,
-            trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000) : null,
-            currentPeriodEnd: periodEndOf(sub),
-            updatedAt: new Date(),
-          })
-          .where(eq(subscriptions.stripeSubscriptionId, sub.id));
+      case "customer.subscription.created":
+      case "customer.subscription.updated":
+      case "customer.subscription.deleted":
+      case "customer.subscription.paused":
+      case "customer.subscription.resumed": {
+        await syncSubscriptionFromStripe(event.data.object.id);
         break;
       }
 
-      case "customer.subscription.deleted": {
-        const sub = event.data.object as Stripe.Subscription;
-        await db
-          .update(subscriptions)
-          .set({ status: "canceled", updatedAt: new Date() })
-          .where(eq(subscriptions.stripeSubscriptionId, sub.id));
+      case "customer.subscription.trial_will_end": {
+        await syncSubscriptionFromStripe(event.data.object.id);
+        await sendTrialEndingEmail(event.data.object.id);
         break;
       }
 
       case "checkout.session.completed": {
-        // A patient just paid to (re)subscribe — a NEW Stripe subscription
-        // object, so upsert rather than update-by-id.
-        const session = event.data.object as Stripe.Checkout.Session;
-        const clerkUserId =
-          (session.metadata?.clerkUserId as string) ?? session.client_reference_id ?? null;
+        const session = event.data.object;
+        const clerkUserId = session.metadata?.clerkUserId ?? session.client_reference_id ?? null;
+        if (session.subscription) {
+          const id = typeof session.subscription === "string" ? session.subscription : session.subscription.id;
+          await syncSubscriptionFromStripe(id, clerkUserId);
+        }
+        break;
+      }
 
-        if (clerkUserId && session.subscription) {
-          const newSub = await stripeClient().subscriptions.retrieve(session.subscription as string);
-          const values = {
-            clerkUserId,
-            stripeCustomerId: session.customer as string,
-            stripeSubscriptionId: newSub.id,
-            priceId: newSub.items.data[0]?.price?.id ?? "",
-            status: newSub.status,
-            trialEnd: null,
-            currentPeriodEnd: periodEndOf(newSub),
-            updatedAt: new Date(),
-          };
-          await db
-            .insert(subscriptions)
-            .values(values)
-            .onConflictDoUpdate({ target: subscriptions.clerkUserId, set: values });
+      case "invoice.paid": {
+        const id = subscriptionIdOfInvoice(event.data.object);
+        if (id) await syncSubscriptionFromStripe(id);
+        break;
+      }
+
+      case "invoice.payment_failed": {
+        const id = subscriptionIdOfInvoice(event.data.object);
+        if (id) {
+          await syncSubscriptionFromStripe(id);
+          await sendPaymentFailedEmail(id);
+        }
+        break;
+      }
+
+      case "setup_intent.succeeded": {
+        // Backup for the browser's own call to /api/billing/payment-method
+        // (e.g. the tab was closed right after the card was confirmed).
+        const si = event.data.object;
+        const clerkUserId = si.metadata?.clerkUserId;
+        if (clerkUserId) {
+          await attachCardFromSetupIntent(clerkUserId, si.id).catch((err) => {
+            // Not one of ours to attach (no subscription any more, other customer): nothing to retry.
+            if (!(err instanceof CardSetupError)) throw err;
+          });
         }
         break;
       }
@@ -93,7 +102,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ received: true });
   } catch (err) {
     console.error(`Error handling Stripe event ${event.type}`, err);
-    // 500 so Stripe retries — don't mask a failed sync with a 200.
+    // Release the claim so Stripe's retry is processed, and answer 500 so it retries.
+    await db.delete(stripeEvents).where(eq(stripeEvents.id, event.id)).catch(() => {});
     return new NextResponse("Webhook handler error", { status: 500 });
   }
 }

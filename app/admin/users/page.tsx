@@ -5,15 +5,17 @@ import { listActiveClinicians, requirePagePermission } from "../../../src/lib/au
 import { APP_ROLES, isAppRole, toAppRole } from "../../../src/lib/permissions";
 import { demoLoginsProblem, demoPasswords } from "../../../src/lib/demo-accounts";
 import { listUsers, signInInfo } from "../../../src/lib/user-admin";
+import { openFlagsByUser, type OpenDuplicateFlag } from "../../../src/lib/duplicates";
+import { can } from "../../../src/lib/permissions";
 import { Flash } from "../Flash";
 import { param } from "../shared";
-import { assignClinicianAction, changeRoleAction, sendResetAction, setStatusAction } from "./actions";
+import { assignClinicianAction, changeRoleAction, resolveDuplicateAction, sendResetAction, setStatusAction } from "./actions";
 
 export async function generateMetadata() {
   return pageMetadata("admin.users.meta");
 }
 
-const RESULT_CODES = ["role_changed", "status_changed", "assigned", "reset_sent"] as const;
+const RESULT_CODES = ["role_changed", "status_changed", "assigned", "reset_sent", "duplicate_resolved"] as const;
 
 export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const actor = await requirePagePermission("users:read");
@@ -23,7 +25,13 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
   const t = await getTranslations("admin");
   const format = await getFormatter();
-  const [allUsers, clinicians] = await Promise.all([listUsers(), listActiveClinicians()]);
+  const canSeeDuplicates = can(actor.role, "users:duplicates");
+  const [allUsers, clinicians, dupFlags] = await Promise.all([
+    listUsers(),
+    listActiveClinicians(),
+    canSeeDuplicates ? openFlagsByUser() : Promise.resolve(new Map<string, OpenDuplicateFlag[]>()),
+  ]);
+  const flaggedCount = dupFlags.size;
   const signIns = await signInInfo(allUsers.map((u) => u.clerkUserId));
   const demo = demoPasswords();
   const demoProblem = demoLoginsProblem();
@@ -46,6 +54,12 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
         </div>
 
         <Flash result={param(sp, "result")} error={param(sp, "error")} resultNs="users" resultCodes={RESULT_CODES} />
+
+        {flaggedCount > 0 && (
+          <div className="note note-safety" role="status" style={{ marginBottom: "var(--s-5)" }}>
+            {t("users.duplicates.summary", { count: flaggedCount })}
+          </div>
+        )}
 
         {(demoProblem || unmatchedDemo.length > 0) && (
           <div className="note note-safety" role="status" style={{ marginBottom: "var(--s-5)" }}>
@@ -99,6 +113,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
                   const signIn = signIns?.get(u.clerkUserId);
                   const demoPassword = demo.get(u.email.trim().toLowerCase());
                   const profile = u.appRole === "patient" ? u.patientProfile : null;
+                  const flags = dupFlags.get(u.id) ?? [];
                   return (
                     <tr key={u.id}>
                       <td>
@@ -108,6 +123,21 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
                             {t("users.you")}
                           </span>
                         )}
+                        {flags.map((fl) => (
+                          <div key={fl.id} className="small" style={{ marginTop: 6 }}>
+                            <span className="badge badge-warn">{t("users.duplicates.badge")}</span>
+                            <div className="muted" style={{ marginTop: 4 }}>
+                              {t(`users.duplicates.reason.${fl.reason}`, { other: fl.otherName || fl.otherEmail, email: fl.otherEmail })}
+                            </div>
+                            <form action={resolveDuplicateAction} style={{ marginTop: 4 }}>
+                              <input type="hidden" name="flagId" value={fl.id} />
+                              {filter && <input type="hidden" name="filter" value={filter} />}
+                              <button type="submit" className="btn btn-sm btn-ghost">
+                                {t("users.duplicates.notDuplicate")}
+                              </button>
+                            </form>
+                          </div>
+                        ))}
                       </td>
                       <td className="small">{u.email}</td>
                       <td>{t(`roles.${u.appRole}`)}</td>

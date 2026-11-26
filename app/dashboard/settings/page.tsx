@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { currentUser } from "@clerk/nextjs/server";
 import { SignOutButton } from "@clerk/nextjs";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { pageMetadata } from "../../../i18n/metadata";
 import { db } from "../../../src/db";
 import { daysBetween, today } from "../../../src/lib/assessment";
+import { clampStage } from "../../lib/programme";
 import { getBillingStatus } from "../../../lib/billing/trial-subscription.service";
 import { Icon } from "../../components/Icon";
 import { getShellData } from "../shell-data";
 import { RemindersForm } from "./RemindersForm";
+import { CardSection, ManageBillingButton } from "./BillingControls";
+import { money, plans } from "../../lib/content";
+import type { Locale } from "../../../i18n/config";
 import "../../../styles/appSupport.css";
 
 export function generateMetadata() {
@@ -29,9 +33,10 @@ const CONSENTS = [
 
 /**
  * Ported from the legacy prototype's V['app/settings'] — same six tabs, each
- * reading real data. Only Reminders and language saves (patient_preferences);
- * the actions with no backend yet (assessment retake, clinician review,
- * cancelling, consent changes, export, deletion) are shown disabled with a
+ * reading real data. Reminders and language save (patient_preferences) and
+ * Subscription uses Stripe (card form + Customer Portal); the actions with no
+ * backend yet (assessment retake, clinician review, consent changes, export,
+ * deletion) are shown disabled with a
  * one-line explanation rather than pretending to work.
  */
 export default async function SettingsPage({ searchParams }: PageProps<"/dashboard/settings">) {
@@ -87,7 +92,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/dashboa
       </div>
     );
   } else if (tab === "programme") {
-    const stage = profile?.phase ?? 1;
+    const stage = clampStage(profile?.phase ?? 1);
     const latest = profile
       ? await db.query.phaseAssignments.findFirst({ where: { patientProfileId: profile.id }, orderBy: { assignedAt: "desc" } })
       : null;
@@ -157,8 +162,8 @@ export default async function SettingsPage({ searchParams }: PageProps<"/dashboa
       />
     );
   } else if (tab === "subscription") {
-    const billing = clerkUser ? await getBillingStatus(clerkUser.id) : { status: "none" as const, trialEnd: null, currentPeriodEnd: null };
-    if (billing.status === "none") {
+    const billing = clerkUser ? await getBillingStatus(clerkUser.id) : null;
+    if (!billing || billing.status === "none") {
       body = (
         <div className="card card-pad-lg">
           <div className="empty">
@@ -172,16 +177,23 @@ export default async function SettingsPage({ searchParams }: PageProps<"/dashboa
       );
     } else {
       const status = billing.status;
+      const tPricing = await getTranslations("pricing");
+      const locale = (await getLocale()) as Locale;
+      const plan = plans.find((p) => p.id === billing.planId) ?? null;
+      const trialing = status === "trialing";
       const badge =
-        status === "trialing"
+        trialing
           ? { cls: "badge-brand", label: t("subscription.freeTrial") }
           : status === "active"
-            ? { cls: "badge-ok", label: t("subscription.active") }
+            ? billing.cancelAtPeriodEnd
+              ? { cls: "badge-warn", label: t("subscription.cancelling") }
+              : { cls: "badge-ok", label: t("subscription.active") }
             : status === "canceled"
               ? { cls: "badge-warn", label: t("subscription.cancelledStatus") }
               : status === "past_due" || status === "unpaid"
                 ? { cls: "badge-warn", label: t("subscription.pastDue") }
                 : { cls: "badge-outline", label: status };
+      const brand = billing.card ? billing.card.brand.charAt(0).toUpperCase() + billing.card.brand.slice(1) : "";
       body = (
         <div className="card card-pad-lg">
           <div className="row-between" style={{ flexWrap: "wrap", gap: 14 }}>
@@ -189,34 +201,51 @@ export default async function SettingsPage({ searchParams }: PageProps<"/dashboa
             <span className={`badge ${badge.cls}`}>{badge.label}</span>
           </div>
           <dl className="kv" style={{ marginTop: 18 }}>
-            {status === "trialing" && billing.trialEnd && (
+            {plan && (
               <>
-                <dt>{t("subscription.firstCharge")}</dt>
+                <dt>{t("subscription.planLabel")}</dt>
+                <dd>
+                  {tPricing(`plans.${plan.id}.name`)} · {money(plan.price, locale)} {tPricing("card.period", { months: plan.months })}
+                </dd>
+              </>
+            )}
+            {trialing && billing.trialEnd && (
+              <>
+                <dt>{billing.card ? t("subscription.firstCharge") : t("subscription.trialEnds")}</dt>
                 <dd>{date(billing.trialEnd)}</dd>
               </>
             )}
-            {billing.currentPeriodEnd && (
+            {!trialing && billing.currentPeriodEnd && (
               <>
-                <dt>{status === "canceled" ? t("subscription.accessUntil") : t("subscription.renews")}</dt>
+                <dt>
+                  {status === "canceled" || billing.cancelAtPeriodEnd ? t("subscription.accessUntil") : t("subscription.renews")}
+                </dt>
                 <dd>{date(billing.currentPeriodEnd)}</dd>
               </>
             )}
+            {status !== "canceled" && (
+              <>
+                <dt>{t("subscription.paymentMethod")}</dt>
+                <dd>{billing.card ? t("subscription.cardOnFile", { brand, last4: billing.card.last4 }) : t("subscription.noCard")}</dd>
+              </>
+            )}
           </dl>
-          {status !== "canceled" && (
-            <>
-              <div className="row-wrap" style={{ marginTop: 20 }}>
-                <Link className="btn btn-sm" href="/pricing">
-                  {t("subscription.changePlan")}
-                </Link>
-                <button type="button" className="btn btn-sm btn-ghost" disabled>
-                  {t("subscription.cancelSubscription")}
-                </button>
-              </div>
-              <p className="small faint" style={{ marginTop: 10 }}>
-                {t("subscription.cancelHint")}
-              </p>
-            </>
+
+          {trialing && !billing.card && billing.trialEnd && (
+            <div className="note note-clinical" style={{ marginTop: 18 }}>
+              <Icon name="info" size={18} className="note-icon" />
+              <div>{t("subscription.addCardHint", { date: date(billing.trialEnd) })}</div>
+            </div>
           )}
+
+          {(trialing || status === "active") && <CardSection hasCard={!!billing.card} />}
+
+          <div className="row-wrap" style={{ marginTop: 20 }}>
+            <ManageBillingButton />
+          </div>
+          <p className="small faint" style={{ marginTop: 10 }}>
+            {t("subscription.manageHint")}
+          </p>
         </div>
       );
     }

@@ -42,5 +42,6 @@ yarn-error.log*
 next-env.d.ts
 .clerk/
 
-# scan photos kept on disk during local tests (STORAGE_DIR)
-.scan-storage/
+
+# New Stripe account ids and webhook secret (scripts/copy_stripe_account.ts)
+.stripe-new-account.env
